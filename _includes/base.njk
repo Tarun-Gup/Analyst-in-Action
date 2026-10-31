@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -161,6 +162,33 @@
         overlay.addEventListener("click", closeMenu);
       }
     });
+  </script>
+
+  <!-- COPY BUTTON FOR AIA CODE EDITORS -->
+  <script>
+    async function copyAiaCode(button) {
+      const editor = button.closest(".aia-code");
+      const code = editor?.querySelector(".aia-code__pre code");
+
+      if (!code) return;
+
+      try {
+        const text = code.textContent;
+        await navigator.clipboard.writeText(text);
+
+        const label = button.querySelector(".aia-code__copy-label");
+
+        if (label) {
+          label.textContent = "Copied!";
+
+          setTimeout(() => {
+            label.textContent = "Copy";
+          }, 2000);
+        }
+      } catch (error) {
+        console.error("Unable to copy code:", error);
+      }
+    }
   </script>
 
 </body>

@@ -34763,3 +34763,1136 @@ body.no-hero .site-nav a {
     border-bottom: 1px solid #e5eee9 !important;
   }
 }
+
+
+/* Keep the header and code pane attached */
+.aia-code {
+  overflow: hidden;
+  border-radius: 0;
+}
+
+.aia-code__header {
+  margin: 0;
+  border-radius: 0;
+}
+
+.aia-code__content {
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border: 0;
+  display: block;
+}
+
+/* Prevent nested code styles from adding spacing */
+.aia-code__content code {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+
+
+
+
+/* =========================================
+   AIA — MAINTENANCE TEST HEADING
+   Compact Editorial Design
+   ========================================= */
+
+.aia-test-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 28px 0 16px;
+  padding: 0 0 11px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #e9ebef;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.aia-test-heading::before {
+  content: none;
+}
+
+/* Editorial number */
+
+.aia-test-heading__number {
+  display: block;
+  flex: 0 0 64px;
+  align-self: center;
+  padding: 0 16px 0 0;
+  border: 0;
+  border-right: 1px solid #dfd5c5;
+  color: #b48a50;
+  font-size: 43px;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -.065em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Heading content */
+
+.aia-test-heading__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.aia-test-heading__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  color: #967448;
+  font-size: 10px;
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: .12em;
+}
+
+.aia-test-heading__dot {
+  flex: 0 0 5px;
+  width: 5px;
+  height: 5px;
+  background: #b48a50;
+  border-radius: 50%;
+}
+
+/* Heading title */
+
+.post-content .aia-test-heading h3.aia-test-heading__title {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0;
+  color: #243247;
+  font-size: 21px;
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: -.025em;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .aia-test-heading {
+    gap: 12px;
+    margin: 24px 0 14px;
+    padding-bottom: 10px;
+  }
+
+  .aia-test-heading__number {
+    flex-basis: 48px;
+    padding-right: 11px;
+    font-size: 33px;
+  }
+
+  .aia-test-heading__eyebrow {
+    font-size: 9px;
+    letter-spacing: .1em;
+  }
+
+  .post-content .aia-test-heading h3.aia-test-heading__title {
+    font-size: 18px;
+    line-height: 1.35;
+  }
+}
+
+
+
+/* Compact spacing — Maintenance Test headings */
+
+.post-content .aia-test-heading {
+  margin-top: 18px !important;
+  margin-bottom: 8px !important;
+  padding-bottom: 8px !important;
+  gap: 14px;
+}
+
+.post-content .aia-test-heading__eyebrow {
+  margin-bottom: 3px !important;
+}
+
+.post-content .aia-test-heading h3 {
+  margin: 0 !important;
+  line-height: 1.25;
+}
+
+/* Prevent additional spacing after the heading */
+
+.post-content .aia-test-heading + p {
+  margin-top: 10px !important;
+}
+
+
+
+/* AIA — Approach Heading */
+
+.aia-approach-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 26px 0 12px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.aia-approach-heading__accent {
+  flex: 0 0 3px;
+  width: 3px;
+  height: 34px;
+  border-radius: 3px;
+  background: #b48a50;
+}
+
+.aia-approach-heading__content {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.aia-approach-heading__eyebrow {
+  color: #967448;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  line-height: 1.2;
+}
+
+.post-content .aia-approach-heading h4.aia-approach-heading__title {
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #26364b;
+  font-size: 17px;
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: -.015em;
+}
+
+.aia-approach-heading__rule {
+  flex: 1;
+  height: 1px;
+  max-width: 85px;
+  margin-left: auto;
+  background: linear-gradient(90deg, #e1d6c6, transparent);
+}
+
+@media (max-width: 650px) {
+  .aia-approach-heading {
+    gap: 10px;
+    margin: 22px 0 10px;
+  }
+
+  .aia-approach-heading__accent {
+    height: 30px;
+  }
+
+  .post-content .aia-approach-heading h4.aia-approach-heading__title {
+    font-size: 16px;
+  }
+
+  .aia-approach-heading__rule {
+    max-width: 35px;
+  }
+}
+
+
+
+/* AIA — DAX UDF approach variation */
+
+.aia-approach-heading--udf .aia-approach-heading__accent {
+  background: #718096;
+}
+
+.aia-approach-heading--udf .aia-approach-heading__eyebrow {
+  color: #64748b;
+}
+
+.aia-approach-heading--udf .aia-approach-heading__rule {
+  background: linear-gradient(90deg, #cbd5e1, transparent);
+}
+
+
+
+/* AIA — Maintenance Test Finding */
+
+.aia-test-finding {
+  margin: 24px 0 28px;
+  padding: 16px 18px;
+  background: #fcfbf8;
+  border: 1px solid #eee8dd;
+  border-radius: 9px;
+}
+
+.aia-test-finding__header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.aia-test-finding__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border: 1px solid #d8c3a2;
+  border-radius: 50%;
+  color: #a37c46;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.aia-test-finding__label {
+  color: #967448;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  white-space: nowrap;
+}
+
+.aia-test-finding__rule {
+  flex: 1;
+  height: 1px;
+  background: #e8ddcb;
+}
+
+.post-content .aia-test-finding p {
+  margin: 0 0 12px;
+  color: #374151;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.post-content .aia-test-finding p:last-child {
+  margin-bottom: 0;
+}
+
+.post-content .aia-test-finding__lesson {
+  padding: 11px 13px;
+  background: #f5f1e9;
+  border-radius: 5px;
+}
+
+.aia-test-finding__lesson strong {
+  color: #26364b;
+  font-weight: 750;
+}
+
+@media (max-width: 650px) {
+  .aia-test-finding {
+    padding: 14px;
+    margin: 20px 0 24px;
+  }
+
+  .post-content .aia-test-finding p {
+    font-size: 14px;
+  }
+}
+
+
+
+
+/* ==========================================
+   AIA — MAINTENANCE COMPARISON TABLE
+   ========================================== */
+
+.post-content .aia-comparison-table--maintenance {
+  margin: 24px 0 28px;
+  background: #ffffff;
+  border: 1px solid #e5e8ee;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(30, 45, 65, 0.04);
+}
+
+.post-content .aia-comparison-table--maintenance
+.aia-comparison-table__scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.post-content .aia-comparison-table--maintenance table {
+  width: 100%;
+  min-width: 720px;
+  margin: 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: #ffffff;
+}
+
+/* Column proportions */
+
+.post-content .aia-comparison-table--maintenance th:nth-child(1),
+.post-content .aia-comparison-table--maintenance td:nth-child(1) {
+  width: 34%;
+}
+
+.post-content .aia-comparison-table--maintenance th:nth-child(2),
+.post-content .aia-comparison-table--maintenance td:nth-child(2) {
+  width: 30%;
+}
+
+.post-content .aia-comparison-table--maintenance th:nth-child(3),
+.post-content .aia-comparison-table--maintenance td:nth-child(3) {
+  width: 36%;
+}
+
+/* Header */
+
+.post-content .aia-comparison-table--maintenance thead th {
+  padding: 16px 18px;
+  background: #f5f7fa;
+  color: #26364b;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.4;
+  text-align: left;
+  vertical-align: middle;
+  border: 0;
+  border-bottom: 1px solid #dfe4eb;
+}
+
+/* Gold and slate column accents */
+
+.post-content .aia-comparison-table--maintenance thead th:nth-child(2) {
+  border-top: 3px solid #b48a50;
+}
+
+.post-content .aia-comparison-table--maintenance thead th:nth-child(3) {
+  border-top: 3px solid #718096;
+}
+
+/* Body cells */
+
+.post-content .aia-comparison-table--maintenance tbody td {
+  padding: 17px 18px;
+  color: #374151;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+  text-align: left;
+  vertical-align: top;
+  white-space: normal;
+  overflow-wrap: break-word;
+  border: 0;
+  border-bottom: 1px solid #edf0f3;
+}
+
+/* First column — maintenance test labels */
+
+.post-content .aia-comparison-table--maintenance tbody td:first-child {
+  color: #26364b;
+  font-weight: 650;
+}
+
+/* Very subtle alternate rows */
+
+.post-content .aia-comparison-table--maintenance tbody tr:nth-child(even) td {
+  background: #fafbfc;
+}
+
+/* Remove final divider */
+
+.post-content .aia-comparison-table--maintenance tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .post-content .aia-comparison-table--maintenance table {
+    min-width: 680px;
+  }
+
+  .post-content .aia-comparison-table--maintenance th,
+  .post-content .aia-comparison-table--maintenance td {
+    padding: 13px 14px;
+    font-size: 13px;
+  }
+}
+
+
+
+
+/* ==========================================
+   AIA — NEXT CHALLENGE
+   Compact Editorial Transition
+   ========================================== */
+
+.post-content .aia-next-challenge {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 22px 0 26px;
+  padding: 14px 19px 15px;
+  background: linear-gradient(
+    115deg,
+    #faf6ee 0%,
+    #fdfbf7 55%,
+    #ffffff 100%
+  );
+  border: 1px solid #e9dfd0;
+  border-radius: 9px;
+  box-shadow: 0 4px 16px rgba(44, 51, 63, 0.04);
+}
+
+/* Gold top accent */
+
+.aia-next-challenge::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 19px;
+  width: 60px;
+  height: 2px;
+  background: #b48a50;
+}
+
+/* Compact header */
+
+.aia-next-challenge__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #e9e1d5;
+}
+
+.aia-next-challenge__identity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.aia-next-challenge__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 5px;
+  background: #b48a50;
+  color: #ffffff;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.aia-next-challenge__label {
+  color: #8d6b40;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .11em;
+}
+
+.aia-next-challenge__topic {
+  color: #a18c72;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  white-space: nowrap;
+}
+
+/* Body */
+
+.aia-next-challenge__body {
+  position: relative;
+  z-index: 1;
+  padding-right: 28px;
+}
+
+.post-content .aia-next-challenge__body p {
+  margin: 0 !important;
+  color: #374151;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.aia-next-challenge__body strong {
+  color: #243247;
+  font-weight: 750;
+}
+
+/* Decorative question mark */
+
+.aia-next-challenge__watermark {
+  position: absolute;
+  z-index: 0;
+  right: 12px;
+  bottom: -27px;
+  color: rgba(180, 138, 80, 0.09);
+  font-family: Georgia, serif;
+  font-size: 125px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .post-content .aia-next-challenge {
+    margin: 20px 0 24px;
+    padding: 13px 15px;
+  }
+
+  .aia-next-challenge__header {
+    margin-bottom: 9px;
+    padding-bottom: 8px;
+  }
+
+  .aia-next-challenge__body {
+    padding-right: 8px;
+  }
+
+  .post-content .aia-next-challenge__body p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .aia-next-challenge__watermark {
+    font-size: 95px;
+    bottom: -20px;
+    right: 5px;
+  }
+}
+
+
+
+/* AIA — Margin Comparison Strip */
+
+.post-content .aia-margin-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  margin: 18px 0 20px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e4e7ed;
+  border-radius: 9px;
+  box-shadow: 0 3px 12px rgba(30, 45, 65, .035);
+}
+
+.aia-margin-strip__cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  gap: 6px;
+  padding: 15px 17px;
+  border-left: 1px solid #e8ebf0;
+}
+
+.aia-margin-strip__cell:first-child {
+  border-left: 0;
+}
+
+.aia-margin-strip__source {
+  background: #f6f7f9;
+}
+
+.aia-margin-strip__highlight {
+  background: #faf6ee;
+  border-left-color: #e9ddca;
+}
+
+.aia-margin-strip__label {
+  color: #718096;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .07em;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.aia-margin-strip__highlight .aia-margin-strip__label {
+  color: #967448;
+}
+
+.aia-margin-strip__value {
+  color: #26364b;
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.aia-margin-strip__highlight .aia-margin-strip__value {
+  color: #967448;
+}
+
+.aia-margin-strip__detail {
+  color: #7b8797;
+  font-size: 11px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* Mobile — retain three columns when possible */
+
+@media (max-width: 650px) {
+  .post-content .aia-margin-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .aia-margin-strip__cell {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 4px 12px;
+    padding: 12px 15px;
+    border-left: 0;
+    border-top: 1px solid #e8ebf0;
+  }
+
+  .aia-margin-strip__cell:first-child {
+    border-top: 0;
+  }
+
+  .aia-margin-strip__label {
+    grid-column: 1;
+  }
+
+  .aia-margin-strip__value {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    font-size: 21px;
+  }
+
+  .aia-margin-strip__detail {
+    grid-column: 1;
+  }
+}
+
+
+
+
+/* =========================================
+   AIA — COMPARISON TABLES
+   Shared editorial table design
+   ========================================= */
+
+.post-content .aia-comparison-table {
+  width: 100%;
+  margin: 20px 0 26px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e3e7ed;
+  border-radius: 10px;
+  box-shadow: 0 3px 14px rgba(30, 45, 65, 0.035);
+}
+
+/* Editorial header */
+
+.post-content .aia-comparison-table__intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 17px;
+  background: #ffffff;
+  border-bottom: 1px solid #e8ebef;
+}
+
+.post-content .aia-comparison-table__intro-main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.post-content .aia-comparison-table__eyebrow {
+  color: #b48a50;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.post-content .aia-comparison-table__intro-title {
+  color: #26364b;
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.post-content .aia-comparison-table__context {
+  color: #8490a0;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Table container */
+
+.post-content .aia-comparison-table__scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Reset global article table styling */
+
+.post-content .aia-comparison-table table {
+  display: table;
+  width: 100%;
+  min-width: 640px;
+  margin: 0;
+  border: 0;
+  border-collapse: collapse;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.post-content .aia-comparison-table thead {
+  display: table-header-group;
+}
+
+.post-content .aia-comparison-table tbody {
+  display: table-row-group;
+}
+
+.post-content .aia-comparison-table tr {
+  display: table-row;
+}
+
+/* Column widths */
+
+.post-content .aia-comparison-table th:first-child,
+.post-content .aia-comparison-table td:first-child {
+  width: 34%;
+}
+
+.post-content .aia-comparison-table th:nth-child(2),
+.post-content .aia-comparison-table td:nth-child(2) {
+  width: 30%;
+}
+
+.post-content .aia-comparison-table th:nth-child(3),
+.post-content .aia-comparison-table td:nth-child(3) {
+  width: 36%;
+}
+
+/* Table header */
+
+.post-content .aia-comparison-table thead th {
+  display: table-cell;
+  padding: 13px 16px;
+  background: #f5f7fa;
+  border: 0;
+  border-bottom: 1px solid #dfe5ec;
+  color: #34445b;
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.4;
+  text-align: left;
+  vertical-align: middle;
+  overflow-wrap: break-word;
+}
+
+.post-content .aia-comparison-table thead th:nth-child(2) {
+  box-shadow: inset 0 3px 0 #b48a50;
+}
+
+.post-content .aia-comparison-table thead th:nth-child(3) {
+  box-shadow: inset 0 3px 0 #718096;
+}
+
+/* Body cells */
+
+.post-content .aia-comparison-table tbody th,
+.post-content .aia-comparison-table tbody td {
+  display: table-cell;
+  padding: 14px 16px;
+  background: #ffffff;
+  border: 0;
+  border-bottom: 1px solid #edf0f3;
+  color: #485467;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: left;
+  vertical-align: middle;
+  overflow-wrap: break-word;
+}
+
+/* First column — row labels */
+
+.post-content .aia-comparison-table tbody th {
+  color: #26364b;
+  font-weight: 700;
+}
+
+/* Alternating rows */
+
+.post-content .aia-comparison-table tbody tr:nth-child(even) th,
+.post-content .aia-comparison-table tbody tr:nth-child(even) td {
+  background: #fafbfc;
+}
+
+/* Highlighted result */
+
+.post-content .aia-comparison-table tbody tr.aia-comparison-table__highlight th,
+.post-content .aia-comparison-table tbody tr.aia-comparison-table__highlight td {
+  background: #faf6ee;
+  color: #87683e;
+  font-weight: 750;
+}
+
+/* Last row */
+
+.post-content .aia-comparison-table tbody tr:last-child th,
+.post-content .aia-comparison-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .post-content .aia-comparison-table {
+    margin: 16px 0 22px;
+  }
+
+  .post-content .aia-comparison-table__intro {
+    padding: 11px 13px;
+  }
+
+  .post-content .aia-comparison-table table {
+    min-width: 600px;
+  }
+
+  .post-content .aia-comparison-table thead th,
+  .post-content .aia-comparison-table tbody th,
+  .post-content .aia-comparison-table tbody td {
+    padding: 11px 12px;
+    font-size: 12px;
+  }
+}
+
+
+
+/* AIA — Implementation Approach Heading */
+
+.post-content .aia-implementation-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 30px 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e8ebef;
+}
+
+.aia-implementation-heading__number {
+  flex-shrink: 0;
+  color: #b48a50;
+  font-size: 43px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.05em;
+}
+
+.aia-implementation-heading__separator {
+  flex-shrink: 0;
+  width: 2px;
+  height: 40px;
+  background: #d6b98d;
+  border-radius: 2px;
+}
+
+.aia-implementation-heading__content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.aia-implementation-heading__eyebrow {
+  color: #a47a45;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .11em;
+  line-height: 1.3;
+}
+
+.post-content .aia-implementation-heading h3 {
+  margin: 0 !important;
+  color: #26364b;
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+
+@media (max-width: 650px) {
+  .post-content .aia-implementation-heading {
+    gap: 12px;
+    margin: 24px 0 13px;
+    padding-bottom: 10px;
+  }
+
+  .aia-implementation-heading__number {
+    font-size: 36px;
+  }
+
+  .aia-implementation-heading__separator {
+    height: 35px;
+  }
+
+  .post-content .aia-implementation-heading h3 {
+    font-size: 20px;
+  }
+}
+
+
+
+
+/* AIA — Refined Architectural Assessment Strip */
+
+.post-content .aia-assessment-strip {
+  display: grid;
+  grid-template-columns: 125px minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: stretch;
+  width: 100%;
+  margin: 19px 0 23px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #dfe4eb;
+  border-radius: 9px;
+  box-shadow: 0 5px 20px rgba(31, 47, 67, .065);
+  box-sizing: border-box;
+}
+
+/* Dark editorial identity panel */
+
+.aia-assessment-strip__identity {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 15px;
+  background: linear-gradient(145deg, #30435b, #202e42);
+  color: #e7edf5;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .09em;
+  line-height: 1.6;
+}
+
+.aia-assessment-strip__identity::after {
+  content: "";
+  width: 27px;
+  height: 2px;
+  background: #c39a62;
+  border-radius: 2px;
+}
+
+.aia-assessment-strip__icon {
+  color: #d8b47c;
+  font-size: 24px;
+  line-height: 1;
+}
+
+/* Shared assessment columns */
+
+.aia-assessment-strip__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 15px 17px;
+  border-left: 1px solid #e6eaf0;
+}
+
+/* Subtle vertical color accents */
+
+.aia-assessment-strip__item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #b48a50;
+}
+
+.aia-assessment-strip__item--tradeoff {
+  background: #f8f9fb;
+}
+
+.aia-assessment-strip__item--tradeoff::before {
+  background: #8190a3;
+}
+
+/* Column headings */
+
+.aia-assessment-strip__label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 7px;
+  color: #26364b;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.aia-assessment-strip__label strong {
+  font-weight: 800;
+  letter-spacing: .01em;
+}
+
+.aia-assessment-strip__label span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 5px;
+  background: #f6efe4;
+  color: #a47a45;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.aia-assessment-strip__item--tradeoff
+.aia-assessment-strip__label span {
+  background: #e9edf2;
+  color: #64748b;
+}
+
+/* Body text */
+
+.post-content .aia-assessment-strip__item p {
+  margin: 0 !important;
+  color: #526073;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+/* Keep the horizontal strip on smaller screens */
+
+@media (max-width: 700px) {
+  .post-content .aia-assessment-strip {
+    grid-template-columns: 110px 245px 280px;
+    overflow-x: auto;
+  }
+
+  .aia-assessment-strip__identity {
+    padding: 12px;
+  }
+
+  .aia-assessment-strip__item {
+    padding: 12px 13px;
+  }
+}
