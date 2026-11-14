@@ -53,7 +53,7 @@
   <div class="reading-progress-bar"></div>
 
   <header class="hero">
-    
+
     {% include "nav.njk" %}
 
     <!-- 🔥 NEW: overlay for mobile -->
@@ -164,8 +164,10 @@
     });
   </script>
 
-  <!-- COPY BUTTON FOR AIA CODE EDITORS -->
+  <!-- COPY BUTTONS FOR AIA CODE EDITORS AND AI PROMPTS -->
   <script>
+
+    /* Existing DAX / SQL / Power Fx code editor copy */
     async function copyAiaCode(button) {
       const editor = button.closest(".aia-code");
       const code = editor?.querySelector(".aia-code__pre code");
@@ -189,7 +191,31 @@
         console.error("Unable to copy code:", error);
       }
     }
+
+    /* New AI investigation prompt copy */
+    async function copyAiaPrompt(button) {
+      const container = button.closest(".aia-ai-prompt");
+      const prompt = container?.querySelector(".aia-ai-prompt__text");
+      const label = button.querySelector(".aia-ai-prompt__copy-label");
+
+      if (!prompt || !label) return;
+
+      try {
+        const text = prompt.textContent.trim();
+        await navigator.clipboard.writeText(text);
+
+        label.textContent = "Copied!";
+
+        setTimeout(() => {
+          label.textContent = "Copy prompt";
+        }, 2000);
+      } catch (error) {
+        console.error("Unable to copy prompt:", error);
+      }
+    }
+
   </script>
 
 </body>
 </html>
+
