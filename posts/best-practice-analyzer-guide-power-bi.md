@@ -17,8 +17,6 @@ Do you want to save tons of efforts to check if your data model and PBIX file fo
 
 Best Practice Analyser allows to define or import best practices. It will make sure that we do not violate the best practices while developing a dashboard. Isn't it exciting!! 
 
-<!-- IMAGE: describe-what-the-image-will-show -->
-
 Before we start make sure you already have Tabular Editor version 2.24.1 installed on your system. To install it do visit this [link](https://github.com/TabularEditor/TabularEditor) and select the link for windows installer. Once Tabular Editor is installed it will reflect in your PBIX file under external tool.
 
 ![Best Practice Analyzer overview](/assets/images/best-practice-analyzer-guide-power-bi/step-1.png)
