@@ -1,2 +1,6 @@
+# Old Netlify address -> same page on the main domain.
+# "!" forces the redirect even though the page exists. Deploy previews use other hosts and are unaffected.
+https://analystinaction.netlify.app/*  https://analystinaction.com/:splat  301!
+
 # Old tag URL linked from newer posts -> canonical tag page
 /tags/power-bi/  /tags/powerbi/  301
