@@ -2,6 +2,7 @@
 layout: base.njk
 title: About Me | Analyst in Action
 permalink: /about/
+heroH1: true
 description: Learn more about Tarun Gupta and the story behind Analyst in Action—a publication sharing practical lessons from enterprise Business Intelligence, Power BI, and modern analytics.
 ---
 

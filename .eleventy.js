@@ -1,6 +1,48 @@
 module.exports = function (eleventyConfig) {
 
   /* ============================= */
+  /* TOPIC TAGS + NORMALISATION */
+  /* ============================= */
+
+  // Tags that get their own /tags/<tag>/ page.
+  const topicTags = [
+    "dax",
+    "powerbi",
+    "data-modeling",
+    "performance",
+    "tools",
+    "architecture",
+    "deployment",
+    "fabric",
+    "capacity",
+    "best-practices",
+    "ai"
+  ];
+
+  // "Power BI", "power-bi", "powerbi" and "POWERBI" all resolve to "powerbi".
+  const tagKey = (tag) => String(tag).toLowerCase().replace(/[^a-z0-9]/g, "");
+  const canonicalTags = {};
+  topicTags.forEach((tag) => {
+    canonicalTags[tagKey(tag)] = tag;
+  });
+  const normalizeTag = (tag) => canonicalTags[tagKey(tag)] || tag;
+
+  // Normalised, de-duplicated tag list without Eleventy's internal tags.
+  const normalizeTags = (tags) => {
+    const list = Array.isArray(tags) ? tags : (tags ? [tags] : []);
+    const out = [];
+    list.forEach((tag) => {
+      if (tag === "posts" || tag === "all" || tag === "nav") return;
+      const normalized = normalizeTag(tag);
+      if (!out.includes(normalized)) out.push(normalized);
+    });
+    return out;
+  };
+
+  eleventyConfig.addFilter("normalizeTag", normalizeTag);
+  eleventyConfig.addFilter("normalizedTags", normalizeTags);
+
+  /* ============================= */
   /* IGNORE UNUSED FOLDERS */
   /* ============================= */
 
@@ -12,6 +54,7 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy("style.css");
   eleventyConfig.addPassthroughCopy("robots.txt");
+  eleventyConfig.addPassthroughCopy("_redirects");
   eleventyConfig.addPassthroughCopy("assets");
 
   /* ============================= */
@@ -100,19 +143,20 @@ module.exports = function (eleventyConfig) {
   /* ALLOWED TOPIC TAGS */
   /* ============================= */
 
-  eleventyConfig.addGlobalData("topicTags", [
-    "dax",
-    "powerbi",
-    "data-modeling",
-    "performance",
-    "tools",
-    "architecture",
-    "deployment",
-    "fabric",
-    "capacity",
-    "best-practices",
-    "ai"
-  ]);
+  // One collection per topic tag, keyed "topic-<tag>". Matching is done on
+  // normalised tags, so posts tagged "Power BI" or "DAX" are included, and
+  // hyphenated tags such as data-modeling and best-practices work too.
+  topicTags.forEach((tag) => {
+    eleventyConfig.addCollection("topic-" + tag, (api) =>
+      sortByDateDesc(
+        api
+          .getFilteredByGlob("./posts/*.md")
+          .filter((post) => normalizeTags(post.data.tags).includes(tag))
+      )
+    );
+  });
+
+  eleventyConfig.addGlobalData("topicTags", topicTags);
 
   /* ============================= */
   /* TAG LABEL HELPER */

@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://analystinaction.netlify.app/sitemap.xml
-
-
+Sitemap: https://analystinaction.com/sitemap.xml

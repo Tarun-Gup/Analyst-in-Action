@@ -4,35 +4,59 @@
 <head>
   <meta charset="UTF-8">
 
-  <title>
-    {% if title %}
-      {{ title }} | Analyst in Action
+  {# ---- SEO values: title, description, social tags ---- #}
+  {% set siteDescription = "Practical insights on Power BI, DAX, data modeling, and real-world Business Intelligence projects." %}
+  {% set baseTitle = title %}
+  {% set metaDescription = description or siteDescription %}
+  {% if title == "Blog" and pagination and pagination.pageNumber > 0 %}
+    {% set baseTitle = "Blog – Page " ~ (pagination.pageNumber + 1) %}
+    {% set metaDescription = "More Power BI, DAX, data modeling and enterprise BI articles from Analyst in Action. Page " ~ (pagination.pageNumber + 1) ~ " of the blog archive." %}
+  {% endif %}
+  {% if baseTitle and ("Analyst in Action" in baseTitle) %}
+    {% set fullTitle = baseTitle %}
+  {% elif baseTitle %}
+    {% set fullTitle = baseTitle ~ " | Analyst in Action" %}
+  {% else %}
+    {% set fullTitle = "Analyst in Action" %}
+  {% endif %}
+  {% set ogTitle = baseTitle or "Analyst in Action" %}
+  {% if tags and ("posts" in tags) %}
+    {% set ogType = "article" %}
+  {% else %}
+    {% set ogType = "website" %}
+  {% endif %}
+  {% if featuredImage %}
+    {% if featuredImage.startsWith("http") %}
+      {% set ogImage = featuredImage %}
     {% else %}
-      Analyst in Action
+      {% set ogImage = site.url ~ featuredImage %}
     {% endif %}
-  </title>
+  {% else %}
+    {% set ogImage = site.url ~ "/assets/images/og.jpg" %}
+  {% endif %}
+
+  <title>{{ fullTitle }}</title>
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  {% if description %}
-    <meta name="description" content="{{ description }}">
-  {% else %}
-    <meta name="description" content="Practical insights on Power BI, DAX, data modeling, and real-world Business Intelligence projects.">
-  {% endif %}
+  <meta name="description" content="{{ metaDescription }}">
 
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+{%- if noindex %}
+  <meta name="robots" content="noindex, follow">
+  {%- endif %}
 
-  <meta property="og:title" content="{% if title %}{{ title }} | Analyst in Action{% else %}Analyst in Action{% endif %}">
-  <meta property="og:type" content="article">
+  <meta property="og:title" content="{{ ogTitle }}">
+  <meta property="og:type" content="{{ ogType }}">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-  <meta property="og:description" content="{% if description %}{{ description }}{% else %}Practical insights on Power BI, DAX, data modeling, and real-world Business Intelligence projects.{% endif %}">
+  <meta property="og:description" content="{{ metaDescription }}">
   <meta property="og:site_name" content="Analyst in Action">
-  <meta property="og:image" content="{{ site.url }}/assets/images/og.jpg">
+  <meta property="og:image" content="{{ ogImage }}">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{% if title %}{{ title }} | Analyst in Action{% else %}Analyst in Action{% endif %}">
-  <meta name="twitter:description" content="{% if description %}{{ description }}{% else %}Practical insights on Power BI, DAX, data modeling, and real-world Business Intelligence projects.{% endif %}">
-  <meta name="twitter:image" content="{{ site.url }}/assets/images/og.jpg">
+  <meta name="twitter:title" content="{{ ogTitle }}">
+  <meta name="twitter:description" content="{{ metaDescription }}">
+  <meta name="twitter:image" content="{{ ogImage }}">
 
   <link rel="icon" href="/assets/favicon.ico">
   <link rel="stylesheet" href="/style.css">
@@ -60,7 +84,11 @@
     <div class="menu-overlay"></div>
 
     <div class="hero-content">
-      <h1>Power BI, built for real-world use.</h1>
+      {% if heroH1 %}
+        <h1>Power BI, built for real-world use.</h1>
+      {% else %}
+        <div class="hero-title">Power BI, built for real-world use.</div>
+      {% endif %}
       <p>
         Lessons from actual reports, data models, and business problems.
       </p>

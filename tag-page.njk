@@ -5,9 +5,12 @@ pagination:
   size: 1
   alias: tag
 permalink: "/tags/{{ tag }}/"
+eleventyComputed:
+  title: "{{ tag | tagLabel }} Articles"
+  description: "{{ tag | tagLabel }} articles from Analyst in Action: practical lessons and experiments from real Power BI and enterprise BI projects."
 ---
 
-{% set posts = collections[tag] %}
+{% set posts = collections["topic-" ~ tag] %}
 
 <h1>{{ tag | tagLabel }}</h1>
 

@@ -28,12 +28,13 @@ layout: base.njk
       </p>
     {% endif %}
 
-    {% if tags and tags.length %}
+    {% set postTags = tags | normalizedTags %}
+    {% if postTags.length %}
       <div class="post-tags">
-        {% for tag in tags %}
-          {% if tag != "posts" and tag != "all" and tag != "nav" %}
-            <a class="tag" href="/tags/{{ tag | slug }}/">
-              {{ tag | replace("-", " ") }}
+        {% for tag in postTags %}
+          {% if topicTags.includes(tag) %}
+            <a class="tag" href="/tags/{{ tag }}/">
+              {{ tag | tagLabel }}
             </a>
           {% endif %}
         {% endfor %}
@@ -85,18 +86,20 @@ layout: base.njk
     <div class="recommended-grid">
 
       {% set currentPost = page.url %}
+      {% set currentTags = tags | normalizedTags %}
       {% set recommendations = [] %}
       {% set selectedUrls = [] %}
 
       {# STEP 1: Find tag-based matches #}
-      {% for post in collections.posts %}
+      {% for post in collections.posts | reverse %}
 
         {% if post.url != currentPost %}
 
           {% set matchCount = 0 %}
 
-          {% for tag in tags %}
-            {% if tag in post.data.tags %}
+          {% set otherTags = post.data.tags | normalizedTags %}
+          {% for tag in currentTags %}
+            {% if tag in otherTags %}
               {% set matchCount = matchCount + 1 %}
             {% endif %}
           {% endfor %}
@@ -127,7 +130,7 @@ layout: base.njk
 
       {# STEP 4: Fallback → latest posts if needed #}
       {% if finalPosts.length < 3 %}
-        {% for post in collections.posts | reverse %}
+        {% for post in collections.posts %}
           {% if finalPosts.length < 3 %}
             {% if post.url != currentPost and (post.url not in selectedUrls) %}
 

@@ -1,6 +1,8 @@
 ---
 layout: base.njk
-title: Home
+title: "Power BI & DAX Lessons from Real BI Projects"
+description: "Practical Power BI, DAX and data modeling lessons from real enterprise BI projects: investigations, experiments and decisions, not just tutorials."
+heroH1: true
 ---
 
 <!-- FULL WIDTH HERO -->
@@ -35,7 +37,7 @@ title: Home
           </h3>
 
           <div class="post-tags">
-            {% for tag in featured.data.tags %}
+            {% for tag in featured.data.tags | normalizedTags %}
               {% if topicTags.includes(tag) %}
                 <a class="tag" href="/tags/{{ tag }}/">
                   {{ tag | tagLabel }}
@@ -76,7 +78,7 @@ title: Home
               </h3>
 
               <div class="post-tags">
-                {% for tag in post.data.tags %}
+                {% for tag in post.data.tags | normalizedTags %}
                   {% if topicTags.includes(tag) %}
                     <a class="tag" href="/tags/{{ tag }}/">
                       {{ tag | tagLabel }}

@@ -1,6 +1,7 @@
 ---
 layout: base.njk
 title: Start Here
+description: "Not sure where to begin? Start here for the best Analyst in Action articles on Power BI, DAX, data modeling and enterprise BI, organised by topic."
 permalink: /start-here/
 ---
 
