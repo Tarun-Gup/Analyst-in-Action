@@ -4,6 +4,7 @@ pagination:
   data: topicTags
   size: 1
   alias: tag
+  addAllPagesToCollections: true
 permalink: "/tags/{{ tag }}/"
 eleventyComputed:
   title: "{{ tag | tagLabel }} Articles"

@@ -5,24 +5,28 @@ eleventyExcludeFromCollections: true
 ---
 
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{#- Any page with noindex: true is skipped (see noindexUrls in .eleventy.js). #}
 {#- Standalone pages: explicit list so nothing unexpected is ever published. #}
 {%- set staticPages = ["/", "/blog/", "/about/", "/contact/", "/start-here/", "/training/", "/privacy/", "/terms/", "/disclaimer/"] %}
 {%- for url in staticPages %}
+{%- if url not in collections.noindexUrls %}
 <url>
   <loc>https://analystinaction.com{{ url }}</loc>
 </url>
+{%- endif %}
 {%- endfor %}
 {#- Topic pages: only those with at least 3 posts. #}
 {%- for tag in topicTags %}
-{%- if collections["topic-" ~ tag] | length >= 3 %}
+{%- set tagUrl = "/tags/" ~ tag ~ "/" %}
+{%- if collections["topic-" ~ tag] | length >= 3 and tagUrl not in collections.noindexUrls %}
 <url>
-  <loc>https://analystinaction.com/tags/{{ tag }}/</loc>
+  <loc>https://analystinaction.com{{ tagUrl }}</loc>
 </url>
 {%- endif %}
 {%- endfor %}
 {#- Posts: skip any marked noindex. lastmod is the post's front-matter date. #}
 {%- for post in collections.posts %}
-{%- if not post.data.noindex %}
+{%- if post.url not in collections.noindexUrls %}
 <url>
   <loc>https://analystinaction.com{{ post.url }}</loc>
   <lastmod>{{ post.date.toISOString().slice(0, 10) }}</lastmod>

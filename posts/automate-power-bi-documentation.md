@@ -24,7 +24,7 @@ Okay, but before jumping into tools and automation, it helps to be clear about w
 
 ---
 
-# What does Power BI documentation mean?
+## What does Power BI documentation mean?
 
 As mentioned above, we need to first decide on the type of documentation you need. Power BI documentation can mainly cover: you can document the dataset, data model, and usage of data across different platforms.
 
@@ -34,7 +34,7 @@ As mentioned above, we need to first decide on the type of documentation you nee
 
 ---
 
-# Tools to Document
+## Tools to Document
 
 Now that we know the things that you can document, it is time to see how we can create the documents. For a BI developer, the obvious choice is to give me one tool, and I will document everything there. But unfortunately, that is not the case with documentation. For every scenario, there is a separate choice of tools.
 
@@ -115,11 +115,11 @@ We can answer everything related to the platform. Questions like which reports a
 
 ---
 
-# Power BI REST APIs
+## Power BI REST APIs
 
 Final advice is to start with the core, document with the help of DAX Studio, and develop it as a habit. Slowly improve this with Tabular Editor and REST API layers instead of trying to perfect everything on day one.
 
-# Can I automate this completely?
+## Can I automate this completely?
 
 Yes, this is a tricky one. In most cases, documentation can only be automated up to a point. The parts that work well are the ones Power BI already stores for you, such as tables, columns, measures, relationships, and which reports use a dataset. Instead of writing these down manually, you can simply pull them from the model and the Power BI service.
 
@@ -133,7 +133,7 @@ The result is documentation that stays accurate but doesn’t fix itself. Automa
 
 ---
 
-# Practical Setup from Scratch 
+## Practical Setup from Scratch 
 
 This looks like a big task, and a literal add-on, but you will realise what exactly you are missing if you haven't started documenting yet. The biggest mistake is with such things are we are looking to perfect this from day 1 itself, but documentation is a thing that will improve day by day. You can start with something very basic and get in the habit of doing this. At this point, don't think about the automation.
 

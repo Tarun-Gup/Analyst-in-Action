@@ -158,6 +158,11 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.addGlobalData("topicTags", topicTags);
 
+  // URLs of every page with noindex: true, so the sitemap can skip them.
+  eleventyConfig.addCollection("noindexUrls", (api) =>
+    api.getAll().filter((item) => item.data.noindex).map((item) => item.url)
+  );
+
   /* ============================= */
   /* TAG LABEL HELPER */
   /* ============================= */

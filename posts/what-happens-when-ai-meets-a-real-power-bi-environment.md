@@ -3,7 +3,7 @@ title: "What Happens When AI Meets a Real Power BI Environment?"
 layout: post.njk
 date: 2026-06-13
 description: "Agentic analytics relies on more than AI. This article explores why metadata, ownership, semantic models, and reporting standards may become some of its most important foundations."
-featuredImage: /assets/images/what-happens-when-ai-meets-a-real-power-bi-environment/Cover.png
+featuredImage: /assets/images/what-happens-when-ai-meets-a-real-power-bi-environment/cover.png
 tags:
   - posts
   - powerbi
