@@ -61,9 +61,11 @@
   {# ---- Structured data (schema.org JSON-LD) ---- #}
   {% set ldAuthor = {
     "@type": "Person",
-    "name": "Tarun Gupta",
-    "url": site.url ~ "/about/",
-    "sameAs": ["https://www.linkedin.com/in/tarun-gupta-3a0082141/"]
+    "name": author.name,
+    "jobTitle": author.jobTitle,
+    "image": site.url ~ author.image,
+    "url": site.url ~ author.aboutUrl,
+    "sameAs": [author.linkedin]
   } %}
   {% set ldPublisher = {
     "@type": "Organization",

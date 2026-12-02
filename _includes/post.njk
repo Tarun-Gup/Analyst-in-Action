@@ -18,7 +18,8 @@ layout: base.njk
 
     {% if date %}
       <p class="post-meta">
-        Published {{ date | readableDate }}
+        <span class="post-byline"><img class="byline-photo" src="{{ author.image }}" alt="" width="24" height="24">By <a href="{{ author.aboutUrl }}">{{ author.name }}</a></span>
+        <span class="post-meta-sep">•</span> Published {{ date | readableDate }}
         {% if updated %}
           • Updated {{ updated | readableDate }}
         {% endif %}
@@ -76,6 +77,8 @@ layout: base.njk
   <div class="post-content">
     {{ content | safe }}
   </div>
+
+  {% include "author-box.njk" %}
 
   <!-- ✅ Recommended Articles -->
   {% if tags %}

@@ -1,0 +1,9 @@
+{
+  "name": "Tarun Gupta",
+  "jobTitle": "Senior Business Intelligence Analyst",
+  "location": "Belgium",
+  "bio": "I spend most of my time on enterprise BI — semantic models, governance, automation, Databricks, and Microsoft Fabric. The posts here usually start with a real problem: a KPI that didn't add up, a model that got out of hand, or a \"small\" change that turned out not to be. I write them up so you can skip a few of the mistakes I made.",
+  "image": "/assets/images/author/tarun-gupta.jpg",
+  "aboutUrl": "/about/",
+  "linkedin": "https://www.linkedin.com/in/tarun-gupta-3a0082141/"
+}

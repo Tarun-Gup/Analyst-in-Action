@@ -1,0 +1,17 @@
+<aside class="author-box" aria-label="About the author" data-pagefind-ignore>
+  <img class="author-box-photo"
+       src="{{ author.image }}"
+       alt="{{ author.name }}"
+       width="128" height="128"
+       loading="lazy" decoding="async">
+  <div class="author-box-text">
+    <p class="author-box-label">Written by</p>
+    <p class="author-box-name">{{ author.name }}</p>
+    <p class="author-box-role">{{ author.jobTitle }} · {{ author.location }}</p>
+    <p class="author-box-bio">{{ author.bio }}</p>
+    <p class="author-box-links">
+      <a href="{{ author.aboutUrl }}">More about me</a>
+      <a href="{{ author.linkedin }}" target="_blank" rel="noopener">Connect on LinkedIn</a>
+    </p>
+  </div>
+</aside>
