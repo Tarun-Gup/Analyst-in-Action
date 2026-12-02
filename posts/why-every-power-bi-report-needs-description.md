@@ -34,7 +34,7 @@ Let's move to the next step and provide the description of one of the columns. W
 
 ![](/assets/images/why-every-power-bi-report-needs-description/step-3.png)
 
-That's one of the approaches, you can do the same with TMDL view and you can use external tools such as Tabular Editor to do the same. What is TMDL? Here is a quick read on the [introduction to the TMDL view](/posts/uintroduction-to-tmdl-power-bi/). This article will provide you with everything you can do with TMDL view. Let's see how we can provide a description in Tabular Editor. FYI, I am using Tabular Editor version 2. Select the column (Segment) and you can provide the description in the highlighted area by double-clicking on it. Hit save and the changes will be reflected in your report.
+That's one of the approaches, you can do the same with TMDL view and you can use external tools such as Tabular Editor to do the same. What is TMDL? Here is a quick read on the [introduction to the TMDL view](/posts/introduction-to-tmdl-power-bi/). This article will provide you with everything you can do with TMDL view. Let's see how we can provide a description in Tabular Editor. FYI, I am using Tabular Editor version 2. Select the column (Segment) and you can provide the description in the highlighted area by double-clicking on it. Hit save and the changes will be reflected in your report.
 
 ![](/assets/images/why-every-power-bi-report-needs-description/step-4.png)
 

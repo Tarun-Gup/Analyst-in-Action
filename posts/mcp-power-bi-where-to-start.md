@@ -3,7 +3,7 @@ title: "MCP in Power BI: Where to Start and What It Actually Looks Like"
 layout: post.njk
 date: 2026-04-19
 description: "A practical guide to getting started with MCP in Power BI, covering setup, real use cases, and lessons learned from applying it on real models."
-featuredImage: /assets/images/mcp-power-bi-where-to-start/cover.png
+featuredImage: /assets/images/mcp-power-bi-where-to-start/cover.jpg
 tags:
   - posts
   - powerbi
@@ -44,7 +44,7 @@ You’ll also notice that not every question actually needs a report. Some quest
 
 At a basic level, what’s happening behind the scenes is straightforward. You ask a question, the system translates it into a query, your Power BI model runs that query, and the result comes back using the same measures and logic you’ve already defined. You’re not rebuilding anything, you’re just accessing it differently. Simple, right😅
 
-![](/assets/images/mcp-power-bi-where-to-start/step-1.png)
+![](/assets/images/mcp-power-bi-where-to-start/step-1.jpg)
 
 > **Pro tip:**  The first time you try this, you’ll usually see one of two outcomes. Either the model responds cleanly and gives you exactly what you expect, or it struggles unless a report is guiding the interaction. Both are useful signals. Because at that point, it’s no longer about MCP itself; it’s about how well your model holds up when it’s used this way.
 

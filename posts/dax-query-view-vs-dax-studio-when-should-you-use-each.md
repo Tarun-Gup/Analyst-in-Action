@@ -3,7 +3,7 @@ title: "DAX Query View vs. DAX Studio: When Should You Use Each in Power BI?"
 layout: post.njk
 date: 2026-06-27
 description: "Learn when to use DAX Query View and when to switch to DAX Studio through a practical investigation workflow for debugging and performance troubleshooting in PowerBI"
-featuredImage: /assets/images/dax-query-view-vs-dax-studio-when-should-you-use-each/cover.png
+featuredImage: /assets/images/dax-query-view-vs-dax-studio-when-should-you-use-each/cover.jpg
 tags:
   - posts
   - Power BI
@@ -42,11 +42,11 @@ A message like *"This number looks wrong"* could point to the calculation, the f
 
 Over time, that simple change has given me a much more structured way to investigate Power BI models.
 
-![](/assets/images/dax-query-view-vs-dax-studio-when-should-you-use-each/step-1.png)
+![](/assets/images/dax-query-view-vs-dax-studio-when-should-you-use-each/step-1.jpg)
 
 Whenever I receive a message like this, I don't jump straight into the DAX. I work through the same sequence of questions every time.
 
-![](/assets/images/dax-query-view-vs-dax-studio-when-should-you-use-each/step-2.png)
+![](/assets/images/dax-query-view-vs-dax-studio-when-should-you-use-each/step-2.jpg)
 
 Let's start with the first question I try to answer during almost every investigation.
 

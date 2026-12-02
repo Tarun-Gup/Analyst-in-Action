@@ -3,7 +3,7 @@ title: "Build a Power BI Action Center That Goes Beyond Dashboards"
 layout: post.njk
 date: 2026-10-19
 description: "What happens after Power BI detects a problem? Build an Action Center using Power Automate, Power Apps, and Dataverse to turn KPI exceptions into tracked investigations, clear ownership, and follow-through"
-featuredImage: /assets/images/build-power-bi-action-center-that-goes-beyond-dashboards/cover.png
+featuredImage: /assets/images/build-power-bi-action-center-that-goes-beyond-dashboards/cover.jpg
 tags:
   - posts
   - Power BI

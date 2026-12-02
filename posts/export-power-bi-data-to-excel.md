@@ -3,7 +3,7 @@ title: "Exporting Data from Power BI to Excel: Options, Limitations, and Better 
 layout: post.njk
 date: 2026-03-09
 description: "Learn how exporting data from Power BI to Excel works, the limitations to consider, its impact on capacity, and better alternatives such as paginated reports and automated extracts."
-featuredImage: /assets/images/export-power-bi-data-to-excel/cover.png
+featuredImage: /assets/images/export-power-bi-data-to-excel/cover.jpg
 tags:
   - posts
   - powerbi

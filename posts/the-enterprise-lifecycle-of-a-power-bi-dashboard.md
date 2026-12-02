@@ -3,7 +3,7 @@ title: "The Enterprise Lifecycle of a Power BI Dashboard"
 layout: post.njk
 date: 2026-07-11
 description: "What happens after a Power BI dashboard goes live? Explore the overlooked stages that determine whether it becomes a trusted product or just another report."
-featuredImage: /assets/images/the-enterprise-lifecycle-of-a-power-bi-dashboard/cover.png
+featuredImage: /assets/images/the-enterprise-lifecycle-of-a-power-bi-dashboard/cover.jpg
 tags:
   - posts
   - Power BI
@@ -32,7 +32,7 @@ Most projects stop there. Enterprise BI doesn't. In last week's [BI Bits edition
 
 ## The Enterprise Dashboard Lifecycle
 
-![](/assets/images/the-enterprise-lifecycle-of-a-power-bi-dashboard/step-1.png)
+![](/assets/images/the-enterprise-lifecycle-of-a-power-bi-dashboard/step-1.jpg)
 
 Most dashboard projects focus almost entirely on getting to deployment. Once the report is published, it's tempting to think the work is finished. In enterprise BI, that's rarely true.
 
@@ -91,7 +91,7 @@ A few weeks after release, I revisit the dashboard with three questions in mind.
 
 One mistake I made early on was assuming that every dashboard should keep evolving. Experience taught me otherwise. Some dashboards need another development sprint because the business has moved on. 
 
-![](/assets/images/the-enterprise-lifecycle-of-a-power-bi-dashboard/step-2.png)
+![](/assets/images/the-enterprise-lifecycle-of-a-power-bi-dashboard/step-2.jpg)
 
 The goal isn't to keep adding functionality. It's to make deliberate decisions about where the next investment will create the greatest value.
 
@@ -109,7 +109,7 @@ The goal isn't to keep adding functionality. It's to make deliberate decisions a
 
 One lesson enterprise BI has taught me is that enhancement requests are rarely about the feature being requested.
 
-![](/assets/images/the-enterprise-lifecycle-of-a-power-bi-dashboard/step-3.png)
+![](/assets/images/the-enterprise-lifecycle-of-a-power-bi-dashboard/step-3.jpg)
 
 On the surface, someone might ask for another KPI, an export button, or a new page. It's tempting to treat those as isolated tasks and add them straight to the backlog. Over time, though, I've found that the request itself is often just the symptom. The more interesting question is what prompted it in the first place.
 
@@ -140,7 +140,7 @@ I've learned that users usually bring solutions rather than problems. They tell 
 
 Every enterprise BI environment accumulates dashboards. Very few intentionally reduce them.
 
-![](/assets/images/the-enterprise-lifecycle-of-a-power-bi-dashboard/step-4.png)
+![](/assets/images/the-enterprise-lifecycle-of-a-power-bi-dashboard/step-4.jpg)
 
 Every new dashboard solves a business problem, but it also introduces another product to maintain, support, and govern. Over time, business priorities change, KPIs evolve, teams reorganise, and new dashboards appear. Before long, multiple reports begin answering similar questions. None of them are technically wrong, but together they make it harder for the business to know which one to trust.
 

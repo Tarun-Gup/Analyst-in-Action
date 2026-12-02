@@ -18,9 +18,9 @@ Power BI, combined with all external tools, at least the basic ones, can be a pe
 
 If you are looking for an introductory guide for the basic external tools, we got you covered. 
 
-- [Beginners guide to DAX Studio](/posts/beginners-guide-to-dax-studio/)
-- [Advanced guide to DAX Studio](/posts/advanced-guide-to-dax-studio/)
-- [Guide to Measure Killer](/posts/guide-to-measure-killer/)
+- [Beginners guide to DAX Studio](/posts/ultimate-beginners-guide-dax-studio/)
+- [Advanced guide to DAX Studio](/posts/going-beyond-dax-studio/)
+- Guide to Measure Killer
 
 Yes, you read it right and we will give you an introductory guide to all the functionalities that can be achieved with Power Ops. Okay, first things first to download Power Ops you can visit their website and I would recommend exploring it with one of your reports. You can download the free version. It will be available under the external tools section in Power BI Desktop.
 
@@ -64,7 +64,7 @@ How awesome is that? Let's explore more and head to a new section that will allo
 
 Power Ops compared both reports until the M queries. Since both of the reports are using the same tables with the same data source it will be almost similar. You can observe the different statuses "Added/Removed/Modified" based on a page that is added, removed, and modified in the destination report. 
 
-One of the last sections of Power Ops is Best Practice. Every external tool has this but I found the [Best Practice Analyser with Tabular Editor](/best-practice-analyzer-guide-power-bi/) the most effective for me. Let's head to the Best Practices section and see if this can be your favorite.
+One of the last sections of Power Ops is Best Practice. Every external tool has this but I found the [Best Practice Analyser with Tabular Editor](/posts/best-practice-analyzer-guide-power-bi/) the most effective for me. Let's head to the Best Practices section and see if this can be your favorite.
 
 ![](/assets/images/introduction-to-power-ops/step-9.png)
 

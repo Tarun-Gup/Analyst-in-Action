@@ -3,7 +3,7 @@ title: "Claude Code for Power BI: How Much Development Work Can We Really Delega
 layout: post.njk
 date: 2026-11-28
 description: "If you have to redo the work to trust the result, have you really delegated anything to AI?"
-featuredImage: /assets/images/claude-code-power-bi-development-automation/cover.png
+featuredImage: /assets/images/claude-code-power-bi-development-automation/cover.jpg
 tags:
   - posts
   - Power BI

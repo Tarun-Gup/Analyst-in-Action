@@ -3,7 +3,7 @@ title: "Build a Smarter Feedback Loop for Power BI"
 layout: post.njk
 date: 2026-10-05
 description: "From a comment in a Power BI report to a routed, enriched signal ready for review. Here’s how I’d build the loop in between."
-featuredImage: /assets/images/how-to-build-smarter-power-bi-feedback-loop/cover.png
+featuredImage: /assets/images/how-to-build-smarter-power-bi-feedback-loop/cover.jpg
 tags:
   - posts
   - Power BI
@@ -121,7 +121,7 @@ A central feedback page sounds cleaner to maintain, but it asks the user to leav
 
 So I'd keep the feedback entry point inside the reports, but not build a separate process behind each one. The same button can open a centrally managed intake and pass the report identifier with it. **The entry points are distributed; the feedback flow behind them isn't.**
 
-![](/assets/images/how-to-build-smarter-power-bi-feedback-loop/step-2.png)
+![](/assets/images/how-to-build-smarter-power-bi-feedback-loop/step-2.jpg)
 
 ## Give the Feedback Somewhere Useful to Live
 
@@ -129,7 +129,7 @@ At this point, the user has clicked the button, added some context, and submitte
 
 I’d use a **central feedback store** and keep two things clearly separated: what the user actually submitted and what we add afterwards. The original feedback stays untouched; report context, classification, owner, status, and eventually the decision or outcome build around it. If we later use AI to summarise or classify a submission, that should be an addition to the record, not a replacement for what the user said.
 
-![](/assets/images/how-to-build-smarter-power-bi-feedback-loop/step-3.png)
+![](/assets/images/how-to-build-smarter-power-bi-feedback-loop/step-3.jpg)
 
 I’d also avoid designing the store around the first version of the form. The intake will change, and the routing probably will too. A simple structure such as **submission → context → triage → decision → outcome** gives us enough room to evolve without trying to design the final version on day one.
 
@@ -284,7 +284,7 @@ Let’s say the first feedback we receive is: Revenue on this dashboard doesn’
 
 If our setup only knows about the feedback and the report it came from, there isn’t much clever routing it can do. To go further, we need one additional piece: a lightweight **product and metric registry** connecting our reports to their owners, semantic models, and key metrics. It doesn’t need to be a perfect enterprise catalog, but the relationships need to exist somewhere.
 
-![](/assets/images/how-to-build-smarter-power-bi-feedback-loop/step-1.png)
+![](/assets/images/how-to-build-smarter-power-bi-feedback-loop/step-1.jpg)
 
 Now the first Revenue complaint can trigger a wider check. The flow can look up the metric and find that Revenue appears in several other reports. Some might share the same semantic model, while another has its own calculation. Instead of waiting for more complaints, we already know which products could be affected and where the definitions or data paths start to differ.
 

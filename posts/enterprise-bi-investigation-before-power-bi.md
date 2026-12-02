@@ -3,7 +3,7 @@ title: "The Best Enterprise BI Developers Don't Start With Power BI"
 layout: post.njk
 date: 2026-07-25
 description: "Enterprise BI isn't just about building dashboards. Learn how experienced developers investigate requests, protect trusted business logic, and make better implementation decisions before opening Power BI."
-featuredImage: /assets/images/enterprise-bi-investigation-before-power-bi/cover.png
+featuredImage: /assets/images/enterprise-bi-investigation-before-power-bi/cover.jpg
 tags:
   - posts
   - Power BI
@@ -78,7 +78,7 @@ Let's put our detective hat on and treat a request like evidence changes the que
 
 Was a KPI definition changed? Are two reports showing different numbers? Does another semantic model already contain the logic? Has someone discovered a genuine gap, or simply not found what already exists?
 
-![](/assets/images/enterprise-bi-investigation-before-power-bi/step-1.png)
+![](/assets/images/enterprise-bi-investigation-before-power-bi/step-1.jpg)
 
 The request is only one piece of evidence.
 
@@ -112,7 +112,7 @@ Sometimes the answer isn't building something new at all. It's helping the busin
 
 Once I've separated the request from the underlying problem, I don't rely on intuition. Over time, I've found myself asking the same handful of questions, whether someone wants a new KPI, another report, or a change to an existing metric.
 
-![](/assets/images/enterprise-bi-investigation-before-power-bi/step-2.png)
+![](/assets/images/enterprise-bi-investigation-before-power-bi/step-2.jpg)
 
 This isn't a checklist I consciously work through every time. It's simply how my thinking has evolved after working in larger enterprise BI environments.
 
@@ -136,7 +136,7 @@ One question has saved me more rework than almost anything else. Not *"Where sho
 
 It's an easy distinction to miss because almost every layer in an enterprise BI environment can solve the same problem. The source system can. The transformation layer can. The semantic model can. Even the report can.
 
-![](/assets/images/enterprise-bi-investigation-before-power-bi/step-3.png)
+![](/assets/images/enterprise-bi-investigation-before-power-bi/step-3.jpg)
 
 The challenge isn't finding a layer where the logic works. It's deciding which layer should become responsible for it over the long term.
 

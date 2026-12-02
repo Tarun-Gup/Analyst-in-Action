@@ -20,7 +20,7 @@ Analyst in Action is where I document those investigations, the thinking behind 
 
 <div class="about-evolution">
     <img
-        src="/assets/images/about-me/analyst-in-action-evolution.png"
+        src="/assets/images/about-me/analyst-in-action-evolution.jpg"
         alt="The evolution of Analyst in Action"
         class="about-evolution-image">
 </div>

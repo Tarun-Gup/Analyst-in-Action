@@ -3,7 +3,7 @@ title: "One Model, Three Refactors: Did We Actually Simplify the DAX?"
 layout: post.njk
 date: 2026-11-13
 description: "We've all tried to make our DAX cleaner. But what if the changes that look like improvements aren't actually making our models any easier to maintain?"
-featuredImage: /assets/images/old-dax-habits-modern-power-bi-fixing-the-right-problems/cover.png
+featuredImage: /assets/images/old-dax-habits-modern-power-bi-fixing-the-right-problems/cover.jpg
 tags:
   - posts
   - DAX

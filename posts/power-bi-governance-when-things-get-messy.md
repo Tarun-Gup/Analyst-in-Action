@@ -3,7 +3,7 @@ title: "When Power BI Gets Messy: What Governance Actually Looks Like"
 layout: post.njk
 date: 2026-03-22
 description: "A practical look at what happens when a Power BI setup gets messy and how governance helps bring structure, reduce confusion, and improve trust."
-featuredImage: /assets/images/power-bi-governance-when-things-get-messy/cover.png
+featuredImage: /assets/images/power-bi-governance-when-things-get-messy/cover.jpg
 tags:
   - posts
   - powerbi
@@ -71,7 +71,7 @@ I remember one project where a sales dataset was being used across multiple repo
 
 Okay, in theory, this looks very simple, but in practice, it is not so simple for a team because it requires a change in mindset before doing any of these things. You don’t need a full governance model to start seeing improvements. If you are new to governance, here is a small takeaway from this blog. A few small steps are usually enough to make things more manageable:
 
-![Takeaways](/assets/images/power-bi-governance-when-things-get-messy/step-1.png)
+![Takeaways](/assets/images/power-bi-governance-when-things-get-messy/step-1.jpg)
 
 - Make it clear who is responsible for key datasets and reports  
 - Take a moment to check what already exists before creating something new  

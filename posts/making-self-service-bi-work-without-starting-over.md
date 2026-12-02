@@ -3,7 +3,7 @@ title: "Making Self-Service BI Work Without Starting Over"
 layout: post.njk
 date: 2026-09-20
 description: "You've spent years building your Power BI environment. Now the business wants more self-service. Where do you actually start without undoing what already works?"
-featuredImage: /assets/images/making-self-service-bi-work-without-starting-over/cover.png
+featuredImage: /assets/images/making-self-service-bi-work-without-starting-over/cover.jpg
 tags:
   - posts
   - Power BI

@@ -3,7 +3,7 @@ title: "Where Service Accounts and Service Principals Start Becoming Useful in P
 layout: post.njk
 date: 2026-05-30
 description: "Practical Power BI use cases where service accounts and service principals start becoming useful for refresh ownership, Power Automate flows, APIs, deployments, and production support"
-featuredImage: /assets/images/where-service-accounts-and-service-principals-start-becoming-useful-in-power-bi/cover.png
+featuredImage: /assets/images/where-service-accounts-and-service-principals-start-becoming-useful-in-power-bi/cover.jpg
 tags:
   - posts
   - powerbi
@@ -45,7 +45,7 @@ This is also where Power BI APIs start becoming genuinely useful. Even a small i
 
 Service principals usually become more useful as environments move deeper into deployment automation, monitoring, APIs, or backend operational processes, where automation should no longer depend on user accounts.
 
-![](/assets/images/where-service-accounts-and-service-principals-start-becoming-useful-in-power-bi/step-1.png)
+![](/assets/images/where-service-accounts-and-service-principals-start-becoming-useful-in-power-bi/step-1.jpg)
 
 ---
 
@@ -61,7 +61,7 @@ Service principals usually become more useful later, once the automation moves d
 
 Even small things like shared mailboxes, centralized Teams channels, separating production and test flows, and consistent naming conventions make these environments much easier to support as they grow.
 
-![](/assets/images/where-service-accounts-and-service-principals-start-becoming-useful-in-power-bi/step-2.png)
+![](/assets/images/where-service-accounts-and-service-principals-start-becoming-useful-in-power-bi/step-2.jpg)
 
 ---
 
@@ -75,7 +75,7 @@ This is usually where service principals start making much more sense than servi
 
 A practical shift here is moving production automation away from personal environments and into shared operational ownership; centralized repositories, scheduled cloud jobs, or shared automation workspaces.
 
-![](/assets/images/where-service-accounts-and-service-principals-start-becoming-useful-in-power-bi/step-3.png)
+![](/assets/images/where-service-accounts-and-service-principals-start-becoming-useful-in-power-bi/step-3.jpg)
 
 ---
 
@@ -94,7 +94,7 @@ Service principals usually become more useful slightly later, once deployment pi
 
 This does not mean individual developers should never have admin access. Developers still need flexibility to test and support production issues. The larger goal is simply making sure production ownership does not depend entirely on one account in long-term.
 
-![](/assets/images/where-service-accounts-and-service-principals-start-becoming-useful-in-power-bi/step-4.png)
+![](/assets/images/where-service-accounts-and-service-principals-start-becoming-useful-in-power-bi/step-4.jpg)
 
 ---
 

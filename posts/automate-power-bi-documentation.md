@@ -3,7 +3,7 @@ title: "How to Automate Power BI Documentation"
 layout: post.njk
 date: 2026-01-18
 description: "A practical guide to automating Power BI documentation using tools and best practices to improve governance, transparency, and maintainability."
-featuredImage: /assets/images/automate-documentation/cover.png
+featuredImage: /assets/images/automate-documentation/cover.jpg
 tags:
   - posts
   - powerbi

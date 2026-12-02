@@ -3,7 +3,7 @@ title: "One Change, Forty Measures: Can DAX UDFs Really Replace Calculation Grou
 layout: post.njk
 date: 2026-11-02
 description: "Calculation Groups promised one place to manage shared logic. DAX UDFs offer another. But when requirements change, does reusability actually mean less maintenance?"
-featuredImage: /assets/images/calculation-groups-vs-dax-udfs-maintenance-test/cover.png
+featuredImage: /assets/images/calculation-groups-vs-dax-udfs-maintenance-test/cover.jpg
 tags:
   - posts
   - DAX

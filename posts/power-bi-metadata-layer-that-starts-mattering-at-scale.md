@@ -3,7 +3,7 @@ title: "Power BI Metadata: The Layer That Starts Mattering at Scale"
 layout: post.njk
 date: 2026-05-15
 description: "Learn how Power BI metadata and APIs help teams understand dependencies, monitor refreshes, and manage growing Power BI environments with more confidence."
-featuredImage: /assets/images/power-bi-metadata-layer-that-starts-mattering-at-scale/cover.png
+featuredImage: /assets/images/power-bi-metadata-layer-that-starts-mattering-at-scale/cover.jpg
 tags:
   - posts
   - powerbi
@@ -56,7 +56,7 @@ A semantic model built for one report quietly starts feeding operational dashboa
 
 That’s usually where deployments start becoming uncomfortable. The difficult part is no longer making the change itself. It’s confidently understanding the impact before deployment instead of after something breaks.
 
-![Shared semantic model dependency impact](/assets/images/power-bi-metadata-layer-that-starts-mattering-at-scale/step-1.png)
+![Shared semantic model dependency impact](/assets/images/power-bi-metadata-layer-that-starts-mattering-at-scale/step-1.jpg)
 
 ### Where can you start?
 
@@ -80,7 +80,7 @@ That’s usually where cleanup discussions start becoming uncomfortable. Because
 
 And honestly, this is where metadata becomes much more useful than people initially expect. Usage visibility, workspace activity, ownership details, and report inventories suddenly become the difference between confident cleanup and simply avoiding the discussion altogether.
 
-![Workspace cleanup usage visibility](/assets/images/power-bi-metadata-layer-that-starts-mattering-at-scale/step-2.png)
+![Workspace cleanup usage visibility](/assets/images/power-bi-metadata-layer-that-starts-mattering-at-scale/step-2.jpg)
 
 ### Where can you start?
 
@@ -104,7 +104,7 @@ Checking the refresh history dataset by dataset works initially. But after a poi
 
 And honestly, this is where metadata becomes much more operational than technical. Because the goal is no longer just fixing one failed refresh. It becomes understanding patterns before they start affecting the wider environment.
 
-![Refresh overlap downstream impact](/assets/images/power-bi-metadata-layer-that-starts-mattering-at-scale/step-3.png)
+![Refresh overlap downstream impact](/assets/images/power-bi-metadata-layer-that-starts-mattering-at-scale/step-3.jpg)
 
 ### Where can you start?
 

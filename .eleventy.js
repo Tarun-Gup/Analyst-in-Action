@@ -47,6 +47,9 @@ module.exports = function (eleventyConfig) {
   /* ============================= */
 
   eleventyConfig.ignores.add("_pages_disabled/**");
+  // Working files that should never become pages
+  eleventyConfig.ignores.add("posts/TEMPLATE.html");
+  eleventyConfig.ignores.add("README.md");
 
   /* ============================= */
   /* PASSTHROUGH COPY (STATIC FILES) */

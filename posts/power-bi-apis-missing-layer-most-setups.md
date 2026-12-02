@@ -3,7 +3,7 @@ title: "Power BI APIs: The Missing Layer in Most Power BI Setups"
 layout: post.njk
 date: 2026-05-02
 description: "Learn how Power BI APIs help you manage refresh control, usage visibility, and impact analysis so your Power BI setup becomes easier to monitor, control, and scale."
-featuredImage: /assets/images/power-bi-apis-missing-layer-most-setups/cover.png
+featuredImage: /assets/images/power-bi-apis-missing-layer-most-setups/cover.jpg
 tags:
   - posts
   - powerbi
@@ -38,7 +38,7 @@ This is also where APIs started to stand out when I was experimenting with them 
 
 ## When refresh starts failing for no clear reason
 
-![](/assets/images/power-bi-apis-missing-layer-most-setups/step-1.png)
+![](/assets/images/power-bi-apis-missing-layer-most-setups/step-1.jpg)
 
 Scheduled refresh works until datasets start depending on upstream jobs or other datasets. One process finishes late, another refresh starts too early, and sometimes the source data isn’t even ready. The model keeps refreshing on schedule anyway, completely unaware of upstream failures, and you end up manually retrying things that should have worked in the first place.
 
@@ -58,7 +58,7 @@ If you’re starting out, Power Automate is usually the easiest way to set this 
 
 ## You don’t really know what’s being used
 
-![](/assets/images/power-bi-apis-missing-layer-most-setups/step-2.png)
+![](/assets/images/power-bi-apis-missing-layer-most-setups/step-2.jpg)
 
 Most teams think they have a good sense of what’s important in their Power BI setup. There are a few “known” reports, some datasets everyone talks about, and a general assumption of what’s being used.
 
@@ -80,7 +80,7 @@ Without proper visibility, everything ends up being treated the same. You spend 
 
 ## What breaks if I change this?
 
-![](/assets/images/power-bi-apis-missing-layer-most-setups/step-3.png)
+![](/assets/images/power-bi-apis-missing-layer-most-setups/step-3.jpg)
 
 A dataset change looks small until it breaks multiple reports downstream. Without dependency visibility, every change involves guesswork. Now, guess if you have a stack of 100 datasets and reports, checking them one by one will be cumbersome. 
 

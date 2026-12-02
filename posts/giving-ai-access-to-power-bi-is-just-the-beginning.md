@@ -3,7 +3,7 @@ title: "Giving AI Access to Power BI Is Just the Beginning"
 layout: post.njk
 date: 2026-08-24
 description: "AI can inspect your Semantic Model. But can it understand why it works that way? The real challenge is giving AI the context behind the model."
-featuredImage: /assets/images/giving-ai-access-to-power-bi-is-just-the-beginning/cover.png
+featuredImage: /assets/images/giving-ai-access-to-power-bi-is-just-the-beginning/cover.jpg
 tags:
   - posts
   - Power BI
@@ -119,7 +119,7 @@ The semantic model is the easiest starting point because much of that context is
 
 **Change history** could come from the PBIP repository, commits, or deployment information. **Lineage** could come from Power BI/Fabric metadata or whatever catalogue the organisation already maintains. And for **business context**, I wouldn't start by feeding AI an entire Confluence space. I'd begin with something much smaller: the KPI definition, owner, important exceptions, and the reason behind any non-obvious logic.
 
-![](/assets/images/giving-ai-access-to-power-bi-is-just-the-beginning/step-1.png)
+![](/assets/images/giving-ai-access-to-power-bi-is-just-the-beginning/step-1.jpg)
 
 The first context path might look something like:
 
@@ -325,7 +325,7 @@ Once AI can investigate properly, the tempting next step is letting it fix what 
 
 AI can inspect the model through XMLA, TMDL, or MCP, read the Git history, trace dependencies, and investigate the problem. It can even prepare the PBIP/TMDL change in a development branch and generate the tests. **My boundary would be the pull request.**
 
-![](/assets/images/giving-ai-access-to-power-bi-is-just-the-beginning/step-2.png)
+![](/assets/images/giving-ai-access-to-power-bi-is-just-the-beginning/step-2.jpg)
 
 AI can get the change ready for review, but it cannot approve its own change or push it through the deployment pipeline. The developer still reviews the diff, checks the wider impact, and decides whether it moves forward.
 

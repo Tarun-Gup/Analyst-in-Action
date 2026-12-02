@@ -3,7 +3,7 @@ title: "How to Start with Power Automate in Power BI (What Actually Matters)"
 layout: post.njk
 date: 2026-04-04
 description: "Learn how to use Power Automate in Power BI beyond basic alerts. Practical use cases to manage datasets, improve data trust, and keep your BI environment under control."
-featuredImage: /assets/images/power-automate-power-bi-what-actually-matters/cover.png
+featuredImage: /assets/images/power-automate-power-bi-what-actually-matters/cover.jpg
 tags:
   - posts
   - powerbi
@@ -91,7 +91,7 @@ The idea is not to stop people from creating new datasets. That’s not realisti
 
 This is how the flow in Power Automate looks in simpler terms
 
-![](/assets/images/power-automate-power-bi-what-actually-matters/step-2.png)
+![](/assets/images/power-automate-power-bi-what-actually-matters/step-2.jpg)
 
 ## Not all data is equal
 
@@ -107,7 +107,7 @@ All of this can be handled through Power Automate. Usage data gets evaluated on 
 
 Now your effort is not spread across everything. It’s focused where it actually matters. It actually sounds easy in text, but it requires a lot of effort for a team to set it up early
 
-![](/assets/images/power-automate-power-bi-what-actually-matters/step-3.png)
+![](/assets/images/power-automate-power-bi-what-actually-matters/step-3.jpg)
 
 ## Workspaces should not decay over time
 
@@ -121,7 +121,7 @@ This is where automation can actually help in a very practical way. You can set 
 
 From there, you introduce a simple process. Notify the owner, mark the asset for review, and give a window to respond. If there’s no response, you move it to an archive workspace or clean it up based on your rules. Now, cleanup is no longer dependent on someone remembering to do it. It becomes part of how the workspace maintains itself.
 
-![](/assets/images/power-automate-power-bi-what-actually-matters/step-4.png)
+![](/assets/images/power-automate-power-bi-what-actually-matters/step-4.jpg)
 
 ---
 
