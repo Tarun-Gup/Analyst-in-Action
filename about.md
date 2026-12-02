@@ -30,7 +30,11 @@ Analyst in Action is where I document those investigations, the thinking behind 
 ---
 ## Meet the Author
 
-My name is **Tarun Gupta**, and I work on enterprise Business Intelligence solutions based in Belgium.
+<img class="about-author-photo" src="/assets/images/author/tarun-gupta-400.jpg" alt="Tarun Gupta" width="400" height="400">
+
+My name is **Tarun Gupta**. I'm a Senior Business Intelligence Analyst based in Belgium, and I've been working with Power BI since 2020. Before moving into enterprise BI, I spent a lot of time on hands-on training and freelance projects, which turned out to be the best way to learn: real data, real deadlines, and nobody to blame but me.
+
+I don't have a wall of certifications. Almost everything I know comes from trying things, watching some of them break, and working out why. That's also why the posts here read more like investigations than tutorials.
 
 Over the years, my work has taken me far beyond building dashboards into semantic models, governance, automation, Databricks, Microsoft Fabric, and the operational side of analytics. What keeps me interested, though, isn't the technology. It's the questions behind it.
 
@@ -41,6 +45,14 @@ Outside of work, you'll usually find me writing, experimenting with new ideas, o
 *I don't have all the answers but I do enjoy chasing the right questions.*
 
 Thanks for stopping by. I hope you find something here that makes your next BI decision just a little easier.
+
+## What I work on
+
+- **Semantic models** that stay understandable after the tenth change request
+- **Governance and deployment**: workspaces, Dev/Test/Prod, and keeping track of who owns what
+- **Automation**: Power Automate, the Power BI REST APIs, and service principals doing the boring bits
+- **Platform work** with Microsoft Fabric, Databricks, and capacity that occasionally misbehaves
+- **Adoption**: finding out whether people actually use what we build, and what to do when they don't
 
 ## Let's Connect
 

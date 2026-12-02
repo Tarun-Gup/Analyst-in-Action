@@ -47469,3 +47469,13 @@ not(.aia-review-instructions__boundary) {
     height: 64px;
   }
 }
+
+/* About page: author photo at the top of "Meet the Author" */
+.about-author-photo {
+  display: block;
+  width: 140px;
+  height: 140px;
+  margin: 8px 0 20px !important;
+  border-radius: 50%;
+  object-fit: cover;
+}
