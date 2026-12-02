@@ -7,7 +7,7 @@
   <div class="author-box-text">
     <p class="author-box-label">Written by</p>
     <p class="author-box-name">{{ author.name }}</p>
-    <p class="author-box-role">{{ author.jobTitle }} · {{ author.location }}</p>
+    <p class="author-box-role">{{ author.jobTitle }}{% if author.location %} · {{ author.location }}{% endif %}</p>
     <p class="author-box-bio">{{ author.bio }}</p>
     <p class="author-box-links">
       <a href="{{ author.aboutUrl }}">More about me</a>
