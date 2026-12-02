@@ -65,7 +65,7 @@ heroH1: true
 
               {% if post.data.featuredImage %}
                 <a href="{{ post.url }}">
-                  <img class="post-card-image"
+                  <img class="post-card-image" loading="lazy" decoding="async"
                        src="{{ post.data.featuredImage }}"
                        alt="{{ post.data.title }}">
                 </a>

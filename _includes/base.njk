@@ -61,6 +61,8 @@
   <link rel="icon" href="/assets/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  {# The hero background is the largest element on most pages; start loading it before style.css is parsed #}
+  <link rel="preload" as="image" href="/assets/images/hero.jpg" fetchpriority="high">
   <link rel="stylesheet" href="/style.css">
   <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
 

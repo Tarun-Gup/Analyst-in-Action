@@ -55,6 +55,19 @@ module.exports = function (eleventyConfig) {
   /* PASSTHROUGH COPY (STATIC FILES) */
   /* ============================= */
 
+  /* ============================= */
+  /* LAZY-LOAD IMAGES IN POST BODIES */
+  /* ============================= */
+
+  eleventyConfig.amendLibrary("md", (md) => {
+    const defaultImage = md.renderer.rules.image;
+    md.renderer.rules.image = (tokens, idx, options, env, self) => {
+      tokens[idx].attrSet("loading", "lazy");
+      tokens[idx].attrSet("decoding", "async");
+      return defaultImage(tokens, idx, options, env, self);
+    };
+  });
+
   eleventyConfig.addPassthroughCopy("style.css");
   eleventyConfig.addPassthroughCopy("robots.txt");
   eleventyConfig.addPassthroughCopy("_redirects");
