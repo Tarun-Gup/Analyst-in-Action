@@ -72,7 +72,8 @@
     "logo": { "@type": "ImageObject", "url": site.url ~ "/assets/apple-touch-icon.png", "width": 180, "height": 180 }
   } %}
   {% if ogType == "article" %}
-    {% set postDate = page.date.toISOString().slice(0, 10) %}
+    {# Full ISO timestamp with timezone (Google warns on date-only values) #}
+    {% set postDate = page.date.toISOString() %}
     <script type="application/ld+json">{{ {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
