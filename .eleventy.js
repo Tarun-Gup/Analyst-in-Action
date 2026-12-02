@@ -1,4 +1,43 @@
+const fs = require("fs");
+const path = require("path");
+
+/* Read width/height from a PNG or JPEG header so <img> tags can reserve their
+   space before the image loads (stops text jumping when images lazy-load).
+   Returns null for anything it cannot read. */
+const dimsCache = new Map();
+function imageDims(src) {
+  if (!src || typeof src !== "string" || !src.startsWith("/assets/")) return null;
+  if (dimsCache.has(src)) return dimsCache.get(src);
+  let dims = null;
+  try {
+    const file = path.join(__dirname, decodeURI(src.split(/[?#]/)[0]));
+    const b = fs.readFileSync(file);
+    if (b.length > 24 && b.readUInt32BE(0) === 0x89504e47) {
+      dims = { width: b.readUInt32BE(16), height: b.readUInt32BE(20) };
+    } else if (b[0] === 0xff && b[1] === 0xd8) {
+      let i = 2;
+      while (i + 9 < b.length) {
+        if (b[i] !== 0xff) { i++; continue; }
+        const marker = b[i + 1];
+        const len = b.readUInt16BE(i + 2);
+        // SOF0-SOF15, except DHT (C4), JPG (C8) and DAC (CC)
+        if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+          dims = { width: b.readUInt16BE(i + 7), height: b.readUInt16BE(i + 5) };
+          break;
+        }
+        i += 2 + len;
+      }
+    }
+  } catch (e) {
+    dims = null;
+  }
+  dimsCache.set(src, dims);
+  return dims;
+}
+
 module.exports = function (eleventyConfig) {
+
+  eleventyConfig.addFilter("imageDims", imageDims);
 
   /* ============================= */
   /* TOPIC TAGS + NORMALISATION */
@@ -64,6 +103,11 @@ module.exports = function (eleventyConfig) {
     md.renderer.rules.image = (tokens, idx, options, env, self) => {
       tokens[idx].attrSet("loading", "lazy");
       tokens[idx].attrSet("decoding", "async");
+      const dims = imageDims(tokens[idx].attrGet("src"));
+      if (dims) {
+        tokens[idx].attrSet("width", String(dims.width));
+        tokens[idx].attrSet("height", String(dims.height));
+      }
       return defaultImage(tokens, idx, options, env, self);
     };
   });

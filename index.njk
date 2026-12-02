@@ -25,7 +25,7 @@ heroH1: true
           {% if featured.data.featuredImage %}
             <a href="{{ featured.url }}">
               <img class="featured-image"
-                   src="{{ featured.data.featuredImage }}"
+                   src="{{ featured.data.featuredImage }}"{% set dims = featured.data.featuredImage | imageDims %}{% if dims %} width="{{ dims.width }}" height="{{ dims.height }}"{% endif %}
                    alt="{{ featured.data.title }}">
             </a>
           {% endif %}
@@ -66,7 +66,7 @@ heroH1: true
               {% if post.data.featuredImage %}
                 <a href="{{ post.url }}">
                   <img class="post-card-image" loading="lazy" decoding="async"
-                       src="{{ post.data.featuredImage }}"
+                       src="{{ post.data.featuredImage }}"{% set dims = post.data.featuredImage | imageDims %}{% if dims %} width="{{ dims.width }}" height="{{ dims.height }}"{% endif %}
                        alt="{{ post.data.title }}">
                 </a>
               {% endif %}

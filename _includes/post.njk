@@ -67,7 +67,7 @@ layout: base.njk
 
   {% if featuredImage %}
     <img 
-      src="{{ featuredImage }}" 
+      src="{{ featuredImage }}"{% set dims = featuredImage | imageDims %}{% if dims %} width="{{ dims.width }}" height="{{ dims.height }}"{% endif %}
       alt="{{ featuredImageAlt or title }}" 
       class="post-featured-image"
       data-pagefind-meta="image[src], image_alt[alt]">
