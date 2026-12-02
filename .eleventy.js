@@ -39,6 +39,12 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.addFilter("imageDims", imageDims);
 
+  // JSON for <script type="application/ld+json">: escape "<" so text such as
+  // "</script>" in a title can never end the script tag early.
+  eleventyConfig.addFilter("jsonLd", (value) =>
+    JSON.stringify(value).replace(/</g, "\\u003c")
+  );
+
   /* ============================= */
   /* TOPIC TAGS + NORMALISATION */
   /* ============================= */

@@ -22,6 +22,8 @@ Analyst in Action is where I document those investigations, the thinking behind 
     <img
         src="/assets/images/about-me/analyst-in-action-evolution.jpg"
         alt="The evolution of Analyst in Action"
+        width="1600"
+        height="877"
         class="about-evolution-image">
 </div>
 
