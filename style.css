@@ -47470,12 +47470,27 @@ not(.aia-review-instructions__boundary) {
   }
 }
 
-/* About page: author photo at the top of "Meet the Author" */
+/* About page: author photo beside the opening of "Meet the Author" */
 .about-author-photo {
-  display: block;
+  float: left;
   width: 140px;
   height: 140px;
-  margin: 8px 0 20px !important;
+  margin: 4px 28px 12px 0 !important;
   border-radius: 50%;
   object-fit: cover;
+}
+
+/* Stop the float before the next section */
+.about-author-photo ~ h2 {
+  clear: both;
+}
+
+@media (max-width: 600px) {
+  .about-author-photo {
+    float: none;
+    display: block;
+    width: 112px;
+    height: 112px;
+    margin: 4px 0 18px !important;
+  }
 }
