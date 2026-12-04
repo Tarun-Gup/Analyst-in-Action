@@ -4,6 +4,9 @@
 <head>
   <meta charset="UTF-8">
 
+  {# Termly consent banner (Auto Blocker holds analytics and ads until visitors consent); must be the first script on the page #}
+  <script src="https://app.termly.io/resource-blocker/fd7eb7a4-be8e-4821-bc28-83e831259edb?autoBlock=on"></script>
+
   {# ---- SEO values: title, description, social tags ---- #}
   {% set siteDescription = "Practical insights on Power BI, DAX, data modeling, and real-world Business Intelligence projects." %}
   {% set baseTitle = title %}
@@ -169,6 +172,7 @@
 
       <div class="footer-legal">
         <a href="/privacy/">Privacy Policy</a>
+        <a href="#" class="termly-display-preferences">Cookie settings</a>
         <a href="/terms/">Terms of Use</a>
       </div>
     </div>
