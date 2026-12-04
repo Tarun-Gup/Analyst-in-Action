@@ -17,13 +17,13 @@ Heavy dashboards and a bad data model is a nightmare for every BI Developer. Hea
 
 It is very normal to load some extra columns and create some test measures in your dashboard but as a part of cleanup process those unused columns and unused measures should be removed. Why we are removing them? Because if you keep them then ultimately it will increase the size of your data model which is not a good practice. 
 
-How to identify the culprits (unused columns and unused measures)? In today's blog we will provide you with 2 most common external tools which will help you in identifying the culprits. More external tools😒. Who's going to pay for this? To your surprise these external tools are FREE. We will focus on Power BI Helper by RADACAD and Measure Killer by Brunner BI. 
+How to identify the culprits (unused columns and unused measures)? In today's blog we will provide you with 2 most common external tools which will help you in identifying the culprits. More external tools😒. Who's going to pay for this? To your surprise both tools can be used for free (Measure Killer has additional options that need a license). We will focus on Power BI Helper by RADACAD and Measure Killer by Brunner BI. 
 
-Let's get started with Power BI Helper. Make sure you have it downloaded with this [link](https://powerbihelper.org). You need to provide your email address. If you can't find the email then make sure you have the pop up blocker extension turned off. Power BI Helper will come under the external tools in your Power BI Desktop. When you click on it make sure always select the Connect to model to get it connected with the model you are working with.
+Let's get started with Power BI Helper. Make sure you have it downloaded from the [Power BI Helper website](https://powerbihelper.org). You need to provide your email address. If you can't find the email then make sure you have the pop up blocker extension turned off. Power BI Helper will come under the external tools in your Power BI Desktop. When you click on it make sure always select the Connect to model to get it connected with the model you are working with.
 
 ![](/assets/images/identify-delete-unused-columns-measures-power-bi/step-1.png)
 
-There are tons of possibilities that you can achieve with this tool. To know more about all of them, I highly recommend to visit this [link](https://radacad.com/category/power-bi-helper-guides). One of my favourites is Format all DAX expressions. As the name suggests it formats all your DAX expressions with a single click.
+There are tons of possibilities that you can achieve with this tool. To know more about all of them, I highly recommend to visit the [RADACAD Power BI Helper guides](https://radacad.com/category/power-bi-helper-guides). One of my favourites is Format all DAX expressions. As the name suggests it formats all your DAX expressions with a single click.
 
 To identify the unused columns and measures go to the Visualisation tab and we can see the all the used/unused tables and all the unused fields & measures.
 

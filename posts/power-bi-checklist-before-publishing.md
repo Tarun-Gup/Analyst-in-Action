@@ -64,7 +64,7 @@ Deleting the duplicates and test measures: Go over the measure table, and you ca
 
 Correct format string for all measures: You can easily check it within Power BI, or you can check it via external tools, but in the end, all the measures need to have a correct format string. Do check out the [detailed blogpost](/posts/beginners-guide-to-tabular-editor/)
 
-Avoid the use of iterator functions with IF functions: This combination tends to create callback IDs that are not good in terms of performance. Do check out the [detailed blogpost](/posts/ultimate-beginners-guide-dax-studio/)
+Avoid the use of iterator functions with IF functions: This combination tends to create callback IDs that are not good in terms of performance. Do check out the [detailed blogpost](/posts/optimizing-measures-dax-studio-power-bi/)
 
 ---
 

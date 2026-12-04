@@ -28,7 +28,9 @@ Hit close & apply and now we need to head to our data modeling pane. Since your 
 
 > **Pro tip:**  We have a many-to-one relationship between the users and the fact table. From experience, I can say it won't be many to one relationship every time. But why? Okay, let's assume I add one more user in the users table, and that user needs access to 2 segments together. This would make your relationship many to many. Always remember that the filter direction should be from your user table towards your fact/dim. Avoid bi-directional filtering as a best practice.
 
-We have created 4 pages - a landing page and 3 different pages for different segments. We need to ensure only the landing page shouldn't be hidden rest of the pages need to be hidden. 
+> **Important:** Page-level security as described here is a navigation technique, not a real security boundary. Hidden pages can still be reached if someone has the link, as shown later in this post. Never rely on it alone to protect sensitive data. Use row-level security (RLS) and object-level security (OLS) for that, and treat page hiding only as a way to guide users.
+
+We have created 4 pages - a landing page and 3 different pages for different segments. Only the landing page should stay visible, and the rest of the pages need to be hidden.
 
 ![](/assets/images/page-level-security-vs-object-level-security-in-power-bi/step-2.png)
 
@@ -36,7 +38,7 @@ Let's check what we have on the selection page aka landing page. We have mainly 
 
 ![](/assets/images/page-level-security-vs-object-level-security-in-power-bi/step-3.png)
 
-Now since our setup is almost ready one of the last steps is to define a role for security. Go to modeling and select manage roles. We will create a very basic role with UserPrincipleName, this will consider the email address of the user and give the access accordingly. The role is defined on the user table. Now is the time for the moment of truth. We will test the role for one user.
+Now since our setup is almost ready one of the last steps is to define a role for security. Go to modeling and select manage roles. We will create a very basic role with USERPRINCIPALNAME(), this will consider the email address of the user and give the access accordingly. The role is defined on the user table. Now is the time for the moment of truth. We will test the role for one user.
 
 ![](/assets/images/page-level-security-vs-object-level-security-in-power-bi/step-4.png)
 

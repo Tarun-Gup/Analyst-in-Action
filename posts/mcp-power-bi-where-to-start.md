@@ -70,7 +70,7 @@ If you want to go one step further later, this is where MCP-style setups come in
 
 That setup allows external systems to send queries to your model and use the same definitions outside Power BI.
 
-You don’t need to start there if you are new to this combination of Copilot and Power BI. A more practical approach is to begin with Copilot, make sure your model responds correctly, and only then think about extending it further. Once that works, the problem shifts from “how do I model this?” to “how do I integrate this?”
+Note that Copilot itself is not MCP; it is a built-in way to experience the same idea, asking questions of your model without a report. Microsoft has also released MCP servers for Power BI and Fabric, so check their documentation for the current options before building anything yourself. You don’t need to start there if you are new to this combination of Copilot and Power BI. A more practical approach is to begin with Copilot, make sure your model responds correctly, and only then think about extending it further. Once that works, the problem shifts from “how do I model this?” to “how do I integrate this?”
 
 ## What actually happens when you try this for the first time?
 

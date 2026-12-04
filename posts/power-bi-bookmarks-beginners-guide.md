@@ -12,7 +12,7 @@ tags:
 
 
 
-Bookmark you heard it right. Power BI provides a functionality to record the state of your page. It is quite similar to creating bookmarks on your internet browser. The good part is it provides a lot of flexibility for both the developer and the user. In this blog, we will cover how to create a bookmark in Power BI and take it to the next level by using of bookmark navigator. This blog is mainly targeting Power BI users who are at the beginners level.
+Bookmarks let you record the state of a report page in Power BI. They are quite similar to bookmarks in your internet browser, and they give a lot of flexibility to both the developer and the user. In this post we will cover how to create a bookmark and take it to the next level with a bookmark navigator. It is mainly aimed at Power BI users at the beginner level.
 
 Let's get started with the creation of bookmarks. To do so on the top ribbon you need to select View and under it, you can find bookmarks. It will open a separate pane on the side. Before you create the bookmark make sure all the changes are implemented on the page which you want to see in the bookmark. Once the bookmark is created every change you make on the particular page you need to update the bookmark with the help of the three dots available next to the bookmark. 
 
@@ -22,7 +22,7 @@ Isn't it easy? Let's take it to the next level. I am using the Sample Superstore
 
 How to do this? Once you have created both the visuals place them on top of each other with the exact dimensions. Now create the bookmark where the table is hidden. How to hide a visual? Under view next to bookmark you can choose the selection and a separate pane will open where you can hide and unhide a specific visual. Create the first bookmark I have named it Matrix and under the selection pane hide the table. Similarly, hide the matrix for the other bookmark. 
 
-> **Pro tip:** Power BI bookmarks work well with the custom visuals which are certified by Microsoft. If you are not using any of the certified visuals try to avoid the use of bookmarks.
+> **Pro tip:** Bookmarks capture the state of standard visuals reliably. With some custom visuals the state may not be saved or restored as you expect, so always test your bookmarks after you add a custom visual to the page.
 
 Both the bookmarks are now created and we need an option to switch between them. To get that we need a bookmark navigator. It is available in insert under buttons. You can find the page navigator and bookmark navigator. The Bookmark navigator will create tiles out of your bookmark. 
 
@@ -32,6 +32,6 @@ Smart work!! It is one of the tricks BI developers use.  You can achieve the sam
 
 ![](/assets/images/power-bi-bookmarks-beginners-guide/step-3.png)
 
-When it comes to the disadvantages of using bookmarks the first one is to handle them when you have plenty. It can be bewildering at times and with the updates Power BI is receiving shortly bookmarks will be completely discarded. The most annoying part is to update the bookmarks if there is a change in the visual or the page itself.
+When it comes to the disadvantages of bookmarks, the first one is handling them when you have plenty, which can get confusing. The most annoying part is updating the bookmarks when a visual or the page itself changes. Give your bookmarks clear names and group them to keep them manageable.
 
 

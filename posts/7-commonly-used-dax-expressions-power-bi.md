@@ -65,14 +65,14 @@ MIN ( Orders[Sales] )
 
 ![](/assets/images/7-commonly-used-dax-expressions-power-bi/step-4.png)
 
-- Calculate and Filter- These are the important and fundamental DAX. By using calculate function you can evaluate any functions by applying some specific filters. Both of them are interrelated where both of them result in an aggregated measure. To get a better understanding of it we are calculating binders (one of the subcategory) sales.
+- Calculate and Filter- These are two of the most important DAX functions. `CALCULATE` evaluates an expression after changing the filters that apply to it. `FILTER` returns a table made of the rows that meet a condition, and `CALCULATE` can use that table as a filter. To understand it better, we are calculating the sales of Binders (one of the sub-categories).
 
 ```DAX
 
 Binder Sales =
 CALCULATE (
-    Orders[Sum of Sales],
-    FILTER ( Orders, Orders[SubCategory] = "Blinders" )
+    [Sum of Sales],
+    FILTER ( Orders, Orders[SubCategory] = "Binders" )
 )
 
 ```

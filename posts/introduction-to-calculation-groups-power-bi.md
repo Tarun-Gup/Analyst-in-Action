@@ -50,6 +50,6 @@ Let's take a look at how you can use the calculation group in the dashboard. I h
 
 The value in the card is calculated via DAX in Power BI and the value in the table is calculated via the calculation group. The calculation group does work but what if I need to format it using a specific expression. It can be done in Tabular Editor too. We will cover this in future blogs. 
 
-Using this can help you to reduce the redundant task of creating measures but also it will affect the performance of the report. One key thing you should keep in mind while using the calculation group is it only works with explicit measures, not with the implicit measures that are already created by Power BI. To know more about explicit and implicit measures you can refer to this [link](/posts/implicit-vs-explicit-measures-power-bi/). 
+Calculation groups reduce the work of creating the same measure over and over. As with any DAX, test the performance on your own model, especially with many calculation items. One key thing to keep in mind is that a calculation group only works with explicit measures, not with the implicit measures that Power BI creates automatically. To know more about explicit and implicit measures you can read [Implicit vs Explicit Measures in Power BI](/posts/implicit-vs-explicit-measures-power-bi/). Recent versions of Power BI Desktop can also create calculation groups directly in Model view, so Tabular Editor is no longer the only way to do it.
 
 

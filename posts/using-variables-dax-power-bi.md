@@ -13,15 +13,15 @@ tags:
 
 
 
-Variables!!!! doesn't it sounds familiar? It is an integral part of almost every computer programming tool. Also, it plays a significant role in DAX. Let's start from square one if I introduce Var in the DAX statement that means introducing a variable. Generally, you can use variables with different combinations in DAX but there is a mandatory syntax to pass at the end of it i.e. Return where you define what value that DAX should return if the defined condition matches and the alternate result to it.
+Variables are an integral part of almost every programming language, and they play a significant role in DAX too. A variable is declared with `VAR`, and every DAX expression that uses `VAR` must end with `RETURN`, which gives the final value the formula should return. You can define as many variables as you need before `RETURN`.
 
-So let's clear out the ambiguity I will show how the variable works by using them in DAX under different conditions. I am considering Sample Superstore data to test the VAR. The use case is getting the West region Sales. For that, we are defining the Total Sales or Overall Sales by using the Sum of Sales and we will showcase all different regions and their respective sales.
+Let's see how variables work under different conditions. I am considering Sample Superstore data. The use case is getting the West region sales. For that, we first define the overall sales as the sum of Sales, and then show all the regions and their respective sales.
 
 
 ```DAX
 
 Overall Sales =
-CALCULATE ( SUM ( SampleSuperstore[Sales] ) )
+SUM ( SampleSuperstore[Sales] )
 
 ```
 
@@ -57,10 +57,21 @@ As you can see we defined two variables SalesTotal and West Sales also. Let's ta
 
 Yes, that's how variable functions in DAX but if you can achieve the same result without Var then why should we opt for this? Yes, you can achieve the same without Var but let's consider a scenario where you have to create lots of measures with the same fields. Generally, it occurs when you are trying to create YoY, MoM, and so on.
 
-In such case you have to use the same field such as Sales or it can be Profit then it will be a cumbersome and repetitive task to write the same DAX again and again with a slight change. To avoid that you can use Var and define your basic DAX such as Sales last year. You can use the same variable over and over which makes the length of DAX much shorter but also improves the performance of your report. You can use the Variable to define a table or you can introduce a new calculated column using it
+In such cases you would have to repeat the same calculation again and again with a slight change. Variables avoid that: define the basic calculation once and reuse it. Here is a year-over-year example, assuming the model has a Date table marked as the date table:
+
+```DAX
+Sales YoY % =
+VAR CurrentSales = [Overall Sales]
+VAR LastYearSales =
+    CALCULATE ( [Overall Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+RETURN
+    DIVIDE ( CurrentSales - LastYearSales, LastYearSales )
+```
+
+The formula is shorter and easier to read, and each part is calculated only once. You can also use a variable to define a table.
 
 
-> **Pro tip:** The most important thing to keep in mind is when we are using the VAR it provides a fixed value that is not affected by a filter context.
+> **Pro tip:** A variable is evaluated once, in the filter context where it is defined, and it keeps that value everywhere you use it inside the same expression. A later `CALCULATE` inside the same formula does not change it. Because it is evaluated only once, a variable can also make a formula faster when the same calculation is used more than once.
 
-Using VAR always proves to be beneficial as it reduces the repetitive tasks of creating the same measure over and over but you have to be very clear and decisive when you are defining the naming convention of your variables. 
+Using `VAR` is usually beneficial because it removes repeated work and makes formulas easier to read, but you have to choose clear names for your variables, since descriptive names are what make a long formula understandable later.
 

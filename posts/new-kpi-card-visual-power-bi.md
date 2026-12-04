@@ -12,7 +12,9 @@ tags:
 
 
 
-A new card with the recent update Power BI has released this visual. This is one of the most awaited visuals by users. Let's take a glimpse of what this new card looks like.  
+*This post was written in 2023, when the new card visual was introduced. Some options may have changed in later Power BI releases.*
+
+Power BI introduced a new card visual in a recent update, and it is one of the most awaited visuals by users. Let's take a glimpse of what this new card looks like.
 
 ![](/assets/images/new-kpi-card-visual-power-bi/step-1.png)
 
@@ -22,9 +24,9 @@ Let's check how to do it? The first step is to create the base measures- Furnitu
 
 ![](/assets/images/new-kpi-card-visual-power-bi/step-2.png)
 
-Alignment needs to be fixed. Once your alignment is fixed select the text box go to format under send backward select send to back. Whoaaaa!! you can do this with every card available in Power BI. But this can be really cluttering your page if you are showing 5-6 cards like this. And thinking about the load time this approach will affect the load time of your visuals heavily.
+Alignment needs to be fixed. Once your alignment is fixed select the text box go to format under send backward select send to back. Whoaaaa!! you can do this with every card available in Power BI. But this can clutter your page if you are showing 5-6 cards like this, and many separate visuals on one page can also slow it down.
 
-With the new cards, you don't need to worry about the load time and the alignment. Let's build the same visual with a new card visual. You can find the new card in your visual pane.
+With the new card, you don't need to worry as much about load time and alignment. Let's build the same visual with a new card visual. You can find the new card in your visual pane.
 
 ![](/assets/images/new-kpi-card-visual-power-bi/step-3.png)
 

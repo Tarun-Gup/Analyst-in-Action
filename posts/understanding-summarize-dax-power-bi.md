@@ -108,5 +108,22 @@ We have particularly filtered it for the region "West" and the city "Albuquerque
 
 > **Pro tip:**  Rollup can only be used as part of Summarize. Also, make sure the order you provide to the Rollup function. In our case, I have provided the Postal code as the first base to get our rollup values. Hence you see blanks in the Postal Codes column in the left table.
 
-Summarize is a bit different from Summarize columns as the latter only gives filter context and only be used in particular scenarios but summarize can be used in both filter and row context and hence can be used in almost every scenario.
+`SUMMARIZE` is different from `SUMMARIZECOLUMNS`. `SUMMARIZECOLUMNS` is the function most Power BI queries use behind the scenes and it is very efficient, but it has restrictions when used inside measures. `SUMMARIZE` works where a row or filter context already exists, which is why you will still see it in calculated tables and measure logic.
+
+> **Pro tip:** Adding the aggregated columns (such as "Units Sold") directly inside `SUMMARIZE`, as in this post, works for simple cases. Microsoft recommends the safer pattern of using `SUMMARIZE` only for the grouping columns and adding the calculated columns with `ADDCOLUMNS`, which avoids unexpected results in more complex models (see the Microsoft documentation for [SUMMARIZE](https://learn.microsoft.com/en-us/dax/summarize-function-dax) and [ADDCOLUMNS](https://learn.microsoft.com/en-us/dax/addcolumns-function-dax)):
+
+```DAX
+Geographical Data =
+ADDCOLUMNS (
+    SUMMARIZE (
+        SampleSuperstore,
+        SampleSuperstore[Country],
+        SampleSuperstore[Region],
+        SampleSuperstore[City],
+        SampleSuperstore[PostalCode]
+    ),
+    "Units Sold", CALCULATE ( SUM ( SampleSuperstore[Quantity] ) ),
+    "Profit by Location", CALCULATE ( SUM ( SampleSuperstore[Profit] ) )
+)
+```
 

@@ -35,6 +35,8 @@ When we make this shift, life becomes much easier:
 - The overall setup becomes easier to maintain and scale  
 - You won’t be consuming Fabric capacity multiple times for the same model  
 
+Note: Microsoft now calls datasets "semantic models", so you will see both terms in Power BI. They mean the same thing here.
+
 In today’s blog, we’ll walk through what a shared dataset actually is, how thin reports work, when it’s worth splitting your PBIX, and a practical way to migrate without turning your project upside down.
 
 ---
@@ -78,7 +80,7 @@ Here are the common signs:
 1. **Create a duplicate of your PBIX file.**  
    Rename it something like `Report_Name_Shared_Dataset`.
 
-2. **Delete all report pages** in the duplicate.  
+2. **Delete the report pages** in the duplicate (a report needs at least one page, so keep a single blank page).  
    Keep only the data model, measures, and tables.
 
 3. **Publish the dataset** to your workspace.

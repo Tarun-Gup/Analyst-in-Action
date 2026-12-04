@@ -51,7 +51,7 @@ Doesn't it look like a Pivot table😜? If you have come across different articl
 
 ![](/assets/images/complete-guide-paginated-reports-power-bi/step-8.png)
 
-For demo, we have pulled all fields in values and if you analyse critically then you will notice we have noticed a few columns similar to excel. We have included the Sample Superstore logo but do note in report builder it only consider JPG format pictures. Last and my favourite is data bars for YoY with a touch of formatting to it. There are tons of possibilities to format your final table.
+For demo, we have pulled all fields in values and if you analyse critically then you will notice we have noticed a few columns similar to excel. We have included the Sample Superstore logo as an image, which Report Builder supports through the Insert > Image option. Last and my favourite is data bars for YoY with a touch of formatting to it. There are tons of possibilities to format your final table.
 
 ![](/assets/images/complete-guide-paginated-reports-power-bi/step-9.png)
 

@@ -29,7 +29,7 @@ Go to the formatting pane on the right and in the title section of the visual, y
 
 ![](/assets/images/dynamic-titles-power-bi/step-1.png)
 
-As mentioned in the above image we have selected the measure in the field section. Click on OK and you can see if you select any of the cities it will show the city name in the visual. If you clear the selection in the slicer the title will show "Sales for the US".
+As mentioned in the above image we have selected the measure in the field section. Click on OK and you can see if you select any of the cities it will show the city name in the visual. If you clear the selection in the slicer the title will show "Sales for US".
 
 ![](/assets/images/dynamic-titles-power-bi/step-2.png)
 

@@ -11,33 +11,55 @@ tags:
   - performance
 ---
 
+Calculated columns and measures are the foundation of DAX in Power BI. You will find both on the Home tab, next to each other, and they look similar, but they behave very differently. In this post we will see how each one works, when to use which, and what the trade-offs are.
 
-This blog may seem to be very elementary but I firmly believe it is the foundation of DAX in Power BI. Our nucleus for today is Calculated columns and measures in Power BI. If you are a Power BI user you must have come across these terms. You can find both of them in the home tab (placed next to each other). We will highlight the difference between both of them and the limitations associated with them. Let's get started!!
+## The short version
 
-You can easily increase the table size by adding calculated columns to it and you can provide a DAX or logic for that column. The most pivotal thing we need to be aware of such columns is that they are calculated at the row level. There are situations when you can't create a relationship between tables in such cases calculated columns can come to the rescue. But be aware that the calculated column occupies a space in the memory which can be good or bad in different scenarios. If the DAX for your calculated column is complex then it can provide you a much better experience. If you are totally relying on creating calculated columns over and over then you are increasing your table size and it doesn't fall under the good practices in Power BI.
+| | Calculated column | Measure |
+|---|---|---|
+| When it is calculated | When the data is refreshed | When a visual or query asks for it |
+| Where the result lives | Stored in the model, row by row | Not stored, calculated on demand |
+| Evaluation context | Row context (one row at a time) | Filter context (slicers, filters, visual) |
+| Effect on model size | Increases it | Almost none |
+| Can be used on an axis, in a slicer, or as a filter | Yes, it is a real column | No, it returns a value for the current context |
+| Typical use | Categories, buckets, keys, flags | Totals, ratios, percentages, KPIs |
 
-Let's see how the calculated column works. I am considering the sample superstore data and I will be creating a column name cost which is the difference between the sales and the profit.  
+## Calculated columns: calculated row by row
 
-![](/assets/images/calculated-columns-vs-measures-power-bi/step-1.png)
+A calculated column adds a new column to a table, and its formula is evaluated for every row when the model is refreshed. The result is stored in the model, so it takes up memory, and a large table with many calculated columns gets heavy. Use them when you need something a measure cannot give you, such as a column to group by or to use in a slicer, or a column to build a relationship on.
 
-You can easily rename the column. One great and key learning which I came across is you can easily apply calculated columns in the page level filters but not the measures. I am creating a table that consists of an Order ID, sales, cost, and profit.
-
-![](/assets/images/calculated-columns-vs-measures-power-bi/step-2.png)
-
-Now I want to see only the Order IDs where the cost is greater than 100 USD and that filter needs to be applied on page level which can be done by calculated column.
-What if I don't want to calculate values on row level but I want to see the aggregated values for multiple rows? In such cases, you can use the measures. What do I mean by aggregated values so let's suppose I am writing a DAX for SUM(Orders[Cost]) so it will provide a sum for all the rows that are aggregated under this but if you use the same DAX in the calculated column it will provide you different value based on the row you are referring to. 
-
-One of the interesting and absurd facts about the measures is that you create measures inside the table but still it is not the active part of the table. So if you are looking to establish a relationship between tables with the help of measures then you can't do it. 
-
-I am creating measures in the orders table which is the sum of the cost. We will be using the same dataset for this and then we will create a card visualization that will showcase the total cost.
+Let's see how it works with the Sample Superstore data. I am creating a column called Cost, which is the difference between Sales and Profit.
 
 ```DAX
-
-Cost1 =
-CALCULATE ( SUM ( Orders[Cost] ) )
-
+Cost = Orders[Sales] - Orders[Profit]
 ```
 
-Measures are totally dependent on the user interaction in the report which is mainly controlled by the filters and slicers. I would strongly advise using measures when you are looking to calculate ratios and percentages. If your dataset is quite large in size then it's not a good idea to create a calculated column but instead, use measures.
+![Power BI table view with a new calculated column named Cost, calculated as Sales minus Profit](/assets/images/calculated-columns-vs-measures-power-bi/step-1.png)
 
+Because a calculated column is a real column in the table, you can use it like any other column: on an axis, in a slicer, or as a filter. Here I am building a table with Order ID, Sales, Cost and Profit, and filtering it to show only the orders where the cost is greater than 100 USD.
 
+![Table visual with Order ID, Sales, Cost and Profit, filtered to orders where Cost is greater than 100 USD](/assets/images/calculated-columns-vs-measures-power-bi/step-2.png)
+
+## Measures: calculated when you ask
+
+A measure is not stored in the table. It is calculated at the moment a visual needs it, and the result depends on the filters and slicers that apply at that moment. That is why measures are the right choice for aggregated values such as totals, ratios and percentages.
+
+Using the same dataset, here is a measure that sums the cost, which we can show in a card visual:
+
+```DAX
+Total Cost = SUM ( Orders[Cost] )
+```
+
+Put this measure in a card and it shows the total cost. Add a slicer for Region and the same measure recalculates for the selected region, because its result depends on the filter context. Measures live in a table in the model, but they are not columns of that table, so you cannot use a measure to create a relationship between tables.
+
+## Why the same formula behaves differently
+
+This is where the two are most often confused. If you write `SUM ( Orders[Cost] )` as a calculated column, every row gets the same number: the total of the whole column. A calculated column is evaluated in row context, and `SUM` does not use the current row. It looks at the whole table, so the result is the grand total on every row. As a measure, the same formula returns the total for whatever the visual is currently filtered to. If you want a value that depends on the row, refer to the columns of that row directly (as in `Orders[Sales] - Orders[Profit]`), or use `CALCULATE` to bring row context into the calculation.
+
+## When to use which
+
+- **Use a measure** for anything you want to aggregate or that should respond to slicers and filters: totals, averages, ratios, percentages, year-over-year change.
+- **Use a calculated column** when you need a value on each row that you will use to slice, group or filter, or to create a relationship.
+- **Prefer a measure when both would work.** Calculated columns are stored in the model, so adding many of them increases the model size and the refresh time. This matters most on large tables.
+
+A good habit is to ask: "Do I need this value on every row, or do I need a number for the current selection?" If it is the second, write a measure.

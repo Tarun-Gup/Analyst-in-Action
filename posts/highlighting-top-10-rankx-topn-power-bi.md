@@ -30,7 +30,7 @@ Once you get the correct rank in place we can go to the bar graph. But we still 
 
 ![](/assets/images/highlighting-top-10-rankx-topn-power-bi/step-3.png)
 
-We have created a basic DAX with simple IF statement stating if the RankX measure is greater or equal to 0 then show green color ("green color code"). After this we need to go the formatting and select the conditional formatting of the bars. It will open up a pop up window where we need to select the field value and select the measure.
+We have created a basic DAX with simple IF statement stating if the RankX measure is less than or equal to 10 then show green color ("green color code"). After this we need to go the formatting and select the conditional formatting of the bars. It will open up a pop up window where we need to select the field value and select the measure.
 
 ![](/assets/images/highlighting-top-10-rankx-topn-power-bi/step-4.png)
 

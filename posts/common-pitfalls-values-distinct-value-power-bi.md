@@ -74,7 +74,7 @@ With the dirty version of DAX, we are using the ALL function unnecessarily, but 
 
 ```DAX
 
-Dirty version
+-- Dirty version
 CALCULATE(
     [Order Value],
     FILTER(
@@ -87,7 +87,7 @@ CALCULATE(
 
 ```DAX
 
-Optimized version
+-- Optimized version
 CALCULATE(
     [Order Value],
     KEEPFILTERS(VALUES('Blank dummy'[Class]))
@@ -97,11 +97,11 @@ CALCULATE(
 
 
 
-Protip: There is a subtle difference between the Values and Distinct. Values and Distinct can return the same results if you have no blank rows, but if you have blank rows, Values will consider the blank rows in the result, while Distinct removes the blank rows. But there's a catch with Distinct.
+> **Pro tip:** `VALUES` and `DISTINCT` return the same result for a column that has no blanks. The difference is the blank row that DAX adds when a relationship is violated (a value in the fact table with no matching row in the dimension table): `VALUES` includes that extra blank row and `DISTINCT` does not. A blank that really exists in your data is returned by both functions, which is what happens with the blank cells in this demo table.
 
-What catch? We will see this with the use case of Distinct. Okay, let's start with a similar case as we tried with Values. If you closely notice, we are getting the same result that we got with Values, but why? Doesn't Distinct function as the default to remove the blank rows?
+What catch? We will see this with the use case of `DISTINCT`. Let's start with a similar case as we tried with `VALUES`. If you look closely, we get the same result as with `VALUES`, but why? Doesn't `DISTINCT` remove blank rows?
 
-Here's the catch with the Distinct function, and I would say a golden rule to use Distinct. In this case, we are using Distinct inside the ConcatenateX. Distinct is removing the blanks, but ConcatenateX is not allowing them to remove. We need to specify in this scenario with the help of the Not function.
+Here's the catch, and a good rule to remember: `DISTINCT` only skips the blank row added by a broken relationship. The blank cells in this table are real values in the data, so `DISTINCT` returns them just like `VALUES` does. To exclude them, we need to filter them out explicitly, with the help of the `NOT` function.
 
 ```DAX
 
@@ -125,7 +125,10 @@ CONCATENATEX(
         NOT (
             ISBLANK('Blank dummy'[Class]) || 'Blank dummy'[Class] = ""
         )
-    )
+    ),
+    'Blank dummy'[Class],
+    ", "
+)
 
 ```
 
@@ -148,10 +151,10 @@ Order Value in numeric = VALUE('Blank dummy'[Order Value text])
 Ah, not again! Another error! Okay, this is a common error. We are using the Value function with an empty string. If your column contains non-numeric text such as
 - "N/A", 
 - Empty String "", 
-- with currency symbols "$ 2000 and 
-- last your values have a comma or decimal in between "2,000.00" 
+- with currency symbols, such as "$ 2000", and
+- last, values that have a comma or decimal in between, such as "2,000.00" (this depends on your locale settings)
 
-In all such scenarios, Value will return an error. You can try correcting by using this DAX, but if it still gives an error, then we need to check this table in the source itself. 
+In such scenarios, `VALUE` can return an error. You can try correcting by using this DAX, but if it still gives an error, then we need to check this table in the source itself. 
 
 There are many instances in practical scenarios where I have seen a BI developer use Value to convert a Year field from a date table as a decimal. This is unnecessary if your year is already an integer, then why do you need a decimal value for the same?
 
@@ -162,6 +165,7 @@ IF (
     'Blank dummy'[Order Value text] <> "",
     VALUE('Blank dummy'[Order Value text]),
     BLANK()
+)
 
 ```
 

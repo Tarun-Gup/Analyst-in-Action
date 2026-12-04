@@ -68,7 +68,7 @@ Without proper visibility, everything ends up being treated the same. You spend 
 
 ### How can you implement it in the real world
 
-1. Start by pulling a list of your workspaces, datasets, and reports using Power BI APIs. If you're new to this, the easiest way is to use Power Automate and call the built-in Power BI actions like “Get workspaces” or “Get reports”.  
+1. Start by pulling a list of your workspaces, datasets, and reports using Power BI APIs. If you're new to this, the easiest way is to use Power Automate and call the Power BI REST API endpoints that list workspaces (groups) and reports, using an HTTP action.  
 2. Store the output of these calls in a simple table, this could be an Excel file, a SharePoint list, or even a database if you already have one.  
 3. Capture basic fields like report name, workspace name, dataset name, and last activity where available.  
 4. Add dataset refresh history using the API so you can see how often each dataset runs and whether it fails.  
@@ -87,7 +87,7 @@ A dataset change looks small until it breaks multiple reports downstream. Withou
 ### How can you implement it in the real world
 
 1. Pick the dataset you’re planning to change.  
-2. Use Power BI APIs to pull a list of workspaces, datasets, and reports. If you're starting out, Power Automate is the easiest option using actions like “Get workspaces” and “Get reports”.  
+2. Use Power BI APIs to pull a list of workspaces, datasets, and reports. If you're starting out, Power Automate is the easiest option, calling the Power BI REST API endpoints that list workspaces and reports with an HTTP action.  
 3. From this data, match reports to your dataset. In most cases, this means looking for reports that are built on that dataset within the same workspace or connected via a shared dataset.  
 4. Store this mapping in a simple table with dataset name, report name, and workspace.  
 5. Before making the change, review this list and identify the reports that matter most.  

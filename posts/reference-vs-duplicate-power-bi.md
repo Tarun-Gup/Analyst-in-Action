@@ -14,9 +14,9 @@ tags:
 
 Finally, we are back with new blogs. The idea of all the blogs is to share the problem of the week which I faced and provide a solution to it. So, as Business Intelligence Analyst one of my major responsibilities is to design an optimized data model and avoid many to many relationships. The primitive approach to such a problem is to create bridge tables out of a big flat table and create one to many relationships in that process.
 
-Creating bridge tables can be achieved in the Power Query Editor. There are mainly two ways to achieve that one is to take reference tables and the other is to create a duplicate table out of the big flat table. So what is the difference between duplicate and reference? Let's dig deeper into it. If you see both of them create a copy of the main table but in duplicate, it will copy the changes applied to the main table whilst in the reference the bridge table will be isolated from all the changes applied to the main table.
+Creating bridge tables can be achieved in the Power Query Editor. There are mainly two ways to do it: create a reference to the big flat table, or create a duplicate of it. So what is the difference? A duplicate copies all the steps applied to the main query at that moment, and from then on it lives on its own, so later changes to the main query do not reach it. A reference starts from the output of the main query and always follows it, so any change you make to the main query flows through to the reference. Let's dig deeper.
 
-The reference query always points to the main table and does not copy any of the applied steps to the main query. Let's see how does it work in Power BI. I am currently using the Sample Superstore Data. You just need to right-click on the main table and you will see both duplicate and reference. 
+The reference query always points to the main query and does not copy its applied steps. It simply starts from the result of the main query. Let's see how it works in Power BI. I am using the Sample Superstore data. You just need to right-click the main table and you will see both Duplicate and Reference.
 
 ![](/assets/images/reference-vs-duplicate-power-bi/step-1.png)
 
@@ -42,5 +42,5 @@ As you can see from the query dependencies when you create a duplicate table it 
 
 ![](/assets/images/reference-vs-duplicate-power-bi/step-8.png)
 
-Duplicate tables require more processing time as compared to the reference tables as it occupies the space in memory. The main question is when to use this duplicate option. You can use this when you want to create a mirror image of the big flat table with all the applied steps. The purpose of both duplicate and reference is quite different and depends on what you want to achieve in the end.
+A duplicate repeats every step of the main query and is independent of it. A reference builds on the main query. The effect on refresh time depends on your data source and on whether the main query is loaded, so if you work with a large source, compare both options with Query Diagnostics instead of assuming one is faster. Use a **duplicate** when you want an independent copy that will not change if you later edit the main query. Use a **reference** when the new table should always stay in sync with the main table's transformations, as with the segment bridge table in this example. The purpose of each is different, so choose based on what you want to achieve.
 

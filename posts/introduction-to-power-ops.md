@@ -20,7 +20,7 @@ If you are looking for an introductory guide for the basic external tools, we go
 
 - [Beginners guide to DAX Studio](/posts/ultimate-beginners-guide-dax-studio/)
 - [Advanced guide to DAX Studio](/posts/going-beyond-dax-studio/)
-- Guide to Measure Killer
+- [Guide to Measure Killer](/posts/identify-delete-unused-columns-measures-power-bi/)
 
 Yes, you read it right and we will give you an introductory guide to all the functionalities that can be achieved with Power Ops. Okay, first things first to download Power Ops you can visit their website and I would recommend exploring it with one of your reports. You can download the free version. It will be available under the external tools section in Power BI Desktop.
 

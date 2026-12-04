@@ -19,7 +19,7 @@ To start with, I am using Sample Superstore data. Let's first explain the 3 diff
 - We would like to show the Average Sales in the row subtotals and Total Sales in the column subtotals.
 - Last and the most interesting scenario is to show the Total sales excluding the furniture sales in the row subtotals and total sales in the column subtotals.
 
-Let's start by getting the correct totals in a matrix. Generally, if use basic Sum, Average... functions in your measures then most likely you will get the incorrect totals. But why? Very simple answer would be Power BI isn't smart enough to recognize the level on which Sum, Average... should be calculated. How to get it right then? Use of iterator functions such as SUMX, and AVERAGEX.. to know more about it in detail we would recommend having a quick read on one of the most popular blogs on our website- Wrong totals in Power BI.
+Let's start by getting the correct totals in a matrix. Generally, if use basic Sum, Average... functions in your measures then most likely you will get the incorrect totals. But why? The simple answer is that a total is calculated by the same measure over a bigger filter context, and does not add up the rows above it, so the measure has to be written with that in mind. How to get it right then? Use of iterator functions such as SUMX, and AVERAGEX.. to know more about it in detail we would recommend having a quick read on one of the most popular blogs on our website- [Why totals look wrong in Power BI](/posts/why-totals-look-wrong-power-bi/).
 
 Once you have the totals corrected we will start with the first scenario. So, we will pull Order Year (calculate column) in the columns and Category in the rows. For every year we would like to see Average Monthly Sales next to the Total Sales. We would need a different measure that will help to land into this condition if there is one value provided for the year then show the total sales otherwise the average sales are calculated with AVERAGEX.
 
@@ -89,8 +89,6 @@ SWITCH (
     ISINSCOPE ( SampleSuperstore[Order Year] ), [Sales excluding furniture],
     ISINSCOPE ( SampleSuperstore[Category] ), [Total Sales],
     [Sales excluding furniture]
-)
-
 )
 ```
 ![](/assets/images/playing-with-totals-power-bi/step-2.png)

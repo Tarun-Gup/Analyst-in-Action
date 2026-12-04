@@ -37,6 +37,8 @@ This is why averages can be misleading. Capacity might be quiet for most of the 
 
 If I need to explain in human language, you can think about it as traffic. A road can work perfectly well most of the time. But when everyone uses it at once, congestion appears. That doesn’t mean the road is broken. It means timing matters.
 
+Fabric also smooths usage over time: background operations such as refreshes are spread out over a long window, while interactive operations are smoothed over a much shorter one, so the point where you feel the slowdown is not always the point where the work started. The Fabric Capacity Metrics app shows this, and Microsoft's documentation explains the details.
+
 Capacity spikes work the same way. They don’t automatically mean your capacity is too small. They usually mean multiple workloads need the same resources at the same time.
 
 In most environments, if you try to spot the culprits behind these spikes, only the heaviest reports get highlighted, regardless of how well the report is made. But once you start digging into it, you will realize these spikes aren't coming from a single heavy report or one bad refresh. They come from a handful of very common activities that are each reasonable on their own, but expensive when they happen together. Understanding those patterns is the key to explaining why spikes appear so suddenly.
@@ -88,7 +90,7 @@ For me, this will be the last option in any case. Not every capacity spike can o
 
 Scaling makes sense when usage continues to grow even after refresh schedules are cleaned up, heavy datasets are reviewed, and obvious inefficiencies are addressed. If spikes line up with real business activity, such as regular reporting cycles or company-wide usage, then increased demand is simply part of success.
 
-It also becomes necessary when many teams rely on the same capacity at the same time. Shared platforms are efficient, but they naturally concentrate the load. At a certain point, more users and more reports mean more capacity is required. Either get a new capacity altogether and move the heavy ones to the new capacity. Or create a clear distinction based on the teams using it. Generally, most teams have F128 capacity, which should be sufficient, but in case it is not, you can go for another F64 OR extend to F256
+It also becomes necessary when many teams rely on the same capacity at the same time. Shared platforms are efficient, but they naturally concentrate the load. At a certain point, more users and more reports mean more capacity is required. Either get a new capacity altogether and move the heavy ones to the new capacity. Or create a clear distinction based on the teams using it. The right size depends on your workloads and users, so base the decision on what the capacity metrics show, for example by moving heavy workloads to a second capacity or by moving up to the next size.
 
 The key is understanding why you’re scaling. When the decision is based on clear demand patterns rather than a single frustrating spike, scaling becomes a proactive step instead of a reactive one.
 

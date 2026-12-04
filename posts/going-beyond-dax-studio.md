@@ -35,7 +35,7 @@ We are mainly looking for the timing in both cold cache and warm cache execution
 
 ![](/assets/images/going-beyond-dax-studio/step-4.png)
 
-With the results it is quite obvious that my query is taking more time to run in warm cache executions meaning the query is not taking the advantage of the engine cache. Also, since the average duration for cold cache execution is lesser than warm cache executions it means clearing the cache creates an impact on the overall duration. You can follow the detailed table to analyse it in detail.
+Normally the warm cache executions should be faster than the cold cache ones, because the engine can reuse cached results. In my run the warm cache executions were not faster, which suggests that this query barely benefits from the cache, or that the variation between runs is bigger than the difference. Increase the number of executions to confirm before drawing a conclusion, and follow the detailed table to analyse the individual runs.
 
 Easy peasy!! let's take a look on the most requested functionality now. Defining the dependent measures. Let's see how to do it. So, in this scenario I want to check all the dependent measures Total Sales LY. On the left pane just right click on the specific measure and select define dependent measure.
 

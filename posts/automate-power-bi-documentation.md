@@ -46,8 +46,8 @@ Now that we know the things that you can document, it is time to see how we can 
 
 DAX Studio - One of my go-to external tools to explore the data model. There is a lot you can do with DAX Studio, and we have covered the most common use cases in this 2-part blog.
 
-- Ultimate beginners guide to DAX Studio*
-- Go a level beyond with DAX Studio*
+- [Ultimate beginners guide to DAX Studio](/posts/ultimate-beginners-guide-dax-studio/)
+- [Go a level beyond with DAX Studio](/posts/going-beyond-dax-studio/)
 
 What you typically document with DAX Studio: Tables and columns (including hidden fields), Measures and full DAX expressions, Data types and formatting, Relationships (depending on DMV used), Dependencies (impact analysis)
 
@@ -58,7 +58,7 @@ Let's see a couple of scenarios to start the documentation journey
 
 ```Query
 
-### Query: List measures from TMSCHEMA_MEASURES 
+-- Query: list measures from TMSCHEMA_MEASURES
 
 SELECT [MEASURE_NAME], [MEASUREGROUP_NAME], [EXPRESSION], [DESCRIPTION], [FORMAT_STRING]
 FROM $SYSTEM.TMSCHEMA_MEASURES
@@ -68,7 +68,7 @@ ORDER BY [MEASUREGROUP_NAME], [MEASURE_NAME]
 
 ```Query
 
-### DISCOVER_CALC_DEPENDENCY 
+-- Query: DISCOVER_CALC_DEPENDENCY
 
 SELECT *
 FROM $SYSTEM.DISCOVER_CALC_DEPENDENCY
@@ -86,7 +86,7 @@ Here are a few examples you can try on
 
 ```C#Script
 
-### Fill missing measure descriptions
+// Fill missing measure descriptions
 
 foreach (var m in Model.AllMeasures)
 {
@@ -98,7 +98,7 @@ foreach (var m in Model.AllMeasures)
 
 ```C#Script
 
-### C# Script: Normalize and prefix measure names
+// Normalize and prefix measure names
 
 foreach (var m in Model.AllMeasures)
 {
@@ -111,11 +111,11 @@ foreach (var m in Model.AllMeasures)
 
 ```
 
-We can answer everything related to the platform. Questions like which reports are using this dataset, how many workspaces depend on it, who owns it, and how often the refresh fails. This becomes part of governance and operational visibility.
-
 ---
 
 ## Power BI REST APIs
+
+DAX Studio and Tabular Editor describe what is inside a model. The Power BI REST APIs answer everything related to the platform: which reports are using this dataset, how many workspaces depend on it, who owns it, and how often the refresh fails. For example, the admin "Get Groups as Admin" call (with reports and datasets expanded) returns the workspaces and the items in them, and the "Get Refresh History" call returns the refresh outcomes of a dataset. This becomes part of governance and operational visibility.
 
 Final advice is to start with the core, document with the help of DAX Studio, and develop it as a habit. Slowly improve this with Tabular Editor and REST API layers instead of trying to perfect everything on day one.
 

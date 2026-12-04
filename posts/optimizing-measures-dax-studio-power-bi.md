@@ -34,7 +34,7 @@ Now run the copied query and go to the server timings. What the heck is going on
 
 ![](/assets/images/optimizing-measures-dax-studio-power-bi/step-5.png)
 
-What does the FE and SE do? Here I would like to quote Data Mozart aka [Nikola](https://www.linkedin.com/in/nikola-ilic-data-mozart/). Here is the [link](https://data-mozart.com/vertipaq-brain-muscles-behind-power-bi/#:~:text=When%20you%20send%20the%20query,query%20generated%20by%20the%20Formula) to the detailed article focusing on the concepts of SE and FE.
+What does the FE and SE do? Here I would like to quote Data Mozart aka [Nikola](https://www.linkedin.com/in/nikola-ilic-data-mozart/). Here is his [detailed article on the VertiPaq engine](https://data-mozart.com/vertipaq-brain-muscles-behind-power-bi/#:~:text=When%20you%20send%20the%20query,query%20generated%20by%20the%20Formula), which focuses on the concepts of SE and FE.
 
 When you send the query to get data for your Power BI report, here is what happens:
 
@@ -49,7 +49,8 @@ With a slight change in the DAX we have reduced the number of background queries
 
 ```DAX
 
-Sales 100 filter = Calculate (Sum(Sales), 'Sales' > 100)
+Sales 100 filter =
+CALCULATE ( SUM ( SampleSuperstore[Sales] ), SampleSuperstore[Sales] > 100 )
 
 ```
 
@@ -75,7 +76,14 @@ Once we have copied the query with the help of Performance analyser we will chec
 
 To identify the queries that are generating the call back data ID once you check all the queries the one having the call back data ID it should be highlighted like mentioned in the image above. Also, note the total duration and the number of queries running in the background.
 
-To improve this and as a part of best practices in optimising the DAX try not to combine the IF and iterator functions together instead use variables which can the eliminate the call back data ID. 
+To improve this, try not to combine `IF` and an iterator in a way that makes the storage engine call back to the formula engine. A common fix is to move the condition into a filter inside `CALCULATE`, so the storage engine can apply it directly:
+
+```DAX
+Sales Without Callback =
+CALCULATE ( [Total Sales], SampleSuperstore[YearMonth] > "201101" )
+```
+
+Test both versions in DAX Studio. Newer versions of the engine handle some of these patterns better than before, so always compare the server timings of your own measure instead of assuming.
 
 
 

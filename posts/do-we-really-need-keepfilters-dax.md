@@ -22,13 +22,13 @@ Looking at the above image it all looks the same. In this blog, we will cover th
 ```DAX
 
 TABLE Sales =
-    CALCULATE ( [Total Sales], 'SampleSuperstore'[SubCategory] = "Table" )
+    CALCULATE ( [Total Sales], 'SampleSuperstore'[SubCategory] = "Tables" )
 
 ```
 
 The most common and basic approach will be this. Looking at the matrix it gives the sales amount of tables as the total sales for "Furniture". If we use this in a table or matrix results can be perplexing for the user. Considering the total it does make sense. But we want every sub-category to get their respective sales or show blank.
 
-Coming to the second method i.e. use of ALL and filters. What does it actually do? It removes every filter applied to the visual. I am using it with filters and hence we are getting only the Table sales for the whole category. It is a bit similar to the basic filtering.
+Coming to the second method, the use of `ALL` and `FILTER`. What does `ALL` do here? It removes any filter on the column you pass to it (here the sub-category), so `FILTER` can pick out "Tables" from all sub-categories. Because the existing sub-category filter is gone, we get the Tables sales for the whole category in every row. It is similar to the basic approach.
 
 ```DAX
 
@@ -38,7 +38,7 @@ CALCULATE (
     [Total Sales],
     FILTER (
         ALL ( SampleSuperstore[SubCategory] ),
-        SampleSuperstore[SubCategory] = "Table"
+        SampleSuperstore[SubCategory] = "Tables"
     )
 )
 
@@ -59,7 +59,7 @@ CALCULATE (
 
 ```
 
-As mentioned in DAX we only sales for table values and will only consider the table as the only subcategory and showcase blanks for other subcategories. DAX experts always suggest either using a filter with values or the use of keepfilters. 
+As mentioned in DAX we only sales for table values and will only consider the table as the only subcategory and showcase blanks for other subcategories. Many DAX developers prefer either a filter with values or `KEEPFILTERS`, because they respect the filters that are already on the report. 
 
 The use of keepfilters helps to handle multiple filters without losing any external filters applied. Using it with calculating will help to add additional filter context to the existing setup and doesn't overlook the external filters.
 
@@ -89,6 +89,6 @@ The number of queries is still the same but the number of rows gets reduced whic
 
 ![](/assets/images/do-we-really-need-keepfilters-dax/step-5.png)
 
-Magic!! the number of queries is reduced to 1. When comparing all of these DAX the first consideration is always the performance and the use of keepfilters turns out to be the most efficient method to get the sales for tables. As a BI developer, you should be aware of the performance of your DAX having said that there is no hard rule to use keepfilters every time it depends on the use case ultimately.
+The number of queries is reduced to 1. When comparing the three, `KEEPFILTERS` turned out to be the most efficient in this test, but this is one model and one measure, so treat the result as an example and not a rule. Always check the performance of your own DAX in DAX Studio. As a BI developer you should be aware of how your DAX performs, and there is no hard rule to use `KEEPFILTERS` every time. It depends on the use case.
 
 

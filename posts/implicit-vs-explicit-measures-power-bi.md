@@ -13,7 +13,7 @@ tags:
 
 
 
-As a Power BI developer, whenever you connect a dataset, you often see sigma in front of different fields in your table. What is the significance of this sigma and how will it hamper the performance of your dashboard? We will answer all those questions in this article.
+As a Power BI developer, whenever you connect a dataset, you often see a sigma in front of some fields in your table. What is the significance of this sigma, and why do many developers avoid relying on it? We will answer these questions in this article.
 
 Let's dig deeper into all the fields with some symbols such as sigma called Implicit measures. Such measures are automatically created by Power BI which is a default setting so whenever you drag such a measure into a table or any visual it will provide a sum (if the sigma is in front of that field). Let's try it with a sample dataset.
 
@@ -25,15 +25,26 @@ Easy peasy!!!! in such a case default does the job but what if we don't want a s
 
 ![](/assets/images/implicit-vs-explicit-measures-power-bi/step-2.png)
 
-It is quite easy to use implicit measures but surprisingly according to the best practices in Power BI you should try to avoid using implicit measures. But why?? There will be no significant change in the performance but every time you use an implicit measure you need to select the correct option (average or sum) and the options are limited. 
+It is quite easy to use implicit measures, but according to Power BI best practices you should try to avoid them. The reasons are practical, not about speed:
 
-So what should be considered good practice in Power BI? Generally Power BI developers try to hide the implicit measures and instead create an explicit measure using basic DAX expressions which will give you more grip on the report and you don't need to worry to change the aggregation to average or something else.
+- **The aggregation is chosen per visual.** Every time you drag the field into a visual you must pick the right option (sum, average, count), and two visuals can end up showing different numbers for the same field.
+- **They cannot be reused in other measures.** You cannot refer to an implicit measure in a DAX formula, whereas an explicit measure can be the building block for ratios, year-over-year change and so on.
+- **They are easy to misuse.** Summing a field such as a discount percentage or a unit price gives a number that has no meaning.
+- **They hide the logic.** An explicit measure has a name and a formula that anyone can read, document and check.
+
+So what is considered good practice? Power BI developers usually hide the underlying columns (or set them to "Don't summarize") and create explicit measures with basic DAX instead. That gives you full control of the report, and you never have to remember to switch the aggregation.
 
 Let's see the example of what an explicit measure looks like. We will consider the SampleSuperstore data and we will calculate the profit associated with different categories.
 
 ![](/assets/images/implicit-vs-explicit-measures-power-bi/step-3.png)
 
-In the above-mentioned image, we are getting the same result as the implicit measure but by using a basic DAX expression. [How to create DAX?](/posts/7-commonly-used-dax-expressions-power-bi/)
+In the above-mentioned image, we are getting the same result as the implicit measure but by using a basic DAX expression:
+
+```DAX
+Total Profit = SUM ( SampleSuperstore[Profit] )
+```
+
+The same measure can now be reused in other measures, for example `Profit Margin = DIVIDE ( [Total Profit], [Total Sales] )`. [How to create DAX?](/posts/7-commonly-used-dax-expressions-power-bi/)
 
 There are a lot of pros associated with explicit measures but it can be a tiresome task to create several explicit measures one by one. But what if I tell you can create explicit measures in a matter of few clicks!!! Yes, you can do it using tools such as Tabular Editor. To know more about [Tabular Editor](https://tabulareditor.com/).
 

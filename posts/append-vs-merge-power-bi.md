@@ -31,7 +31,7 @@ I am selecting the left outer join for this merge and once you select the ok at 
 
 ![](/assets/images/append-vs-merge-power-bi/step-4.png)
 
-Isn't it easy? Just a matter of a few clicks and you will see the results. Let's do the same for append too. But before that, I created a sample data where one table consist of Customer Name for 2017 and the other table consists of Customer Names for 2018. We will use append in case to combine rows from different tables. You need to make sure that both table contains the same column in the same order. We will append queries and it will lead to a pop-up box where you need to select both the tables.
+Isn't it easy? Just a matter of a few clicks and you will see the results. Let's do the same for append too. But before that, I created a sample data where one table consist of Customer Name for 2017 and the other table consists of Customer Names for 2018. We will use append in case to combine rows from different tables. Append matches columns by name, so the same columns in the two tables line up even if they are in a different order. A column that exists in only one table is filled with null in the rows that come from the other table. We will append queries and it will lead to a pop-up box where you need to select both the tables.
 
 ![](/assets/images/append-vs-merge-power-bi/step-5.png)
 

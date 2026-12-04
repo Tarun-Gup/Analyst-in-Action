@@ -19,7 +19,9 @@ Then how do you copy the bookmarks? Power BI enhanced report format (PBIR) for P
 
 Before we get started, you have to enable Power BI Project save option under preview features. Once enabled, restart Power BI desktop. There is a TMDL icon appearing on the left pane. What is TMDL and what's in it for me? There's a lot of possibilities with TMDL and we have listed down in this [article](/posts/introduction-to-tmdl-power-bi/). 
 
-One last thing before we get our hands dirty, we also need VS Code installed on your system. You can download it from their [website](https://code.visualstudio.com/Download) 
+One last thing before we get our hands dirty: we also need VS Code installed on your system. You can download it from their [website](https://code.visualstudio.com/Download). This post was written in early 2025, when the Power BI Project and PBIR formats were in preview, so check that these options are available in your version of Power BI Desktop.
+
+> **Before you start:** Editing report files by hand is powerful but easy to get wrong. Make a backup copy of both PBIP folders (or keep them in Git) before you copy any files, so you can go back if a report no longer opens.
 
 Now, we have everything to start. Open the origin PBIX file and go to the File and save as PBIP file under a folder. I have a Test folder that is not part of my One drive but it is available in my local disk. There are many disadvantages of storing them on One drive we will list them down in our upcoming  articles.
 

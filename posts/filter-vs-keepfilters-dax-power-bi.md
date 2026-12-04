@@ -27,9 +27,9 @@ CALCULATE ( SUM ( Orders[Sales] ), 'Orders'[Segment] = "Corporate" )
 
 ![](/assets/images/filter-vs-keepfilters-dax-power-bi/step-1.png)
 
-The above-mentioned formula is the basic approach where you just specify the field (sales in this case) and the filter you need to apply to that field but if you are considering the performance of this formula then I would say there are better formulas that will perform much better when the dataset is quite large (millions of rows). What if I need another filter that is based on the region?? Another drawback is you can only refer to a single column filter in this formula but if you need to add multiple filter conditions then this formula won't provide the desired result.
+The above-mentioned formula is the basic approach. When you pass a simple condition like this to `CALCULATE`, DAX treats it as a shortcut for `FILTER ( ALL ( column ), condition )`. It is compact and usually the most efficient option, but each condition can refer to only one column. If you need another condition, such as the Region, you can add another filter argument. If a single condition has to compare two columns or use a measure, you need `FILTER`.
 
-The most interesting formula to attain the same result is via using the filter. The formula is quite similar to the basic formula and allows to add multiple filter conditions with two different fields present in the same table. 
+The next option is to use `FILTER` explicitly. `FILTER` goes through the table row by row and keeps the rows that meet your condition, so it can compare different columns of the same table and can use measures. That flexibility comes at a cost: on a table with millions of rows it is generally slower than the simple column condition above, so use it when you really need it.
 
 ```DAX
 
@@ -43,11 +43,11 @@ CALCULATE (
 
 ![](/assets/images/filter-vs-keepfilters-dax-power-bi/step-2.png)
 
-You can another filter condition apart from the segment just by adding && and the 'Orders'[Region]="East" {another condition}. This is suitable to compare different columns and measures
+You can another filter condition apart from the segment just by adding && and the 'Orders'[Region]="East" {another condition}. This is the case where `FILTER` is the right tool.
 
-> **Pro tip:** If you are a beginner you should know the difference between filter and filters in DAX. Filters will return the whole table based on the applied filter so if I am applying this formula Filers('Orders'[Region]) then you will get only the different regions in that table. The values will be distinct. For more pro tips do follow us.
+> **Pro tip:** Do not confuse `FILTER` with `FILTERS`. `FILTER` returns a table of the rows that meet a condition. `FILTERS` returns the values of a column that are currently filtered directly, for example `FILTERS ( Orders[Region] )` returns the regions that are selected right now. They do very different jobs.
 
-The last formula to achieve the same result is Keepfilters which is the most efficient and faster formula even with the multiple filter scenarios. It will keep the current filter and does not result in blank values. This can be look upon as an alternative to filter and all but the performance of keep filters is much better. Let's check how does the formula for keep filters look like.
+The last formula is `KEEPFILTERS`. It does not make the calculation faster. It changes how your filter combines with filters that are already applied. By default, a condition inside `CALCULATE` replaces any existing filter on the same column. `KEEPFILTERS` keeps the existing filter and applies yours on top of it, so only the rows that satisfy both remain. Let's check what the formula looks like.
 
 ```DAX
 
@@ -62,5 +62,5 @@ CALCULATE (
 
 ![](/assets/images/filter-vs-keepfilters-dax-power-bi/step-3.png)
 
-All the three formulas provide the same result but when it comes to the performance I will prefer the keep filters but this choice can be subjective according to the situation. Keep filters is not a good choice when it comes to comparing the different columns. But it is more precise as compared to others on larger datasets.
+All three formulas give the same result as long as nothing else filters the Segment column. The difference appears when something does. Suppose a slicer has "Consumer" selected. The first formula replaces that selection and still shows Corporate sales. The `FILTER ( 'Orders', ... )` version and `KEEPFILTERS` both respect the slicer and return a blank, because no row is both Consumer and Corporate. So choose by the behaviour you want, not by speed: use the simple condition by default, `FILTER` when you need more complex logic, and `KEEPFILTERS` when your condition should narrow down the current selection instead of overriding it. For the official definitions, see Microsoft's documentation for [KEEPFILTERS](https://learn.microsoft.com/en-us/dax/keepfilters-function-dax) and [FILTER](https://learn.microsoft.com/en-us/dax/filter-function-dax).
 

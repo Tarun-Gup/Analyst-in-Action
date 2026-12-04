@@ -16,7 +16,9 @@ tags:
 
 Let's think of a scenario where you have asked to batch edit your long list of DAX, create repetitive measures over and over, copy whole set of measures from one PBIX to another. Until January 2025, if I encounter all those scenarios I always think of some external tools to achieve it. But but but Power BI does listen to you 😂 and now we have TMDL (Tabular Model Definition Language). In today's blog we will explore the capabilities of TMDL. 
 
-Before we get started, TMDL is still in Preview features. You need to enable it under your settings and restart your Power BI desktop. You will see an icon for TMDL on the left pane. To learn more about TMDL do visit the [detailed article from Microsoft](https://powerbi.microsoft.com/en-us/blog/tmdl-in-power-bi-desktop-developer-mode-preview/)
+*This post was written in early 2025, when TMDL view was a preview feature. In current versions of Power BI Desktop you may no longer need to enable a preview option, so check your own version.*
+
+Before we get started, if TMDL view is not available in your version of Power BI Desktop, enable it under Options and settings > Preview features and restart Power BI Desktop. You will see an icon for TMDL on the left pane. To learn more about TMDL, read the [detailed article from Microsoft](https://powerbi.microsoft.com/en-us/blog/tmdl-in-power-bi-desktop-developer-mode-preview/).
 
 
 Once you click on the TMDL it will lead to a separate section with all the introductory steps. To start with, we will change the summarise by for all columns from none to sum. Just drag and drop the Sample Superstore table.

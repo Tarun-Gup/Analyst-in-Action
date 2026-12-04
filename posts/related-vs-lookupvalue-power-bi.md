@@ -68,5 +68,10 @@ LOOKUPVALUE (
 
 ![](/assets/images/related-vs-lookupvalue-power-bi/step-5.png)
 
-In many cases, you will get the blank because there are no matches available for that particular field. When it comes to the performance the former is quite faster than the lookup value but if you see the query behind both of them lookup value has a more optimized query running behind it. I would choose lookup value anyway as there are no specific criteria to be met and also I can avoid blank values by providing an alternate result.
+In many cases you will get a blank because there is no match for that particular row. When it comes to choosing between the two:
+
+- **Use `RELATED`** when a relationship already exists between the tables. It is simpler and generally the faster option, because it follows the relationship and does not need to search.
+- **Use `LOOKUPVALUE`** when there is no relationship, or when you need to match on more than one column. It also lets you give an alternate result for blanks, as shown above.
+
+One thing to watch with `LOOKUPVALUE`: if the search finds several rows that return different values, it returns an error (or the alternate result, if you provided one). Make sure the search column is unique for the value you want. In short, create the relationship and use `RELATED` whenever you can, and keep `LOOKUPVALUE` for the cases where you cannot.
 

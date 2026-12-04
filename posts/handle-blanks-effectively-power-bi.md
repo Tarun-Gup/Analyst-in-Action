@@ -36,7 +36,7 @@ But what if the user asked to include other categories as well in the matrix. Th
 
 > **Pro tip:**  Show item with no data has its own limitations. One of the most common limitation is if the categories and sub categories are coming from 2 separate tables that aren' related then it will lead to an error. To know more about it do visit this [article](https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-show-items-no-data).
 
-The user of the dashboard requested to show 0s instead of blanks for other categories. To do so we can use function called COLAESCE. It will return the first non blank argument. 
+The user of the dashboard requested to show 0s instead of blanks for other categories. To do so we can use function called COALESCE. It will return the first non blank argument. 
 
 ![](/assets/images/handle-blanks-effectively-power-bi/step-4.png)
 
@@ -50,6 +50,6 @@ The COALESCE and ISBLANK serves a common purpose. Let's see how ISBLANK works. I
 
 The YoY% will return blank as there is no historical data before 2012. To tackle such scenarios it is always advised to use ISBLANK with a simple IF condition. In the DAX, we have stated IF the total sales last year is blank that show 0 otherwise YoY%.
 
-There are various other functions such as ISEMPTY and ISNULL that also helps in dealing with blanks. If you want to learn more about the functionalities do visit this [article](https://learn.microsoft.com/en-us/power-platform/power-fx/reference/function-isblank-isempty). 
+There are other functions that help deal with blanks too, such as `ISEMPTY`, which checks whether a table has no rows. To learn more about the DAX functions, see the Microsoft documentation for [ISBLANK](https://learn.microsoft.com/en-us/dax/isblank-function-dax) and [COALESCE](https://learn.microsoft.com/en-us/dax/coalesce-function-dax).
 
 

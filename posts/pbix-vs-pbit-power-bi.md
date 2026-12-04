@@ -29,12 +29,12 @@ Enough of the theory. Let's jump in the most interesting part and learn how to c
 
 Once you select PBIT it will open up a dialog box where you can define what this template is about for the end user and save it. Do emphasise on the file type when you are saving it. It always look like you created a duplicate version of the PBIX but keep in mind if you make any change in PBIT it won't reflect in the PBIX.
 
-You can share the PBIT file with your client in 2 ways- classical way to send them via mail or you can upload your PBIT file in Power BI service. In the latter your client won't be able to make any changes. In this scenario it is advised to share the PBIT file via mail.
+You can share the PBIT file with your client in the classical way, by sending it by email or placing it in a shared location such as OneDrive or SharePoint. The person who receives it opens it in Power BI Desktop, connects it to their own data and creates their own PBIX.
 
 What if you receive a PBIT file? You need to import it first. To do so open the Power BI desktop and go under files you can select the import option and one of the option will be Power BI template.
 
 ![](/assets/images/pbix-vs-pbit-power-bi/step-3.png)
 
-> **Pro tip:**  If you delete any visual or field in your PBIX it is possible that you will get error in your PBIT file as well. To overcome this just refresh the PBIT file.
+> **Pro tip:** A PBIT is a snapshot of the PBIX at the moment you export it. If you later change the PBIX (add a measure, change a visual), export a new template, because the old PBIT will not pick up those changes.
 
 

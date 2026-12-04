@@ -12,9 +12,9 @@ tags:
 ---
 
 
-Are you still struggling with slow reports and a complex data model and you have tried every approach to optimise it? One of the major reason behind your slow reports are high cardinality fields. What is this cardinality now? The simplest definition for it would be the unique values present in a particular column. 
+Are you still struggling with slow reports and a complex data model, even though you have tried many approaches to optimise it? One of the major reasons behind slow reports is high cardinality columns. What is cardinality? The simplest definition is the number of distinct values in a particular column.
 
-Do note we are talking about the unique values not distinct values there is a slight difference between these two.
+Do note that this is different from the number of rows. A column with a million rows can have only 12 distinct values (such as months), which is low cardinality. A column with a different value in every row (such as a transaction ID) has high cardinality.
 
 Want to learn more about cardinality here is a [great article from Arno](https://www.linkedin.com/pulse/learning-power-bi-identify-cardinality-levels-columns-arno-wakfer-/). If you have a background in data analysis then the term cardinality may not be alien for you. When we talk about optimising the data model then it is always advised to reduce the cardinality as more the unique values available in a particular column  more it will take the memory and impacts the performance.
 
@@ -40,10 +40,10 @@ Do notice the total size column for Quantity. Now, we are reverting back to whol
 
 ![](/assets/images/handle-high-cardinality-columns-power-bi/step-4.png)
 
-Lastly, try to avoid the use of calculated columns in your reports. Let's take an example from Contoso data, I have created a calculated column to get the cost. Now let's take a look what is exactly is happening behind the scenes. 
+Lastly, try to limit the use of calculated columns in your reports. Let's take an example from the Contoso data: I created a calculated column to get the cost. Now let's take a look at what is happening behind the scenes.
 
 ![](/assets/images/handle-high-cardinality-columns-power-bi/step-5.png)
 
-Whhaattt!! suddenly you can see the Cost is on the top in your metrics which is actually not good for your data model. If you take a close look at the cardinality column for the Cost it is the highest and hence slowing down your data model. Now, imagine if you have 10-20 of those calculated columns. Avoiding calculated columns is always considered as a best practice in Power BI.
+Whhaattt!! Suddenly you can see Cost on top of the metrics, which is not good for your data model. If you take a close look at the cardinality column for Cost, it is the highest, and a column like that takes more memory and can slow down the model. Now imagine if you have 10-20 of those calculated columns. Where possible, calculate such values upstream (in the source or in Power Query) or use a measure instead, and keep calculated columns for cases where you really need a stored column.
 
 

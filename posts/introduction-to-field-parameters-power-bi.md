@@ -18,7 +18,7 @@ I am using sample superstore data. The idea is to make a clustered bar chart wit
 
 Let's create one!! Go to the new parameter under modeling. Select the field parameter from there you will get a pop-up window that looks something like this. You can name your parameter and just drag the fields from the respective tables. I need only category and sub-category.
 
-> **Pro tip:**  If you can't find the field parameter you need to go to the option and settings. In the preview feature, you need to enable the field parameter.
+> **Pro tip:**  Field parameters are available under Modeling > New parameter in current versions of Power BI Desktop. If you are on an older version and cannot find it, enable the field parameters preview feature under Options and settings.
 
 ![](/assets/images/introduction-to-field-parameters-power-bi/step-1.png)
 
@@ -30,7 +30,7 @@ Now, what if you want to add another field to the parameter or you want to edit 
 
 ![](/assets/images/introduction-to-field-parameters-power-bi/step-3.png)
 
-> **Pro tip:** A very basic thing when you are using field parameters. Be aware that don't mix measures and columns in it. For eg, in our case, we took categories and sub-categories which are columns. I can add more columns to it but adding a measure to it can give you strange results.
+> **Pro tip:** Keep the fields in one parameter of the same kind. In our case we took category and sub-category, which are both columns. A parameter made of only measures also works well. Mixing columns and measures in the same parameter is possible, but it can give confusing results in a visual, so it is best avoided.
 
 Let's take the field parameter to the next level. Currently, we only have category and sub-category but I also want to see overall total sales and profit. To do it we are creating a calculated column " None" which contains only text. Let's adjust the parameter accordingly.
 
