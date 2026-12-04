@@ -85,3 +85,13 @@ main.layout-full > .blog-post .post-extras + .post-extras {
 .comments-section .comment-note a {
   color: #0077ff;
 }
+
+/* Phones: the author box had its own 16px side margin, so it sat narrower than
+   the comments, Subscribe card and Recommended Articles around it. Remove it so
+   all of them share the same left and right edges. */
+@media (max-width: 600px) {
+  main.layout-full > .blog-post .author-box {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
