@@ -18,10 +18,11 @@
   }
 }
 
-/* Wider than 600px: one aligned reading column. Running text, code blocks,
-   plain quotes, dividers and the contents box share the same 760px column as the
-   post title, tags and share bar. Images, figures and the custom components
-   (aia-, ca-, ra-, v1- and the callout cards) keep their full width. */
+/* Wider than 600px: the article text fills the full content width, so running
+   text, headings, code blocks, quotes, dividers and the contents box share the
+   same left and right edges as the images and the custom components (aia-, ca-,
+   ra-, v1- and the callout cards). The post title, byline, tags and share bar
+   stay centred above. */
 @media (min-width: 601px) {
   main.layout-full > .blog-post .post-content > p,
   main.layout-full > .blog-post .post-content > ul,
@@ -33,9 +34,9 @@
   main.layout-full > .blog-post .post-content > hr,
   main.layout-full > .blog-post .post-content > pre,
   main.layout-full > .blog-post .post-content > .blog-toc {
-    max-width: 760px;
-    margin-left: auto;
-    margin-right: auto;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
   }
 }
 
