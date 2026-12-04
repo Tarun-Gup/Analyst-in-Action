@@ -67,3 +67,21 @@
     display: none;
   }
 }
+
+/* Comments, subscribe and recommended blocks on post pages: the comments and
+   subscribe wrapper no longer adds its own side padding, so its edges line up
+   with the author box and Recommended Articles. The second wrapper (subscribe)
+   sits closer to the comments above it, and the LinkedIn link in the comment
+   note uses the same blue as links in the article. */
+main.layout-full > .blog-post .post-extras {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+main.layout-full > .blog-post .post-extras + .post-extras {
+  margin-top: 1rem;
+}
+
+.comments-section .comment-note a {
+  color: #0077ff;
+}
