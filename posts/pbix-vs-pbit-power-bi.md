@@ -19,21 +19,27 @@ Note- This article is only intended for users who just started their Power BI Jo
 
 In all such cases your go to option will be PBIT file. Is it same as the PBIX file? When you open PBIT file it looks exactly a replica of the original PBIX but you should focus on the file size. PBIX is comparatively bigger in size than PBIT.
 
-![](/assets/images/pbix-vs-pbit-power-bi/step-1.png)
+![File list showing Rolling average.pbit at 12 KB next to Rolling average.pbix at 471 KB, with the sizes highlighted](/assets/images/pbix-vs-pbit-power-bi/step-1.png)
+
+## What is in a PBIT file?
 
 Let's understand why this difference exist - When we consider PBIT files it contains all the visuals, data model schema (only the schema), all measures and all the query definitions. One thing or you can say the most important thing that segregates the PBIT and PBIX will be the data. This makes the PBIX bigger in size.
 
+## Create a PBIT file
+
 Enough of the theory. Let's jump in the most interesting part and learn how to create PBIT file out of your PBIX. To do so first make sure you have a PBIX already in place. Once you open the PBIX under the File you will find the export option. You can select export and see various possible options to export your PBIX and one of them will be PBIT.
 
-![](/assets/images/pbix-vs-pbit-power-bi/step-2.png)
+![Power BI File menu with Export selected and Power BI template highlighted](/assets/images/pbix-vs-pbit-power-bi/step-2.png)
 
 Once you select PBIT it will open up a dialog box where you can define what this template is about for the end user and save it. Do emphasise on the file type when you are saving it. It always look like you created a duplicate version of the PBIX but keep in mind if you make any change in PBIT it won't reflect in the PBIX.
 
 You can share the PBIT file with your client in the classical way, by sending it by email or placing it in a shared location such as OneDrive or SharePoint. The person who receives it opens it in Power BI Desktop, connects it to their own data and creates their own PBIX.
 
+## Open a PBIT file
+
 What if you receive a PBIT file? You need to import it first. To do so open the Power BI desktop and go under files you can select the import option and one of the option will be Power BI template.
 
-![](/assets/images/pbix-vs-pbit-power-bi/step-3.png)
+![Power BI File menu with Import selected and Power BI template highlighted](/assets/images/pbix-vs-pbit-power-bi/step-3.png)
 
 > **Pro tip:** A PBIT is a snapshot of the PBIX at the moment you export it. If you later change the PBIX (add a measure, change a visual), export a new template, because the old PBIT will not pick up those changes.
 

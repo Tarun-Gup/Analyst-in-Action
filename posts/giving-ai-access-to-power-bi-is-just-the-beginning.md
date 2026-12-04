@@ -119,7 +119,7 @@ The semantic model is the easiest starting point because much of that context is
 
 **Change history** could come from the PBIP repository, commits, or deployment information. **Lineage** could come from Power BI/Fabric metadata or whatever catalogue the organisation already maintains. And for **business context**, I wouldn't start by feeding AI an entire Confluence space. I'd begin with something much smaller: the KPI definition, owner, important exceptions, and the reason behind any non-obvious logic.
 
-![](/assets/images/giving-ai-access-to-power-bi-is-just-the-beginning/step-1.jpg)
+![Context a person gathers to answer why a KPI changed: semantic model, change history, lineage and business context](/assets/images/giving-ai-access-to-power-bi-is-just-the-beginning/step-1.jpg)
 
 The first context path might look something like:
 
@@ -325,7 +325,7 @@ Once AI can investigate properly, the tempting next step is letting it fix what 
 
 AI can inspect the model through XMLA, TMDL, or MCP, read the Git history, trace dependencies, and investigate the problem. It can even prepare the PBIP/TMDL change in a development branch and generate the tests. **My boundary would be the pull request.**
 
-![](/assets/images/giving-ai-access-to-power-bi-is-just-the-beginning/step-2.jpg)
+![AI-assisted pipeline from inspect to tests passed, stopping at a pull request that needs human approval before the release pipeline](/assets/images/giving-ai-access-to-power-bi-is-just-the-beginning/step-2.jpg)
 
 AI can get the change ready for review, but it cannot approve its own change or push it through the deployment pipeline. The developer still reviews the diff, checks the wider impact, and decides whether it moves forward.
 

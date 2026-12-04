@@ -33,7 +33,7 @@ I will be referencing some detailed blog posts on some topics, which will give y
 
 ---
 
-✅ Data Modelling Checks
+## ✅ Data Modelling Checks
 
 The majority of the issues always lie in the foundation. We are talking about the most basic things first. It has to be the perfect thing in your report, along with many others. This is what I check here - 
 Ensure you have created and marked a date table: In most scenarios, date tables are always part of a template; in such cases, quickly check if you have marked it as a date table. To do so, go to the model view and right-click on the date table to check it.
@@ -52,7 +52,7 @@ Hiding primary keys: You can only hide your columns in the model view; ideally, 
 
 ---
 
-✅ DAX Checks
+## ✅ DAX Checks
 
 Once you have the data model clean, then you move to the DAX, which gives you the most amount of surprises. Even a small mistake here can change the KPIs. This is what I check here- 
 
@@ -68,7 +68,7 @@ Avoid the use of iterator functions with IF functions: This combination tends to
 
 ---
 
-✅ Layout and UX checks
+## ✅ Layout and UX checks
 
 I will call this section a make-or-break. A report can have perfect DAX and a beautifully structured model, but if the layout feels messy or confusing, users will simply stop opening it. They don’t see your measures or relationships; they see visuals, titles, and how easy it is to move around. This is what I normally check-
 

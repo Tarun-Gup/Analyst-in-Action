@@ -20,6 +20,8 @@ There are tons of articles and videos explaining the UI of TE, so we won't be to
 
 To download TE Version 2 from this very well known [GitHub page](https://github.com/TabularEditor/TabularEditor). Also, do check a small comparison done between the two versions on the TE official [website](https://docs.tabulareditor.com/?tabs=TE3).
 
+## What we will cover
+
 Okay let's get started, we will be covering these use cases -
 - Creating folders and subfolders of your measures 
 - Edit your measures. And my favourite bulk editing measures
@@ -29,6 +31,8 @@ Okay let's get started, we will be covering these use cases -
 - We have covered [Best Practice Analyzer in this detailed blog](/posts/best-practice-analyzer-guide-power-bi/)
 - We have covered [Calculation Groups in this detailed blog](/posts/introduction-to-calculation-groups-power-bi/)
 
+
+## Organise measures into folders
 
 Let's start with the simplest of the lot. I like structuring my report a lot since it is easy to debug and maintain. Creating folders and subfolders comes in handy there. You can easily segregate the base measures and time intelligence measures. Or group all the sales measures into one folder called sales. To do this in Power BI, you have to go to the data model, and it takes a bit longer. TE made it so simple. 
 
@@ -41,6 +45,8 @@ Once you have done this, hit save. It's the icon below the edit on top, or you c
 Awesome! Now that we have the folder, we would like to create a sub-folder under this to create a distinction between quantity and sales measures. To do this, just select the measure that needs to be in the Quantity subfolder. In this case, it is Total Quantity. Under the display folder, you just type Base\Quantity. Do note that a backslash (\) separates the folder from the subfolder.
 
 ![Tabular Editor interface overview](/assets/images/beginners-guide-to-tabular-editor/step-2.png)
+
+## Edit measures in bulk
 
 How cool is this? Let's go to my favourite use case. Editing a measure and specifically bulk editing measures across the PBIX. If you think of this in Power BI, it's so boring to fix errors across tons of measures. With TE, it is so simple.
 
@@ -80,6 +86,8 @@ Model.AllMeasures.FormatDax();
 
 
 
+## Apply format strings in bulk
+
 Talking of repetitive tasks, have you ever tried giving the format strings to different measures? You can do it in Power BI, but I generally prefer to do this with TE. If you change the string Power BI always show working on it, which is normal, but it is just slow if you consider changing format strings for 100 measures. 
 
 Can you do a bulk change in this also? YES!!! But a clear warning for this use case is that if you have 100 measures, not all measures need the same format string. So you clearly need to identify what format strings you have, and then you can use the C#scripts. There is a generic C# script available online, but after running, you would need to manually check that the correct string is applied to all measures.
@@ -114,6 +122,8 @@ foreach (var m in targets)
 
 ```
 
+## See dependencies and analyse the model
+
 How awesome is this? Another use case is to see the dependent measures. To do it, you select a specific measure and right-click on it to see the object dependencies. Select the option to show objects on which the measure depends, and when you expand and hover them, you will see the base measure too, and its definition.
 
 ![Tabular Editor interface overview](/assets/images/beginners-guide-to-tabular-editor/step-4.png)
@@ -125,6 +135,8 @@ Let's do something more interesting. We will analyse the data model in TE. Befor
 Once you have all of them selected, close the view tab and head to the relationships under the model. You will notice all the relationships that were made in Power BI are available here as well. Select one of them and you will see it is actually a replica of the manage model. You can do everything like you do in manage model - make a relationship inactive, delete a relationship...
 
 ![Tabular Editor interface overview](/assets/images/beginners-guide-to-tabular-editor/step-6.png)
+
+## Refresh a single table
 
 Last use case for today, and it is very commonly used to refresh an individual table. To do so, select the table that you need to refresh and right click, select script, select refresh, and choose the full refresh mode. Choose to the clipboard. This will generate a TMSL (Tabular Model Scripting Language) script.
 

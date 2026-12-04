@@ -42,7 +42,7 @@ I usually start from the semantic model and work outward. Is the measure referen
 
 This is where lineage views, model dependencies, Tabular Editor, TMDL, or even a good repository search can reveal things that aren't obvious from the report where the request originated. I've had seemingly local changes become much larger once we discovered how many other objects were quietly depending on the same logic.
 
-![](/assets/images/a-better-kpi-isnt-always-the-right-move/step-1.jpg)
+![Diagram of three layers around a trusted KPI: the semantic model at the centre, connected reports around it, and exports, planning processes and other teams on the outside](/assets/images/a-better-kpi-isnt-always-the-right-move/step-1.jpg)
 That investigation changes the conversation. A KPI with a small footprint can often evolve without much ceremony. But once the blast radius crosses models, reports, teams, or business processes, I don't want to start by designing the new calculation. I want to know exactly what I'm putting at risk by changing the old one.
 
 <div class="beyond-powerbi-card">
@@ -131,7 +131,7 @@ Once there's a genuine case for changing the KPI, agreeing on the new definition
 
 Putting the current and proposed definitions side by side usually makes that visible very quickly. The headline KPI might move by only 1%, but break that difference across markets, products, entities, or historical periods and a very different picture can emerge. One market might move by 15%. A team might suddenly cross its target. A trend that had been improving for months might flatten under the new definition.
 
-![](/assets/images/a-better-kpi-isnt-always-the-right-move/step-2.jpg)
+![Five options after a proposed KPI change: restate history, set an effective date, run both definitions in parallel, version the KPI, or create a new KPI](/assets/images/a-better-kpi-isnt-always-the-right-move/step-2.jpg)
 That's where the conversation becomes more useful. The question is no longer simply *“Is the new definition better?”* It becomes *“What do we do with the difference?”* Do we restate history so everything follows the new logic? Introduce an effective date and accept a break in the trend? Run both versions temporarily while the business adjusts? Version the KPI? Or, if the new definition is really answering a different business question, preserve the existing KPI and introduce another one?
 
 Those choices are part of the KPI change itself. Approving the new business logic without agreeing on how it enters reporting can easily leave different teams using different definitions a few months later.

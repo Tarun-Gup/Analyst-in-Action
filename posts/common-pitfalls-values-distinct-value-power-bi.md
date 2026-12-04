@@ -19,6 +19,8 @@ Before we start, let's start with a small question. Are distinct and unique mean
 
 Okay, since you are aware of the difference between distinct and unique, we can now start the real action. To do so, I have created a manual table in the query editor that contains order values associated with the different classes. For the demo, we have kept a few rows empty.
 
+## VALUES
+
 Let's start with the Values function in DAX. Values allow us to get the distinct values for a specific column or a table, depending on the argument you have passed, keeping the filter context. Okay, we will be creating another column in the dummy table using Values. 
 
 
@@ -99,6 +101,8 @@ CALCULATE(
 
 > **Pro tip:** `VALUES` and `DISTINCT` return the same result for a column that has no blanks. The difference is the blank row that DAX adds when a relationship is violated (a value in the fact table with no matching row in the dimension table): `VALUES` includes that extra blank row and `DISTINCT` does not. A blank that really exists in your data is returned by both functions, which is what happens with the blank cells in this demo table.
 
+## DISTINCT
+
 What catch? We will see this with the use case of `DISTINCT`. Let's start with a similar case as we tried with `VALUES`. If you look closely, we get the same result as with `VALUES`, but why? Doesn't `DISTINCT` remove blank rows?
 
 Here's the catch, and a good rule to remember: `DISTINCT` only skips the blank row added by a broken relationship. The blank cells in this table are real values in the data, so `DISTINCT` returns them just like `VALUES` does. To exclude them, we need to filter them out explicitly, with the help of the `NOT` function.
@@ -133,6 +137,8 @@ CONCATENATEX(
 ```
 
 ![Step 6](/assets/images/common-pitfalls-values-distinct-value-power-bi/step-6.png)
+
+## VALUE
 
 Let's wrap today's intense blog with a lighter note. We will see how Value can be used in a practical use case. Wait what? Didn't we start with Values? Value and Values are 2 different functions in the DAX world, and they serve a different purpose altogether. 
 

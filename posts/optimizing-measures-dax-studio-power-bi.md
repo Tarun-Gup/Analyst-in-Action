@@ -18,21 +18,25 @@ Another week another blog!! This week we will be focusing on the optimising the 
 
 Performance of report is a great factor in improving in the user experience and to check how well your visuals and DAX formulas are performing you can utilise the benefits of Performance Analyser. In my experience Performance analyser along with the DAX Studio is a match made in heaven. You can copy the query from Performance analyser and evaluate in DAX Studio. To know more about how performance analyser works do visit this [interesting article](https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-performance-analyzer).
 
+## Capture the query
+
 Let's get our hands dirty and see how you can evaluate your DAX formulas. To do so I have created a basic DAX with help of Filter function 
 
-![](/assets/images/optimizing-measures-dax-studio-power-bi/step-2.png)
+![Table visual with Performance analyzer open, showing the table's DAX query time and the Copy query option highlighted](/assets/images/optimizing-measures-dax-studio-power-bi/step-2.png)
 
 Now, we have included this measure in a table along with the year coming from date table. Also, we have started recording with the help of Performance Analyser. Since our table is taking the most time to render let's evaluate the query running behind our DAX.
 
-![](/assets/images/optimizing-measures-dax-studio-power-bi/step-3.png)
+![DAX Studio Home ribbon with the Query Plan and Server Timings buttons highlighted](/assets/images/optimizing-measures-dax-studio-power-bi/step-3.png)
 
 To do so you can copy query and go to DAX Studio with the connection to the same PBIX. Once you paste the copied query enable the server timings and query plan from top.
 
-![](/assets/images/optimizing-measures-dax-studio-power-bi/step-4.png)
+![DAX Studio Server Timings tab showing storage engine queries for the pasted query](/assets/images/optimizing-measures-dax-studio-power-bi/step-4.png)
 
 Now run the copied query and go to the server timings. What the heck is going on here? FE? SE? If you are not a fan of acronyms like me then FE stands for Formula engine while the SE stands for Storage Engine.
 
-![](/assets/images/optimizing-measures-dax-studio-power-bi/step-5.png)
+![DAX Studio server timings after the optimised measure, showing a single storage engine scan](/assets/images/optimizing-measures-dax-studio-power-bi/step-5.png)
+
+## Formula Engine and Storage Engine
 
 What does the FE and SE do? Here I would like to quote Data Mozart aka [Nikola](https://www.linkedin.com/in/nikola-ilic-data-mozart/). Here is his [detailed article on the VertiPaq engine](https://data-mozart.com/vertipaq-brain-muscles-behind-power-bi/#:~:text=When%20you%20send%20the%20query,query%20generated%20by%20the%20Formula), which focuses on the concepts of SE and FE.
 
@@ -43,7 +47,7 @@ When you send the query to get data for your Power BI report, here is what happe
 
 In simpler language FE act as a first layer and execute the DAX query as a rule of thumb do keep an eye on the number of queries generated in both Formula engine (FE) and Storage engine (SE). In this case, we have 3 queries running in background for this DAX. You can check the background query by clicking on every query. Now, let's optimise this by removing the Filter function in the DAX and repeat the same exercise. 
 
-![](/assets/images/optimizing-measures-dax-studio-power-bi/step-6.png)
+![Sales Callback Id measure written with SUMX and an IF condition on the year and month](/assets/images/optimizing-measures-dax-studio-power-bi/step-6.png)
 
 With a slight change in the DAX we have reduced the number of background queries also we have reduced the total duration from 17ms to 7ms. What has changed in the DAX?
 
@@ -53,6 +57,8 @@ Sales 100 filter =
 CALCULATE ( SUM ( SampleSuperstore[Sales] ), SampleSuperstore[Sales] > 100 )
 
 ```
+
+## Avoid callback data IDs
 
 Isn't this amazing? Let's take it to the next level. On the journey of optimising the DAX you may encounter the concepts of Call Back ID. What is that? SE provides a data cache to FE but there are specific cases where the SE is unable to identify the DAX expression and ask the Call back ID to FE. 
 
@@ -72,9 +78,11 @@ SUMX (
 
 Once we have copied the query with the help of Performance analyser we will check the server timings and query plans running in background.
 
-![](/assets/images/optimizing-measures-dax-studio-power-bi/step-7.png)
+![DAX Studio server timings showing several scans and a storage engine query that contains CallbackDataID, highlighted in red](/assets/images/optimizing-measures-dax-studio-power-bi/step-7.png)
 
 To identify the queries that are generating the call back data ID once you check all the queries the one having the call back data ID it should be highlighted like mentioned in the image above. Also, note the total duration and the number of queries running in the background.
+
+## How to fix it
 
 To improve this, try not to combine `IF` and an iterator in a way that makes the storage engine call back to the formula engine. A common fix is to move the condition into a filter inside `CALCULATE`, so the storage engine can apply it directly:
 

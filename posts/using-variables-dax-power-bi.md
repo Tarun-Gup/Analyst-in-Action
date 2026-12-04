@@ -15,6 +15,8 @@ tags:
 
 Variables are an integral part of almost every programming language, and they play a significant role in DAX too. A variable is declared with `VAR`, and every DAX expression that uses `VAR` must end with `RETURN`, which gives the final value the formula should return. You can define as many variables as you need before `RETURN`.
 
+## A simple example
+
 Let's see how variables work under different conditions. I am considering Sample Superstore data. The use case is getting the West region sales. For that, we first define the overall sales as the sum of Sales, and then show all the regions and their respective sales.
 
 
@@ -37,7 +39,7 @@ RETURN
 
 ```
 
-![](/assets/images/using-variables-dax-power-bi/step-1.png)
+![West Sales measure using a variable with FILTER and ALL, and a region table where every row shows 725,457.82](/assets/images/using-variables-dax-power-bi/step-1.png)
 
 Now, I am looking to get the percentage of sales for the west region by dividing the west sales by the overall sales. We can do this using basic calculation and dividing but let's explore how can we do the same using VAR. 
 
@@ -53,9 +55,11 @@ RETURN
 
 As you can see we defined two variables SalesTotal and West Sales also. Let's take all the sub-categories in the matrix and let's see how much percentage of sales is contributed by West.
 
-![](/assets/images/using-variables-dax-power-bi/step-2.png)
+![Table of overall sales, West sales and percentage of sales by sub-category, with the percentage column highlighted and a total of 31.58%](/assets/images/using-variables-dax-power-bi/step-2.png)
 
 Yes, that's how variable functions in DAX but if you can achieve the same result without Var then why should we opt for this? Yes, you can achieve the same without Var but let's consider a scenario where you have to create lots of measures with the same fields. Generally, it occurs when you are trying to create YoY, MoM, and so on.
+
+## Variables remove repeated calculations
 
 In such cases you would have to repeat the same calculation again and again with a slight change. Variables avoid that: define the basic calculation once and reuse it. Here is a year-over-year example, assuming the model has a Date table marked as the date table:
 
@@ -72,6 +76,8 @@ The formula is shorter and easier to read, and each part is calculated only once
 
 
 > **Pro tip:** A variable is evaluated once, in the filter context where it is defined, and it keeps that value everywhere you use it inside the same expression. A later `CALCULATE` inside the same formula does not change it. Because it is evaluated only once, a variable can also make a formula faster when the same calculation is used more than once.
+
+## Final thoughts
 
 Using `VAR` is usually beneficial because it removes repeated work and makes formulas easier to read, but you have to choose clear names for your variables, since descriptive names are what make a long formula understandable later.
 

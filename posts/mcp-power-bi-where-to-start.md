@@ -44,7 +44,7 @@ You’ll also notice that not every question actually needs a report. Some quest
 
 At a basic level, what’s happening behind the scenes is straightforward. You ask a question, the system translates it into a query, your Power BI model runs that query, and the result comes back using the same measures and logic you’ve already defined. You’re not rebuilding anything, you’re just accessing it differently. Simple, right😅
 
-![](/assets/images/mcp-power-bi-where-to-start/step-1.jpg)
+![Four steps showing how an MCP-style interaction works with Power BI: the user question, interpretation by Copilot or an MCP layer, the Power BI dataset, and the result](/assets/images/mcp-power-bi-where-to-start/step-1.jpg)
 
 > **Pro tip:**  The first time you try this, you’ll usually see one of two outcomes. Either the model responds cleanly and gives you exactly what you expect, or it struggles unless a report is guiding the interaction. Both are useful signals. Because at that point, it’s no longer about MCP itself; it’s about how well your model holds up when it’s used this way.
 

@@ -201,7 +201,7 @@ With the Product Registry in place, I'd set up a small scheduled process to coll
 
 For Power BI, I'd start with the activity or audit logs and load the useful records into a `powerbi_usage` table. If Product ABC is also consumed through a workflow, I'd bring its run history into a separate `workflow_usage` table. AI usage can follow the same pattern later. Each source keeps its own table, so we don't lose the detail or force very different types of activity into the same structure too early.
 
-![](/assets/images/how-to-measure-power-bi-adoption-beyond-report-usage/step-1.jpg)
+![Power BI, workflow and AI activity logs flowing into usage tables with common fields, linked by an artifact ID to the analytical product](/assets/images/how-to-measure-power-bi-adoption-beyond-report-usage/step-1.jpg)
 
 What matters is capturing a few common fields wherever possible: **when it happened, who or what consumed it, which artifact was involved, what happened, and an ID for the request or session if one exists.** The Artifact ID then connects that activity to the Product Registry.
 

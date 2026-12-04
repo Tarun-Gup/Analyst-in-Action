@@ -73,7 +73,7 @@ If there is no usage, you don’t just leave it there. You flag it. You notify t
 
 This is how your Power Automate flow will look in human language. We are not going deep into connectors here, but if this is something you want to explore further, we can break it down in detail in a follow-up blog.
 
-![](/assets/images/power-automate-power-bi-what-actually-matters/step-1.png)
+![Flowchart of an automated data validation flow: check usage and activity, notify the owner of inactive items, then keep active or archive](/assets/images/power-automate-power-bi-what-actually-matters/step-1.png)
 
 ## Trust & Credibility doesn’t break suddenly
 
@@ -91,7 +91,7 @@ The idea is not to stop people from creating new datasets. That’s not realisti
 
 This is how the flow in Power Automate looks in simpler terms
 
-![](/assets/images/power-automate-power-bi-what-actually-matters/step-2.jpg)
+![Flowchart of an automated trust validation flow: review similar names, then flag changes or document intentional duplication, and update the owner](/assets/images/power-automate-power-bi-what-actually-matters/step-2.jpg)
 
 ## Not all data is equal
 
@@ -107,7 +107,7 @@ All of this can be handled through Power Automate. Usage data gets evaluated on 
 
 Now your effort is not spread across everything. It’s focused where it actually matters. It actually sounds easy in text, but it requires a lot of effort for a team to set it up early
 
-![](/assets/images/power-automate-power-bi-what-actually-matters/step-3.jpg)
+![Flowchart of an automated report tagging flow: check usage and dependencies, tag high-usage datasets as critical, then apply monitoring rules](/assets/images/power-automate-power-bi-what-actually-matters/step-3.jpg)
 
 ## Workspaces should not decay over time
 
@@ -121,7 +121,7 @@ This is where automation can actually help in a very practical way. You can set 
 
 From there, you introduce a simple process. Notify the owner, mark the asset for review, and give a window to respond. If there’s no response, you move it to an archive workspace or clean it up based on your rules. Now, cleanup is no longer dependent on someone remembering to do it. It becomes part of how the workspace maintains itself.
 
-![](/assets/images/power-automate-power-bi-what-actually-matters/step-4.jpg)
+![Flowchart of an automated workspace cleanup flow: check for unused content, prompt the owner to review, then remove or archive unused content](/assets/images/power-automate-power-bi-what-actually-matters/step-4.jpg)
 
 ---
 
