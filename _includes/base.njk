@@ -268,6 +268,31 @@
     });
   </script>
 
+  <!-- MENU BUTTON: tuck away while scrolling down, return on scroll up -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const toggle = document.querySelector(".menu-toggle");
+      if (!toggle) return;
+      let lastY = window.scrollY;
+      let ticking = false;
+      window.addEventListener("scroll", function () {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          const y = window.scrollY;
+          const delta = y - lastY;
+          if (y < 120 || delta < -6 || document.activeElement === toggle) {
+            toggle.classList.remove("is-tucked");
+          } else if (delta > 6) {
+            toggle.classList.add("is-tucked");
+          }
+          lastY = y;
+          ticking = false;
+        });
+      }, { passive: true });
+    });
+  </script>
+
   <!-- COPY BUTTONS FOR AIA CODE EDITORS AND AI PROMPTS -->
   <script>
 

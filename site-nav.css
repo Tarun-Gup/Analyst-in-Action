@@ -151,4 +151,17 @@
     background: rgba(255, 255, 255, 0.12);
     color: #fff;
   }
+
+  /* While reading, tuck the menu button away when scrolling down so it never
+     sits on top of the text; it returns on scroll up, near the top, or when
+     the menu is open. */
+  .menu-toggle {
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+  }
+
+  body:not(.menu-open) .menu-toggle.is-tucked {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
 }
