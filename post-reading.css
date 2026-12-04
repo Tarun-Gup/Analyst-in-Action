@@ -1,0 +1,68 @@
+/* Post reading experience: loaded only on post pages, after style.css.
+   Phones: reduce the padding that stacks across three containers so the
+   article text column is wider (about 271px -> 331px on a 375px screen). */
+@media (max-width: 600px) {
+  main.layout-full:has(> .blog-post) {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  main.layout-full > .blog-post {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  main.layout-full > .blog-post .post-content {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+/* Wider than 600px: one aligned reading column. Running text, code blocks,
+   plain quotes, dividers and the contents box share the same 760px column as the
+   post title, tags and share bar. Images, figures and the custom components
+   (aia-, ca-, ra-, v1- and the callout cards) keep their full width. */
+@media (min-width: 601px) {
+  main.layout-full > .blog-post .post-content > p,
+  main.layout-full > .blog-post .post-content > ul,
+  main.layout-full > .blog-post .post-content > ol,
+  main.layout-full > .blog-post .post-content > blockquote:not([class]),
+  main.layout-full > .blog-post .post-content > h2,
+  main.layout-full > .blog-post .post-content > h3,
+  main.layout-full > .blog-post .post-content > h4,
+  main.layout-full > .blog-post .post-content > hr,
+  main.layout-full > .blog-post .post-content > pre,
+  main.layout-full > .blog-post .post-content > .blog-toc {
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Shorter banner on post pages for phones and small tablets, so the article
+   title shows on the first screen. Scoped to pages that contain an article.
+   Laptops keep the original banner (branding), so there is no rule for them. */
+
+/* Phones and small tablets (hamburger menu layout) */
+@media (max-width: 768px) {
+  body:has(main > .blog-post) .hero {
+    height: auto;
+    min-height: 0;
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  body:has(main > .blog-post) .hero-content {
+    padding-top: 64px;
+    padding-bottom: 0;
+  }
+
+  body:has(main > .blog-post) .hero-title {
+    font-size: 26px;
+    line-height: 1.2;
+  }
+
+  body:has(main > .blog-post) .hero-content p {
+    display: none;
+  }
+}

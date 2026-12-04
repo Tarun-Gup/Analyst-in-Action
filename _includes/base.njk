@@ -114,7 +114,9 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   {# The hero background is the largest element on most pages; start loading it before style.css is parsed #}
   <link rel="preload" as="image" href="/assets/images/hero.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/style.css">{% if extraCss %}
+  <link rel="stylesheet" href="{{ extraCss }}">{% endif %}
+  <link rel="stylesheet" href="/site-nav.css">
   <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
 
   <!-- Google Analytics -->
@@ -225,6 +227,8 @@
           overlay.classList.add("open");
           document.body.classList.add("menu-open");
           toggle.setAttribute("aria-expanded", "true");
+          toggle.setAttribute("aria-label", "Close menu");
+          toggle.textContent = "\u2715";
         }
 
         function closeMenu() {
@@ -232,6 +236,8 @@
           overlay.classList.remove("open");
           document.body.classList.remove("menu-open");
           toggle.setAttribute("aria-expanded", "false");
+          toggle.setAttribute("aria-label", "Open menu");
+          toggle.textContent = "\u2630";
         }
 
         toggle.addEventListener("click", function () {
@@ -243,6 +249,17 @@
         });
 
         overlay.addEventListener("click", closeMenu);
+
+        navLinks.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", closeMenu);
+        });
+
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && navLinks.classList.contains("open")) {
+            closeMenu();
+            toggle.focus();
+          }
+        });
       }
     });
   </script>

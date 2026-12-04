@@ -1,0 +1,154 @@
+/* Site menu (phones and small tablets, up to 768px): dark slide-in drawer.
+   Loaded after style.css on every page. style.css contains several older menu
+   rules (some using !important), so the properties marked !important below are
+   needed to override them. Laptop layout (769px and wider) is not changed. */
+@media (max-width: 768px) {
+
+  /* Page behind the drawer: dimmed, slightly blurred, and not scrollable.
+     The banner is no longer darkened, because the drawer sits inside it. */
+  body.menu-open .hero {
+    filter: none;
+  }
+
+  body.menu-open {
+    overflow: hidden;
+  }
+
+  /* style.css hides the backdrop with display:none !important, which meant
+     tapping outside the menu never closed it. Show it (it stays invisible and
+     untappable until the menu opens, via the existing opacity/pointer-events). */
+  body .menu-overlay {
+    display: block !important;
+  }
+
+  .menu-overlay {
+    background: rgba(8, 12, 24, 0.55);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    z-index: 1000;
+  }
+
+  /* The drawer lives inside the nav bar, which has its own stacking level (30).
+     While the menu is open, lift the whole bar above the backdrop (1000), and
+     hide the small banner logo because the drawer shows the brand name. */
+  body.menu-open .main-nav {
+    z-index: 1001;
+  }
+
+  body.menu-open .main-nav .logo {
+    visibility: hidden;
+  }
+
+  /* Drawer */
+  body .main-nav .nav-links,
+  body .main-nav .nav-links.open {
+    z-index: 1001;
+    margin: 0;
+    width: min(86vw, 340px);
+    height: 100vh;
+    height: 100dvh;
+    padding: 92px 0 24px;
+    gap: 0;
+    align-items: stretch;
+    overflow-y: auto;
+    background: linear-gradient(160deg, #0f172a 0%, #1b2540 100%);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 10px 0 40px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Brand name at the top of the drawer */
+  body .main-nav .nav-links::before {
+    content: "[Analyst] in Action" !important;
+    display: block !important;
+    position: absolute;
+    top: 30px;
+    left: 24px;
+    right: auto;
+    bottom: auto;
+    width: auto;
+    height: auto;
+    background: none;
+    z-index: 1 !important;
+    font: 700 20px/1.2 Roboto, sans-serif;
+    letter-spacing: 0.2px;
+    color: #fff;
+  }
+
+  /* Tagline at the bottom of the drawer */
+  body .main-nav .nav-links::after {
+    content: "Power BI, built for real-world use." !important;
+    display: block !important;
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 28px;
+    font: 400 13px/1.4 Roboto, sans-serif;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  /* Menu rows */
+  body .main-nav .nav-links a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0;
+    padding: 17px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    color: #e6eaf3 !important;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    text-transform: none;
+  }
+
+  body .main-nav .nav-links a::before {
+    display: none !important;
+  }
+
+  body .main-nav .nav-links a::after {
+    content: "\203A" !important;
+    display: block !important;
+    position: static;
+    width: auto;
+    height: auto;
+    border: 0;
+    background: none;
+    transform: none;
+    opacity: 1;
+    font-size: 22px;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.35);
+  }
+
+  /* Current page */
+  body .main-nav .nav-links a.active {
+    color: #fff !important;
+    background: linear-gradient(90deg, rgba(242, 194, 48, 0.18), rgba(242, 194, 48, 0));
+    box-shadow: inset 3px 0 0 #f2c230;
+  }
+
+  body .main-nav .nav-links a.active::after {
+    color: #f2c230;
+  }
+
+  /* Power BI Training: last item, gold, under a divider */
+  body .main-nav .nav-links a:last-of-type {
+    margin-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    color: #f2c230 !important;
+    font-weight: 600;
+  }
+
+  body .main-nav .nav-links a:active {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  /* Close button: sits in the corner of the drawer while it is open */
+  body.menu-open .menu-toggle {
+    left: calc(min(86vw, 340px) - 58px);
+    z-index: 1002;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+  }
+}
