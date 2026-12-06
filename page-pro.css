@@ -1,0 +1,159 @@
+/* Page polish for Start Here, About, Training and Contact.
+   Loaded only on those pages (extraCss in their front matter), after style.css.
+   Every rule is scoped under .pp so no other page is affected. */
+
+.pp { max-width: 1100px; margin: 0 auto; }
+main.layout-full:has(> .pp) { padding-top: 26px; padding-bottom: 26px; }
+.pp h2 { margin: 0 0 0.7rem; font-size: 1.2rem; }
+.pp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Slim header */
+.pp-head {
+  display: grid;
+  gap: 8px 40px;
+  align-items: end;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+.pp-head h1 { margin: 0 0 0.3rem; font-size: 2rem; line-height: 1.15; }
+.pp-eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #0077ff;
+}
+.pp .pp-lead { margin: 0; font-size: 1.05rem; color: #222; }
+.pp .pp-intro { margin: 0; font-size: 0.97rem; color: #444; }
+
+/* Three equal link tiles */
+.pp-tiles { display: grid; gap: 14px; margin-bottom: 22px; }
+.pp-tile {
+  --c: #0077ff;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 16px 18px 14px;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.pp-tile::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 3px;
+  background: var(--c);
+}
+.pp-tile:nth-child(2) { --c: #7c5cff; }
+.pp-tile:nth-child(3) { --c: #10b981; }
+.pp-tile:hover { box-shadow: 0 10px 24px rgba(17, 24, 39, 0.08); border-color: var(--c); }
+.pp-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  flex: 0 0 40px;
+  color: var(--c);
+  background: rgba(0, 119, 255, 0.10);
+}
+.pp-tile:nth-child(2) .pp-chip { background: rgba(124, 92, 255, 0.12); }
+.pp-tile:nth-child(3) .pp-chip { background: rgba(16, 185, 129, 0.12); }
+.pp-top-row { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.pp-tile h3 { margin: 0; font-size: 1.05rem; }
+.pp-act { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: auto; }
+.pp-tile p { margin: 0 0 10px; color: #555; font-size: 0.93rem; overflow-wrap: anywhere; }
+.pp .pp-alt { font-size: 0.88rem; color: #0077ff; }
+
+/* Pill buttons */
+.pp .pp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: #111111;
+  color: #ffffff;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+.pp .pp-btn:hover { background: var(--c, #0077ff); color: #ffffff; text-decoration: none; }
+.pp .pp-btn span { transition: transform 0.2s ease; }
+.pp .pp-btn:hover span { transform: translateX(3px); }
+
+/* Two quiet columns */
+.pp-cols { display: grid; gap: 22px 40px; }
+.pp-list { list-style: none; margin: 0; padding: 0; }
+.pp-list li {
+  margin: 0;
+  padding: 7px 0 7px 22px;
+  position: relative;
+  border-bottom: 1px solid #eef0f3;
+  font-size: 0.95rem;
+}
+.pp-list li:last-child { border-bottom: 0; }
+.pp-list li::before {
+  content: "";
+  position: absolute;
+  left: 4px; top: 0.95em;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #0077ff;
+}
+.pp-note {
+  background: #fff8e6;
+  border: 1px solid #f1d98a;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+.pp-note h3 { margin: 0 0 4px; font-size: 1rem; }
+.pp-note p { margin: 0; font-size: 0.93rem; }
+.pp-cols section > p { font-size: 0.95rem; color: #444; margin: 0 0 0.6rem; }
+.pp .pp-more { margin: 0; }
+.pp .pp-more a { font-weight: 500; color: #0077ff; text-decoration: none; }
+.pp .pp-more a:hover { text-decoration: underline; }
+
+/* Laptops: header and tiles in a row, details in two columns */
+@media (min-width: 992px) {
+  .pp-head { grid-template-columns: 1fr 1fr; }
+  .pp-tiles { grid-template-columns: repeat(3, 1fr); }
+  .pp-cols { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+
+@media (max-width: 600px) {
+  .pp-head h1 { font-size: 1.8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-tile, .pp .pp-btn, .pp .pp-btn span { transition: none; }
+}
+
+/* Laptop: keep the page short so little scrolling is needed (banner stays unchanged) */
+@media (min-width: 992px) {
+  main.layout-full:has(> .pp) { padding-top: 16px; padding-bottom: 16px; }
+  .pp-eyebrow { display: none; }
+  .pp-head { align-items: center; padding-bottom: 8px; margin-bottom: 10px; }
+  .pp-head h1 { font-size: 1.6rem; margin: 0 0 2px; }
+  .pp-lead { font-size: 0.95rem; margin: 0; }
+  .pp-intro { font-size: 0.9rem; line-height: 1.45; margin: 0; }
+  .pp-tiles { gap: 12px; margin-bottom: 12px; }
+  .pp-tile { padding: 10px 14px; }
+  .pp-top-row { margin-bottom: 4px; }
+  .pp-chip { width: 32px; height: 32px; }
+  .pp-tile p { margin: 0 0 8px; font-size: 0.88rem; }
+  .pp-cols { gap: 10px 36px; }
+  .pp-cols h2 { font-size: 1.05rem; margin: 0 0 6px; }
+  .pp-list li { padding-top: 4px; padding-bottom: 4px; font-size: 0.9rem; }
+  .pp-note { padding: 8px 12px; margin-bottom: 8px; }
+  .pp-note p { font-size: 0.85rem; line-height: 1.4; }
+  .pp-cols section > p { font-size: 0.88rem; line-height: 1.45; margin: 0 0 6px; }
+}
