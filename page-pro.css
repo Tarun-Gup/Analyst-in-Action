@@ -287,3 +287,9 @@ main.layout-full:has(> .pp) { padding-top: 26px; padding-bottom: 26px; }
 .pp .pp-learn-card h2 { font-size: 1.25rem; margin: 0 0 6px; }
 .pp .pp-learn-card p { margin: 0; color: #333; line-height: 1.6; }
 @media (min-width: 992px) { .pp-learn-card { grid-template-columns: minmax(0, 1fr) auto; } }
+
+/* Phone: larger tap target for the Gmail link, slightly larger small text on Start Here */
+@media (max-width: 600px) {
+  .pp .pp-alt { display: inline-block; padding: 12px 0; }
+  .pp-start .topic-count, .pp-start .topic-tags span { font-size: 0.85rem; }
+}
