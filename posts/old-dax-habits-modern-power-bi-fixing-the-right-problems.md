@@ -19,7 +19,7 @@ How often do we revisit a Power BI model when everything is already working? Pro
 That got me thinking: **what actually makes a refactor successful?** Is it fewer lines of DAX, a cleaner semantic model, or something we only discover when the next change request arrives? For this week's experiment, I'm revisiting a working retail model and challenging three implementation decisions to see what deserves changing, what should stay, and whether we're genuinely reducing complexity or just moving it elsewhere.
 
 <div class="blog-toc">
-  <h3>In this blog</h3>
+  <h2>In this blog</h2>
 
   <ul>
     <li>Using AI to investigate a Power BI model before rewriting DAX</li>
@@ -231,9 +231,9 @@ This identifies dependencies within the semantic model, although it won't reveal
         Option A
       </span>
 
-      <h4 class="aia-context-paths__heading">
+      <h3 class="aia-context-paths__heading">
         Without MCP
-      </h4>
+      </h3>
 
       <p>
         Create a small investigation package containing the
@@ -257,9 +257,9 @@ This identifies dependencies within the semantic model, although it won't reveal
         Option B
       </span>
 
-      <h4 class="aia-context-paths__heading">
+      <h3 class="aia-context-paths__heading">
         With a model-aware assistant
-      </h4>
+      </h3>
 
       <p>
         For a more integrated approach, we can use Microsoft's

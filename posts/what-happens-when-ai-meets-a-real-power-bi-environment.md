@@ -18,7 +18,7 @@ The harsh reality is that AI won't operate in a perfect reporting environment. T
 For Power BI teams, these situations are very common. The interesting question is what happens when AI starts helping answer business questions and investigate data. Before AI can solve these problems, it first has to navigate them.
 
 <div class="blog-toc">
-  <h3>In this blog</h3>
+  <h2>In this blog</h2>
 
   <ul>
     <li>A KPI suddenly changes. Where do you start?</li>

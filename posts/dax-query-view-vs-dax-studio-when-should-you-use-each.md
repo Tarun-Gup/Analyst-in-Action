@@ -20,7 +20,7 @@ After using both extensively, I've realised they're not competing tools, but the
 The biggest improvement in my investigation workflow didn't come from learning another feature or tool. It came from knowing what I was trying to validate first. Once I started thinking that way, deciding when to use DAX Query View and when to switch to DAX Studio became much easier.
 
 <div class="blog-toc">
-  <h3>In this blog</h3>
+  <h2>In this blog</h2>
 
   <ul>
     <li>Why debugging should start with the question, not the tool</li>

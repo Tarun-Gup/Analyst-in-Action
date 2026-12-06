@@ -21,7 +21,7 @@ We'll look at how I investigate whether the KPI is actually the problem, how mat
 
 <div class="blog-toc">
 
-  <h3>Inside this article</h3>
+  <h2>Inside this article</h2>
 
   <ul>
     <li>Understanding the real impact of changing a trusted KPI</li>

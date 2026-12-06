@@ -18,7 +18,7 @@ In the last [BI Bits edition](https://www.linkedin.com/pulse/hidden-ownership-pr
 What makes this topic interesting is that most teams do not really notice the problem during the early stages. The dashboards usually continue working fine. The problem starts appearing much later once environments become more connected through shared semantic models, automation, APIs, and larger support responsibilities. 
 
 <div class="blog-toc">
-  <h3>In this blog</h3>
+  <h2>In this blog</h2>
 
   <ul>
     <li>Where service accounts and service principals start becoming useful in Power BI?</li>

@@ -5214,7 +5214,8 @@ body.no-hero .site-nav a {
   margin-bottom: 1rem;
 }
 
-.analyst-note h4 {
+.analyst-note h4,
+.analyst-note h3 {
   margin: 0 0 0.75rem;
   font-size: 1.35rem;
   color: #2d2d2d;
@@ -7946,7 +7947,8 @@ body.no-hero .site-nav a {
 
 }
 
-.analyst-note h4 {
+.analyst-note h4,
+.analyst-note h3 {
 
     margin: 0 0 .55rem;
 
@@ -8000,7 +8002,8 @@ body.no-hero .site-nav a {
 
     }
 
-    .analyst-note h4{
+    .analyst-note h4,
+    .analyst-note h3 {
 
         font-size: 1.25rem;
 
@@ -13212,7 +13215,8 @@ body.no-hero .site-nav a {
   color: #2563eb;
 }
 
-.product-registry-card .registry-header h4 {
+.product-registry-card .registry-header h4,
+.product-registry-card .registry-header h3 {
   margin: 0 !important;
   padding: 0;
 
@@ -13524,7 +13528,8 @@ body.no-hero .site-nav a {
     padding: 0.75rem 0.85rem;
   }
 
-  .product-registry-card .registry-header h4 {
+  .product-registry-card .registry-header h4,
+  .product-registry-card .registry-header h3 {
     font-size: 0.9rem;
   }
 

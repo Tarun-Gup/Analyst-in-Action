@@ -20,7 +20,7 @@ So if report usage is no longer enough, **what would I actually build to underst
 
 <div class="blog-toc">
 
-  <h3>Inside this article</h3>
+  <h2>Inside this article</h2>
 
   <ul>
     <li>Why report usage no longer tells the whole story?</li>
@@ -123,7 +123,7 @@ The important part is the relationship: **one Product ID becomes the common link
   <div class="registry-header">
     <div>
       <span class="registry-eyebrow">PRODUCT REGISTRY</span>
-      <h4>Product ABC</h4>
+      <h3>Product ABC</h3>
     </div>
 
     <span class="registry-status">Active</span>

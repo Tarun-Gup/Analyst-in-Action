@@ -18,7 +18,7 @@ In my recent BI Bits edition,[*The Definition of Self-Service BI Needs an Update
 
 <div class="blog-toc">
 
-  <h3>Inside this article</h3>
+  <h2>Inside this article</h2>
 
   <ul>
     <li>How did we end up with so many reports?</li>
