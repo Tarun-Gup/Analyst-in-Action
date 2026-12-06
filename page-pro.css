@@ -281,3 +281,9 @@ main.layout-full:has(> .pp) { padding-top: 26px; padding-bottom: 26px; }
 .pp-training .pp-notfit { margin: 18px 0 0; color: #444; font-size: 0.97rem; }
 .pp-training .pp-tr-talk .pp-next { margin-top: 12px; color: #e5e7eb; font-size: 0.95rem; }
 @media (min-width: 992px) { .pp-walk ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Quiet training card (About, Start Here) */
+.pp-learn-card { display: grid; gap: 10px 32px; align-items: center; margin-top: 36px; background: #f4f8ff; border: 1px solid #d9e6fb; border-radius: 16px; padding: 22px 26px; }
+.pp .pp-learn-card h2 { font-size: 1.25rem; margin: 0 0 6px; }
+.pp .pp-learn-card p { margin: 0; color: #333; line-height: 1.6; }
+@media (min-width: 992px) { .pp-learn-card { grid-template-columns: minmax(0, 1fr) auto; } }

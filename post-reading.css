@@ -95,3 +95,7 @@ main.layout-full > .blog-post .post-extras + .post-extras {
     margin-right: 0;
   }
 }
+
+/* Quiet training line in the author box */
+.author-box .author-box-training { margin: 10px 0 12px; font-size: 0.92rem; color: #444; }
+.author-box .author-box-training a { color: #0077ff; font-weight: 500; }

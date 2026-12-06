@@ -72,4 +72,11 @@ extraCss: /page-pro.css
 <p class="pp-closing">If you enjoy the long-form articles here, you might also like BI Bits, my LinkedIn newsletter where I share shorter insights, practical tips, and lessons from building enterprise BI solutions.</p>
 <p class="pp-quote"><em>See you in the next investigation.</em></p>
 </section>
+<aside class="pp-learn-card">
+<div>
+<h2>Learn Power BI with me</h2>
+<p>A personalised programme built around your experience, goals, and real-world Power BI challenges, starting from the fundamentals.</p>
+</div>
+<p class="pp-more"><a href="/training/">Explore the training <span aria-hidden="true">→</span></a></p>
+</aside>
 </div>

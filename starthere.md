@@ -1074,4 +1074,12 @@ How to Measure Power BI Adoption Beyond Report Usage
 
 </section>
 
+<aside class="pp-learn-card">
+<div>
+<h2>Prefer guided learning?</h2>
+<p>If you would rather work through Power BI with personal guidance, the training programme is built around your experience, goals, and real-world challenges, starting from the fundamentals.</p>
+</div>
+<p class="pp-more"><a href="/training/">Explore the training <span aria-hidden="true">→</span></a></p>
+</aside>
+
 </div>
