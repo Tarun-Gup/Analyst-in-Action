@@ -3,26 +3,30 @@ layout: base.njk
 title: Start Here
 description: "Not sure where to begin? Start here for the best Analyst in Action articles on Power BI, DAX, data modeling and enterprise BI, organised by topic."
 permalink: /start-here/
+extraCss: /page-pro.css
 ---
 
-# Start Here
-
-Most of the lessons on Analyst in Action began with a problem that looked small at first.
-
-A measure returned the wrong result. A dashboard became slow. A deployment exposed a dependency nobody had considered. Or a project forced me to rethink how an analytics solution should be built.
-
-The interesting part was rarely the feature itself. It was understanding what was happening underneath, why the issue appeared, and what the better approach looked like.
-
-That is what Analyst in Action is about: practical lessons from real Power BI and analytics work, explained through the problems that made them worth learning.
-
-Choose a collection below and start with the topic closest to the challenge you are working through today.
+<div class="pp pp-start">
+<header class="pp-head">
+<div>
+<p class="pp-eyebrow">Start Here</p>
+<h1>Not sure where to begin?</h1>
+<p class="pp-lead">Most of the lessons on Analyst in Action began with a problem that looked small at first.</p>
+</div>
+<div class="pp-intro-stack">
+<p>A measure returned the wrong result. A dashboard became slow. A deployment exposed a dependency nobody had considered. Or a project forced me to rethink how an analytics solution should be built.</p>
+<p>The interesting part was rarely the feature itself. It was understanding what was happening underneath, why the issue appeared, and what the better approach looked like.</p>
+<p>That is what Analyst in Action is about: practical lessons from real Power BI and analytics work, explained through the problems that made them worth learning.</p>
+</div>
+</header>
+<p class="pp-choose">Choose a collection below and start with the topic closest to the challenge you are working through today.</p>
 
 <div class="start-here-grid">
 <!-- ==========================================
      Learn Power BI
 ========================================== -->
 
-{% assign learnPosts = collections.powerBi | concat: collections.dataModeling %}
+{% assign learnPosts = collections["topic-data-modeling"] %}
 
 <details class="topic-card">
 
@@ -195,7 +199,7 @@ Power BI Checklist Before Publishing
      Master DAX
 ========================================== -->
 
-{% assign daxPosts = collections.dax %}
+{% assign daxPosts = collections["topic-dax"] %}
 
 <details class="topic-card">
 
@@ -368,7 +372,7 @@ DAX Query View vs DAX Studio
      Performance & Optimization
 ========================================== -->
 
-{% assign performancePosts = collections.performance | concat: collections.capacity %}
+{% assign performancePosts = collections["topic-performance"] | concat: collections["topic-capacity"] %}
 {% assign featuredPerformancePosts = performancePosts | uniq %}
 
 <details class="topic-card">
@@ -541,7 +545,7 @@ From One Big PBIX to Shared Semantic Models
      Enterprise BI
 ========================================== -->
 
-{% assign enterprisePosts = collections.enterpriseBI | concat: collections.governance %}
+{% assign enterprisePosts = collections["topic-deployment"] | concat: collections.governance | uniq %}
 
 <details class="topic-card">
 
@@ -654,14 +658,14 @@ The Power BI Metadata Layer That Starts Mattering at Scale
 
 <li>
 
-<a href="/posts/what-happens-when-ai-meets-a-real-power-bi-environment/">
+<a href="/posts/introduction-to-power-ops/">
 
 <span class="article-number">
 04
 </span>
 
 <span class="article-title">
-What Happens When AI Meets a Real Power BI Environment?
+Introduction to Power Ops
 </span>
 
 </a>
@@ -714,7 +718,7 @@ When DEV, TEST & PROD Become Necessary
      Tools & Productivity
 ========================================== -->
 
-{% assign toolPosts = collections.tools | concat: collections.productivity %}
+{% assign toolPosts = collections["topic-tools"] %}
 
 <details class="topic-card">
 
@@ -827,14 +831,14 @@ Beginner's Guide to Tabular Editor
 
 <li>
 
-<a href="/posts/identify-delete-unused-columns-measures-power-bi/">
+<a href="/posts/introduction-to-tmdl-power-bi/">
 
 <span class="article-number">
 04
 </span>
 
 <span class="article-title">
-Identify & Delete Unused Columns and Measures
+Introduction to TMDL
 </span>
 
 </a>
@@ -887,8 +891,7 @@ Power Automate & Power BI: What Actually Matters
      AI & The Future of BI
 ========================================== -->
 
-{% assign aiPosts = collections.ai | concat: collections.fabric %}
-{% assign featuredAIPosts = aiPosts | uniq %}
+{% assign featuredAIPosts = collections["topic-ai"] %}
 
 <details class="topic-card">
 
@@ -911,7 +914,7 @@ AI & The Future of BI
 <div class="topic-tags">
 
 <span>AI</span>
-<span>Fabric</span>
+<span>MCP</span>
 <span>Future of BI</span>
 
 </div>
@@ -936,8 +939,8 @@ Explore how AI, automation, and modern Power BI technologies are reshaping analy
 
 <li>Preparing for AI-Driven Analytics</li>
 <li>Understanding Modern Power BI Architecture</li>
-<li>Working with Automation & APIs</li>
-<li>Exploring Microsoft Fabric Concepts</li>
+<li>Giving AI Safe Access to Power BI</li>
+<li>Delegating Development Work to AI</li>
 <li>Building AI-Ready Data Foundations</li>
 <li>Keeping Up with the Future of BI</li>
 
@@ -969,42 +972,10 @@ What Happens When AI Meets a Real Power BI Environment?
 
 <li>
 
-<a href="/posts/introduction-to-power-ops/">
-
-<span class="article-number">
-02
-</span>
-
-<span class="article-title">
-Introduction to Power Ops
-</span>
-
-</a>
-
-</li>
-
-<li>
-
-<a href="/posts/introduction-to-tmdl-power-bi/">
-
-<span class="article-number">
-03
-</span>
-
-<span class="article-title">
-Introduction to TMDL
-</span>
-
-</a>
-
-</li>
-
-<li>
-
 <a href="/posts/mcp-power-bi-where-to-start/">
 
 <span class="article-number">
-04
+02
 </span>
 
 <span class="article-title">
@@ -1017,14 +988,14 @@ MCP & Power BI: Where to Start
 
 <li>
 
-<a href="/posts/power-bi-apis-missing-layer-most-setups/">
+<a href="/posts/giving-ai-access-to-power-bi-is-just-the-beginning/">
 
 <span class="article-number">
-05
+03
 </span>
 
 <span class="article-title">
-Power BI APIs: The Missing Layer
+Giving AI Access to Power BI Is Just the Beginning
 </span>
 
 </a>
@@ -1033,14 +1004,46 @@ Power BI APIs: The Missing Layer
 
 <li>
 
-<a href="/posts/power-automate-power-bi-what-actually-matters/">
+<a href="/posts/claude-code-power-bi-development-automation/">
+
+<span class="article-number">
+04
+</span>
+
+<span class="article-title">
+Claude Code for Power BI: How Much Can We Delegate?
+</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/posts/how-to-build-smarter-power-bi-feedback-loop/">
+
+<span class="article-number">
+05
+</span>
+
+<span class="article-title">
+Build a Smarter Feedback Loop for Power BI
+</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/posts/how-to-measure-power-bi-adoption-beyond-report-usage/">
 
 <span class="article-number">
 06
 </span>
 
 <span class="article-title">
-Power Automate & Power BI: What Actually Matters
+How to Measure Power BI Adoption Beyond Report Usage
 </span>
 
 </a>
@@ -1070,3 +1073,13 @@ Power Automate & Power BI: What Actually Matters
     </p>
 
 </section>
+
+<aside class="pp-learn-card">
+<div>
+<h2>Prefer guided learning?</h2>
+<p>If you would rather work through Power BI with personal guidance, the training programme is built around your experience, goals, and real-world challenges, starting from the fundamentals.</p>
+</div>
+<p class="pp-more"><a href="/training/">Explore the training <span aria-hidden="true">→</span></a></p>
+</aside>
+
+</div>
