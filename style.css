@@ -47512,3 +47512,14 @@ not(.aia-review-instructions__boundary) {
   .main-nav .nav-links a { opacity: 1; transform: none; }
   .hero-content { padding-left: 20px; padding-right: 20px; }
 }
+
+/* Footer tap targets: links are about 44px tall; the footer keeps the same overall height and look. */
+.site-footer .footer-main a,
+.site-footer .footer-legal a {
+  display: inline-block;
+  line-height: 18px;
+  padding: 13px 4px;
+  margin: 0 12px;
+}
+.site-footer .footer-main { margin-bottom: 0; }
+.site-footer .footer-links { margin-bottom: 0; }
