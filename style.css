@@ -47494,3 +47494,21 @@ not(.aia-review-instructions__boundary) {
     margin: 4px 0 18px !important;
   }
 }
+
+/* Tablets in portrait (769-899px): keep the menu and banner inside the screen.
+   Compact the menu spacing, and drop the 40px banner shift that pushed the page sideways. */
+@media (min-width: 769px) and (max-width: 849px) {
+  .main-nav .nav-links { gap: 10px 16px; }
+  .main-nav .nav-links a { font-size: 13px; }
+}
+@media (min-width: 769px) and (max-width: 899px) {
+  .hero-content { transform: none; }
+}
+
+/* Tablet banner centring (769-899px): logo, menu, slogan and subline share one centre line. */
+@media (min-width: 769px) and (max-width: 899px) {
+  .main-nav .logo { padding-left: 0; margin-right: 0; }
+  .main-nav .nav-links { margin-left: 0; margin-right: 0; }
+  .main-nav .nav-links a { opacity: 1; transform: none; }
+  .hero-content { padding-left: 20px; padding-right: 20px; }
+}

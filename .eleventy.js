@@ -121,6 +121,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("style.css");
   eleventyConfig.addPassthroughCopy("post-reading.css");
   eleventyConfig.addPassthroughCopy("page-pro.css");
+  eleventyConfig.addPassthroughCopy("scroll-hint.js");
   eleventyConfig.addPassthroughCopy("site-nav.css");
   eleventyConfig.addPassthroughCopy("robots.txt");
   eleventyConfig.addPassthroughCopy("_redirects");
