@@ -20,7 +20,7 @@ That sounds simple enough. But once I started working through it, the feedback f
 
 <div class="blog-toc">
 
-  <h3>Inside this article</h3>
+  <h2>Inside this article</h2>
 
   <ul>
     <li>How much should we really ask the user?</li>

@@ -19,7 +19,7 @@ I briefly touched on this idea in in last week's [BI Bits edition](https://www.l
 
 <div class="blog-toc">
 
-  <h3>Inside this article</h3>
+  <h2>Inside this article</h2>
 
   <ul>
     <li>Seeing every request as the start of an investigation</li>
@@ -98,9 +98,9 @@ Sometimes the answer isn't building something new at all. It's helping the busin
         Analyst's Notebook
     </div>
 
-    <h4>
+    <h3>
         Investigate the cause before implementing the cure.
-    </h4>
+    </h3>
 
     <p>
         Follow the evidence instead of the assumption, and understand the real problem before accepting the proposed solution.

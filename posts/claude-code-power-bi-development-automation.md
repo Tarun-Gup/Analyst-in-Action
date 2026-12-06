@@ -17,7 +17,7 @@ Taking over an existing Power BI project isn't just about understanding how it w
 Using a fictional retailer's Power BI project and three development challenges, I want to explore how much responsibility I can delegate to Claude Code, when I need to step in, and whether I can confidently approve its work without doing it again. So, what does the working environment look like?
 
 <div class="blog-toc">
-  <h3>In this blog</h3>
+  <h2>In this blog</h2>
   <ul>
     <li>Giving Claude Code more than just project access</li>
     <li>A slow matrix. Can AI fix it without breaking the numbers?</li>

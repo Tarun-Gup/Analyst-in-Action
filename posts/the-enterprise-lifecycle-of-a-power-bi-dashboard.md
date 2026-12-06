@@ -17,7 +17,7 @@ The dashboard is finally live. The business signs off. The report is published. 
 Most projects stop there. Enterprise BI doesn't. In last week's [BI Bits edition](https://www.linkedin.com/pulse/why-great-dashboards-still-fail-tarun-gupta-6ddve), I wrote about why great dashboards still fail. This time, I want to look at everything that happens after deployment because that's where dashboards begin to prove their value.
 
 <div class="blog-toc">
-  <h3>Inside this article</h3>
+  <h2>Inside this article</h2>
 
   <ul>
     <li>Why deployment is only half the dashboard journey</li>

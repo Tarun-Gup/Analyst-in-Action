@@ -5214,7 +5214,8 @@ body.no-hero .site-nav a {
   margin-bottom: 1rem;
 }
 
-.analyst-note h4 {
+.analyst-note h4,
+.analyst-note h3 {
   margin: 0 0 0.75rem;
   font-size: 1.35rem;
   color: #2d2d2d;
@@ -7946,7 +7947,8 @@ body.no-hero .site-nav a {
 
 }
 
-.analyst-note h4 {
+.analyst-note h4,
+.analyst-note h3 {
 
     margin: 0 0 .55rem;
 
@@ -8000,7 +8002,8 @@ body.no-hero .site-nav a {
 
     }
 
-    .analyst-note h4{
+    .analyst-note h4,
+    .analyst-note h3 {
 
         font-size: 1.25rem;
 
@@ -13212,7 +13215,8 @@ body.no-hero .site-nav a {
   color: #2563eb;
 }
 
-.product-registry-card .registry-header h4 {
+.product-registry-card .registry-header h4,
+.product-registry-card .registry-header h3 {
   margin: 0 !important;
   padding: 0;
 
@@ -13524,7 +13528,8 @@ body.no-hero .site-nav a {
     padding: 0.75rem 0.85rem;
   }
 
-  .product-registry-card .registry-header h4 {
+  .product-registry-card .registry-header h4,
+  .product-registry-card .registry-header h3 {
     font-size: 0.9rem;
   }
 
@@ -47511,4 +47516,39 @@ not(.aia-review-instructions__boundary) {
   .main-nav .nav-links { margin-left: 0; margin-right: 0; }
   .main-nav .nav-links a { opacity: 1; transform: none; }
   .hero-content { padding-left: 20px; padding-right: 20px; }
+}
+
+/* Footer tap targets: links are about 44px tall; the footer keeps the same overall height and look. */
+.site-footer .footer-main a,
+.site-footer .footer-legal a {
+  display: inline-block;
+  line-height: 18px;
+  padding: 13px 4px;
+  margin: 0 12px;
+}
+.site-footer .footer-main { margin-bottom: 0; }
+.site-footer .footer-links { margin-bottom: 0; }
+
+/* Bigger tap areas for chips and small links (about 44px), with no change to how they look. */
+.tag,
+.category-pill,
+.blog-category-pill,
+.read-more {
+  position: relative;
+}
+.tag::after {
+  content: "";
+  position: absolute;
+  inset: -5px -4px;
+}
+.category-pill::after,
+.blog-category-pill::after {
+  content: "";
+  position: absolute;
+  inset: -3px -2px;
+}
+.read-more::after {
+  content: "";
+  position: absolute;
+  inset: -9px -6px;
 }

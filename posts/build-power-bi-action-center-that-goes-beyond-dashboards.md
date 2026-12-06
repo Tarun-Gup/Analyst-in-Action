@@ -18,7 +18,7 @@ Power BI isn't that different. It can tell us when a customer is falling behind 
 That's the idea behind the **Action Center** we're going to build. We'll connect Power BI, Power Automate, and Power Apps to turn detected problems into actions people can own, investigate, and follow through on. Because spotting a problem is only useful if something happens next.
 
 <div class="blog-toc">
-  <h3>In this blog</h3>
+  <h2>In this blog</h2>
 
   <ul>
     <li>Why not every red KPI deserves an action?</li>

@@ -17,7 +17,7 @@ Adding Rolling 12 Months to a Power BI model shouldn't be a big deal. But what i
 So I wanted to put two approaches to the test: calculation groups and DAX UDFs. Not to see which one writes less DAX, but what happens when requirements change. I'll build both, introduce a few realistic changes, and see which one actually makes life easier for the developer maintaining it.
 
 <div class="blog-toc">
-  <h3>In this blog</h3>
+  <h2>In this blog</h2>
 
   <ul>
     <li>Same results, different DAX. Does the approach really matter?</li>

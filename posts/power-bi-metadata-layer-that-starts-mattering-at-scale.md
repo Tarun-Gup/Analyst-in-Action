@@ -24,7 +24,7 @@ That’s something I touched on briefly in the last [BI Bits edition](https://ww
 In this blog, I want to go one level deeper into where this metadata actually sits, how APIs expose it, and some practical situations where it becomes genuinely useful for things like dependency tracking, refresh monitoring, and workspace cleanup.
 
 <div class="blog-toc">
-  <h3>In this blog</h3>
+  <h2>In this blog</h2>
 
   <ul>
     <li>How small operational problems expose hidden complexity in Power BI environments</li>

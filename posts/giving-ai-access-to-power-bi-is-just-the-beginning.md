@@ -20,7 +20,7 @@ AI has exactly the same problem. And that made me wonder: **if we want AI to bec
 
 <div class="blog-toc">
 
-  <h3>Inside this article</h3>
+  <h2>Inside this article</h2>
 
   <ul>
     <li>What changes when AI can inspect the Power BI model directly</li>
