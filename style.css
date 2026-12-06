@@ -47528,3 +47528,27 @@ not(.aia-review-instructions__boundary) {
 }
 .site-footer .footer-main { margin-bottom: 0; }
 .site-footer .footer-links { margin-bottom: 0; }
+
+/* Bigger tap areas for chips and small links (about 44px), with no change to how they look. */
+.tag,
+.category-pill,
+.blog-category-pill,
+.read-more {
+  position: relative;
+}
+.tag::after {
+  content: "";
+  position: absolute;
+  inset: -5px -4px;
+}
+.category-pill::after,
+.blog-category-pill::after {
+  content: "";
+  position: absolute;
+  inset: -3px -2px;
+}
+.read-more::after {
+  content: "";
+  position: absolute;
+  inset: -9px -6px;
+}
