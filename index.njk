@@ -2,121 +2,149 @@
 layout: base.njk
 title: "Power BI & DAX Lessons from Real BI Projects"
 description: "Practical Power BI, DAX and data modeling lessons from real enterprise BI projects: investigations, experiments and decisions, not just tutorials."
-heroH1: true
+editorialHome: true
+extraCss: /assets/css/home-editorial.css
 ---
 
-<!-- FULL WIDTH HERO -->
-<section class="homepage-intro full-width">
-  <h2>Latest Builds</h2>
-</section>
+{% set mostRead = ["dax-query-view-vs-dax-studio-when-should-you-use-each", "best-practice-analyzer-guide-power-bi", "the-enterprise-lifecycle-of-a-power-bi-dashboard", "ultimate-beginners-guide-dax-studio"] %}
 
-<div class="page-layout">
+<div class="ed-wrap">
 
-  <!-- LEFT CONTENT -->
-  <div class="main-content">
+  <!-- HERO -->
+  <section class="ed-hero">
+    <div class="ed-hero-copy">
+      <p class="ed-eyebrow">Power BI &amp; DAX, from real projects</p>
+      <h1>Power BI, built for real-world use.</h1>
+      <p class="ed-lead">Written by a BI analyst, for BI analysts and developers who want to understand why a Power BI or DAX pattern works, not just copy it.</p>
+      <div class="ed-actions">
+        <a class="ed-btn ed-btn-solid" href="/start-here/">Start with the fundamentals</a>
+        <a class="ed-btn ed-btn-line" href="/blog/">Browse all posts</a>
+      </div>
+    </div>
 
-    {% if collections.posts and collections.posts.length > 0 %}
-
-      {% set featured = collections.posts[0] %}
-
-      <section class="featured-post">
-        <article class="featured-card">
-
-          {% if featured.data.featuredImage %}
-            <a href="{{ featured.url }}">
-              <img class="featured-image"
-                   src="{{ featured.data.featuredImage }}"{% set dims = featured.data.featuredImage | imageDims %}{% if dims %} width="{{ dims.width }}" height="{{ dims.height }}"{% endif %}
-                   alt="{{ featured.data.title }}">
-            </a>
-          {% endif %}
-
-          <p class="post-date">{{ featured.date | readableDate }}</p>
-
-          <h3 class="featured-title">
-            <a href="{{ featured.url }}">{{ featured.data.title }}</a>
-          </h3>
-
-          <div class="post-tags">
-            {% for tag in featured.data.tags | normalizedTags %}
-              {% if topicTags.includes(tag) %}
-                <a class="tag" href="/tags/{{ tag }}/">
-                  {{ tag | tagLabel }}
+    <aside class="ed-mostread" aria-labelledby="ed-mostread-title">
+      <h2 id="ed-mostread-title">Most read</h2>
+      <ol>
+        {% for slug in mostRead %}
+          {% set rank = loop.index %}
+          {% for post in collections.posts %}
+            {% if post.fileSlug == slug %}
+              <li>
+                <a href="{{ post.url }}">
+                  <span class="ed-num">0{{ rank }}</span>
+                  <span class="ed-mr-title">{{ post.data.title }}</span>
                 </a>
-              {% endif %}
-            {% endfor %}
-          </div>
+              </li>
+            {% endif %}
+          {% endfor %}
+        {% endfor %}
+      </ol>
+    </aside>
+  </section>
 
-          {% if featured.data.description %}
-            <p class="featured-desc">{{ featured.data.description }}</p>
-          {% endif %}
+  <!-- WHERE TO START -->
+  <section class="ed-paths" aria-label="Where to start">
+    <a class="ed-path" href="/start-here/">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6"/></svg>
+      <span class="ed-path-label">New to this</span>
+      <span class="ed-path-title">Start with the fundamentals</span>
+      <span class="ed-path-text">A guided route through the core Power BI and DAX ideas.</span>
+    </a>
+    <a class="ed-path" href="/tags/dax/">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6M14 4l-4 16"/></svg>
+      <span class="ed-path-label">Fixing a number</span>
+      <span class="ed-path-title">Browse the DAX posts</span>
+      <span class="ed-path-text">Filter context, totals, time intelligence and measures.</span>
+    </a>
+    <a class="ed-path" href="/tags/architecture/">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1"/><rect x="14" y="4" width="7" height="6" rx="1"/><rect x="8" y="14" width="8" height="6" rx="1"/><path d="M6.5 10v2h11v-2M12 12v2"/></svg>
+      <span class="ed-path-label">Running BI in a team</span>
+      <span class="ed-path-title">Models, governance and delivery</span>
+      <span class="ed-path-text">How reports and semantic models hold up at scale.</span>
+    </a>
+  </section>
 
-          <a class="read-more" href="{{ featured.url }}">Read More →</a>
+  {% if collections.posts and collections.posts.length > 0 %}
 
-        </article>
-      </section>
+    {% set featured = collections.posts[0] %}
 
-      <section class="post-grid">
+    <!-- FEATURED -->
+    <section class="ed-featured" aria-label="Latest post">
+      {% if featured.data.featuredImage %}
+        <a class="ed-featured-media" href="{{ featured.url }}">
+          <img src="{{ featured.data.featuredImage }}"{% set dims = featured.data.featuredImage | imageDims %}{% if dims %} width="{{ dims.width }}" height="{{ dims.height }}"{% endif %}
+               alt="{{ featured.data.title }}">
+        </a>
+      {% endif %}
+      <div class="ed-featured-copy">
+        <p class="ed-eyebrow">Latest{% for tag in featured.data.tags | normalizedTags %}{% if topicTags.includes(tag) and loop.first %} · {{ tag | tagLabel }}{% endif %}{% endfor %}</p>
+        <h2><a href="{{ featured.url }}">{{ featured.data.title }}</a></h2>
+        {% if featured.data.description %}
+          <p class="ed-featured-desc">{{ featured.data.description }}</p>
+        {% endif %}
+        <p class="ed-byline">
+          <img src="{{ author.image }}" alt="" width="32" height="32" loading="lazy" decoding="async">
+          <span>{{ author.name }} · {{ featured.date | readableDate }}</span>
+        </p>
+        <a class="ed-link" href="{{ featured.url }}">Read the post →</a>
+      </div>
+    </section>
+
+    <!-- TOPICS -->
+    <section class="ed-topics" aria-label="Browse by topic">
+      <span class="ed-topics-label">Browse by topic</span>
+      {% for tag in topicTags %}
+        <a class="ed-chip" href="/tags/{{ tag }}/">{{ tag | tagLabel }}</a>
+      {% endfor %}
+    </section>
+
+    <!-- RECENT -->
+    <section class="ed-recent" aria-labelledby="ed-recent-title">
+      <div class="ed-section-head">
+        <h2 id="ed-recent-title">Recent posts</h2>
+        <a class="ed-link" href="/blog/">View all →</a>
+      </div>
+      <div class="ed-grid">
         {% set shown = 0 %}
         {% for post in collections.posts %}
-          {% if loop.index0 > 0 and shown < 8 %}
+          {% if loop.index0 > 0 and shown < 6 %}
             {% set shown = shown + 1 %}
-
-            <article class="post-card">
-
+            <article class="ed-card">
               {% if post.data.featuredImage %}
-                <a href="{{ post.url }}">
-                  <img class="post-card-image" loading="lazy" decoding="async"
+                <a class="ed-card-media" href="{{ post.url }}">
+                  <img loading="lazy" decoding="async"
                        src="{{ post.data.featuredImage }}"{% set dims = post.data.featuredImage | imageDims %}{% if dims %} width="{{ dims.width }}" height="{{ dims.height }}"{% endif %}
                        alt="{{ post.data.title }}">
                 </a>
               {% endif %}
-
-              <p class="post-date">{{ post.date | readableDate }}</p>
-
-              <h3>
-                <a href="{{ post.url }}">{{ post.data.title }}</a>
-              </h3>
-
-              <div class="post-tags">
-                {% for tag in post.data.tags | normalizedTags %}
-                  {% if topicTags.includes(tag) %}
-                    <a class="tag" href="/tags/{{ tag }}/">
-                      {{ tag | tagLabel }}
-                    </a>
-                  {% endif %}
-                {% endfor %}
-              </div>
-
-              {% if post.data.description %}
-                <p class="post-desc">{{ post.data.description }}</p>
-              {% endif %}
-
-              <a class="read-more" href="{{ post.url }}">Read More →</a>
-
+              <p class="ed-card-meta">
+                {% for tag in post.data.tags | normalizedTags %}{% if topicTags.includes(tag) and loop.first %}<span class="ed-card-tag">{{ tag | tagLabel }}</span>{% endif %}{% endfor %}
+                <span>{{ post.date | readableDate }}</span>
+              </p>
+              <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
             </article>
-
           {% endif %}
         {% endfor %}
-      </section>
+      </div>
+    </section>
 
-      <p class="view-all">
-        <a href="/blog/">View all builds →</a>
-      </p>
-
-    {% endif %}
-
-  </div>
-
-  <!-- RIGHT SIDEBAR -->
-  <aside class="sidebar">
-
-    {% include "subscribe.njk" %}
-
-    <div class="sidebar-categories">
-      <h3>Categories</h3>
-      {% include "category-list.njk" %}
-    </div>
-
-  </aside>
+  {% endif %}
 
 </div>
+
+<!-- AUTHOR + SUBSCRIBE -->
+<section class="ed-band">
+  <div class="ed-band-inner">
+    <div class="ed-author">
+      <img src="{{ author.image }}" alt="{{ author.name }}" width="72" height="72" loading="lazy" decoding="async">
+      <div>
+        <p class="ed-author-name">{{ author.name }}</p>
+        <p class="ed-author-bio">I write about enterprise BI: semantic models, governance and automation, and what happens when real reports meet real users.</p>
+        <a class="ed-link ed-link-light" href="{{ author.aboutUrl }}">More about me →</a>
+      </div>
+    </div>
+    <div class="ed-subscribe">
+      {% include "subscribe.njk" %}
+    </div>
+  </div>
+</section>

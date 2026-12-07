@@ -1,5 +1,5 @@
 ---
-layout: base.njk
+layout: page.njk
 title: Disclaimer | Analyst in Action
 permalink: /disclaimer/
 description: Disclaimer for Analyst in Action — informational content only, no professional advice.

@@ -44,6 +44,34 @@ Isn't it easy? It will add another tile in your slicer and when you click it it 
 
 ![Chart titled Sales and Profit by No Selection, with a slicer that includes a No Selection option](/assets/images/introduction-to-field-parameters-power-bi/step-5.png)
 
+## What is a field parameter behind the scenes?
+
+A field parameter looks like a slicer, but it is really a small calculated table. If you open the DAX of the parameter we created, you will see something like this.
+
+```DAX
+
+Parameter =
+{
+    ( "Category", NAMEOF ( 'SampleSuperstore'[Category] ), 0 ),
+    ( "Sub-Category", NAMEOF ( 'SampleSuperstore'[Sub-Category] ), 1 )
+}
+
+```
+
+Each row has three parts: the name shown in the slicer, a reference to the field, and a number for the order. NAMEOF does not return any data, it only points to the field. So when you pick a tile in the slicer, Power BI is not filtering the rows of your data. It swaps the field that is used in the visual, and that is the reason one visual can show category now and sub-category the next second.
+
+This also explains the edit step from earlier. If you want to rename a tile, change the first text of that row. If you want a different order, change the number.
+
+## Use it for measures as well
+
+We used columns in this example, but a very common use case is a measure switcher. You put Total Sales, Total Profit and Total Quantity in one parameter, use it as the value of the chart, and the user chooses what the chart shows. It saves you from building three copies of the same visual. Remember that these should be explicit measures, like we discussed.
+
+## Things to watch out for
+
+- **Multiple selection:** a slicer lets you select more than one tile, and Power BI will show all of those fields together. If you want only one at a time, turn on single select in the slicer settings.
+- **Titles:** the default title of a visual follows the selected field, which is why our last tile says "Sales and Profit by No Selection". If you write your own title, it will not change with the tile, so check that it still makes sense.
+- **Hidden columns:** the parameter table has two hidden columns, the field reference and the order. Do not delete them, otherwise the parameter can stop working.
+
 ## Final thoughts
 
 Field parameters improve the quality of your report. I prefer to use them as slicers but you can play around with them. But make sure you don't use implicit measures in field parameters always go for explicit measures. To know more about implicit and explicit measures read our [blog](/posts/implicit-vs-explicit-measures-power-bi/).

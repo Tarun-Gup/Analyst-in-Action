@@ -13,30 +13,39 @@ eleventyComputed:
 
 {% set posts = collections["topic-" ~ tag] %}
 
-<h1>{{ tag | tagLabel }}</h1>
+<div class="ed-wrap">
 
-<div class="post-grid">
-  {% for post in posts %}
-    <article class="post-card">
+  <header class="ed-pagehead">
+    <p class="ed-eyebrow">Topic</p>
+    <h1>{{ tag | tagLabel }}</h1>
+    <p class="ed-lead">{{ posts.length }} post{% if posts.length != 1 %}s{% endif %} on {{ tag | tagLabel }}, from real Power BI and enterprise BI projects.</p>
+  </header>
 
-      {% if post.data.featuredImage %}
-        <a href="{{ post.url }}">
-          <img class="post-card-image" loading="lazy" decoding="async"
-               src="{{ post.data.featuredImage }}"{% set dims = post.data.featuredImage | imageDims %}{% if dims %} width="{{ dims.width }}" height="{{ dims.height }}"{% endif %}
-               alt="{{ post.data.title }}">
-        </a>
-      {% endif %}
+  <section class="ed-topics" aria-label="Browse by topic">
+    <span class="ed-topics-label">Other topics</span>
+    <a class="ed-chip" href="/blog/">All</a>
+    {% for other in topicTags %}
+      {% if other != tag %}<a class="ed-chip" href="/tags/{{ other }}/">{{ other | tagLabel }}</a>{% endif %}
+    {% endfor %}
+  </section>
 
-      <p class="post-date">{{ post.date | readableDate }}</p>
+  <div class="ed-grid ed-list">
+    {% for post in posts %}
+      <article class="ed-card">
+        {% if post.data.featuredImage %}
+          <a class="ed-card-media" href="{{ post.url }}">
+            <img loading="lazy" decoding="async"
+                 src="{{ post.data.featuredImage }}"{% set dims = post.data.featuredImage | imageDims %}{% if dims %} width="{{ dims.width }}" height="{{ dims.height }}"{% endif %}
+                 alt="{{ post.data.title }}">
+          </a>
+        {% endif %}
+        <p class="ed-card-meta"><span>{{ post.date | readableDate }}</span></p>
+        <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+        {% if post.data.description %}
+          <p class="ed-card-desc">{{ post.data.description }}</p>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
 
-      <h3>
-        <a href="{{ post.url }}">{{ post.data.title }}</a>
-      </h3>
-
-      {% if post.data.description %}
-        <p class="post-desc">{{ post.data.description }}</p>
-      {% endif %}
-
-    </article>
-  {% endfor %}
 </div>

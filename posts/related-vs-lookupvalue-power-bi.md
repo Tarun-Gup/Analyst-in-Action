@@ -24,6 +24,12 @@ The question that comes to my mind is when to use the related functions? So ther
 ![Create relationship dialog linking Order ID in Orders to Order ID in Returns, with a many to one cardinality](/assets/images/related-vs-lookupvalue-power-bi/step-1.png)
 
 
+## Row context: why RELATED works in a column
+
+Both functions are usually used in a calculated column, and that is where the idea of row context matters. In a calculated column, DAX goes through the table one row at a time, and for each row it knows the values of that row only. `RELATED` uses this. It takes the key of the current row, follows the relationship to the one-side table, and returns the matching value. It does not search, it just follows the link that the model already has.
+
+`LOOKUPVALUE` works differently. It does not need a relationship. For each row it scans the other table, looking for the row where the search column matches the value you give. This is why it works without a relationship, and also why it can be slower on big tables.
+
 ## RELATED
 
 As you can see we created many to one relationship between both tables and it is an active relationship. We met the basic criteria and now we will create a calculated column with the help of related.
@@ -83,3 +89,10 @@ In many cases you will get a blank because there is no match for that particular
 
 One thing to watch with `LOOKUPVALUE`: if the search finds several rows that return different values, it returns an error (or the alternate result, if you provided one). Make sure the search column is unique for the value you want. In short, create the relationship and use `RELATED` whenever you can, and keep `LOOKUPVALUE` for the cases where you cannot.
 
+## Direction of the relationship matters
+
+`RELATED` follows the relationship from the many side to the one side. In our example, from Orders to Returns. If you try the other direction, from the one side to the many side, a single row can have many matching rows, and `RELATED` cannot choose one. In that case you would need to use `RELATEDTABLE` and an aggregation, or write the logic in a different way. This is a good thing to check if you see an error when you use `RELATED`.
+
+## Should this be a calculated column at all?
+
+A calculated column stores its result in the model, so each new column adds to its size. If you only need the return status in a visual, you can simply use the column from the Returns table together with the relationship, and Power BI will filter correctly without you creating a copy in the Orders table. Create the column when you need it in the Orders table, for example to use it in a slicer next to other Orders fields, or to use it in another calculation. Otherwise, keep the model smaller and let the relationship do the work.

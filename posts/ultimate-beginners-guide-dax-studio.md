@@ -20,6 +20,12 @@ To start you will need the latest version of the DAX Studio. You can download it
 
 As a BI Developer, I am using DAX Studio regularly. Based on my experience I use it for several purposes but in this blog, I will highlight the most common ones.
 
+## What is DAX Studio actually talking to?
+
+When you open a Power BI file, the model runs on a local engine, the same engine that powers Analysis Services. DAX Studio connects to that engine directly and sends it queries, just like a visual does. The difference is that a visual builds the query for you, and in DAX Studio you write it yourself and see the result and the time it took. That is what makes it so useful for checking performance.
+
+A DAX query always starts with the word EVALUATE. The DMV queries we use in the next step are a different kind. They are queries about the model itself, like its list of measures and tables, and not about your data.
+
 ## Extract all your measures
 
 Extracting a dump of all the measures used in your PBIX. Why do we need to do this? It can be used for documentation purposes also sometimes we try to reuse the DAX and such a dump comes in handy in this scenario. How to achieve it?
@@ -31,6 +37,22 @@ Open the DAX Studio it is located under the external tools once you open that it
 For creating extract we will select DMV and under that MDSCHEMA_MEASURES. Double click on it and it will generate a basic query. Run it and you can see the list of all measures. To get it as an XLSX file just change the output to static and rerun the same query.
 
 ![DAX Studio query selecting from SYSTEM.MDSCHEMA_MEASURES with the list of measures returned in the results grid](/assets/images/ultimate-beginners-guide-dax-studio/step-2.png)
+
+## Write your first query
+
+Let's try a small one. This query returns the sales for each category, which is what a table visual would ask for.
+
+```DAX
+
+EVALUATE
+SUMMARIZECOLUMNS (
+    SampleSuperstore[Category],
+    "Sales", [Total Sales]
+)
+
+```
+
+Run it and the result shows in the output pane, along with how long it took. From here you can change the query, test a new measure inside it, or compare two versions of the same measure without touching the report.
 
 ## Analyse the data model with View Metrics
 
@@ -57,3 +79,10 @@ Can we see how your DAX is performing? We can see the server timings for your me
 
 SE refers to storage engine and FE refers to formula engine. The basic rule is that your DAX should use the storage engine as it is much faster than the formula engine. To learn more about SE and FE you can read a great [article](https://www.sqlbi.com/articles/formula-engine-and-storage-engine-in-dax/#:~:text=Differences%20between%20the%20formula%20engine,made%20by%20the%20formula%20engine.) from SQL BI.
 
+## How to read the server timings
+
+When you switch on Server Timings and run a query, DAX Studio splits the time into a few parts. Total is the full duration of the query. SE is the time spent in the storage engine, and FE is the time in the formula engine. Next to it you will see the list of storage engine queries that were sent.
+
+What are we looking for? If the biggest part of the total time is in FE, the formula is doing a lot of work that the storage engine could not handle. That is usually a sign that the measure can be written in a simpler way. A long list of storage engine queries for a small visual is another sign. Run the query twice, the first time with a clear cache and the second time without, so that you can see the difference between a cold and a warm run.
+
+If the numbers point to a column with too many unique values, our post on [high cardinality columns](/posts/handle-high-cardinality-columns-power-bi/) covers what to do next.

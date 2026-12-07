@@ -1,5 +1,5 @@
 ---
-layout: base.njk
+layout: page.njk
 title: Terms of Use | Analyst in Action
 permalink: /terms/
 description: Terms of Use for Analyst in Action, covering use of content, comments, training enquiries, links and advertising.

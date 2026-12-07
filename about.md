@@ -10,7 +10,7 @@ extraCss: /page-pro.css
 <section class="pp-intro-grid">
 <div class="pp-prose">
 <p class="pp-eyebrow">About</p>
-<h2 class="pp-h2-lg">Why Analyst in Action Exists?</h2>
+<h1 class="pp-h2-lg">Why Analyst in Action Exists?</h1>
 <p class="pp-lead-lg">This isn't a collection of Power BI tutorials. It's a collection of investigations.</p>
 <p>Every article begins with something that happened in a real project. A KPI that didn't look right, a semantic model that had grown too complex, a performance issue that refused to go away, or a seemingly simple change that turned out to have far-reaching consequences.</p>
 <p>Sometimes the answer is a DAX measure. Sometimes it's a modelling decision. Sometimes the real problem has nothing to do with Power BI at all.</p>

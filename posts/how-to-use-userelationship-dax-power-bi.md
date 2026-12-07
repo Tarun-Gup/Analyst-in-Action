@@ -49,7 +49,36 @@ The difference between Total Sales and Total Shipping Sales is evident because o
 
 The next question that comes to mind is can I use this function in a calculated column? The perfect use case is to get a particular column from a different table into your fact with the help of related. Related function only works when you have an active relationship between the tables. The inactive relationship doesn't work with this function. It's better to achieve this with a lookup value.
 
-With lookup value, you do not need to create the relationship between two tables. To know more about how related and lookupvalue works do visit this [article](/posts/related-vs-lookupvalue-power-bi/). I would highly recommend visiting the article from [SQL BI on this topic](https://www.sqlbi.com/articles/using-userelationship-in-dax/).
+With lookup value, you do not need to create the relationship between two tables. To know more about how related and lookupvalue works do visit this [article](/posts/related-vs-lookupvalue-power-bi/).
 
+## Why is there an inactive relationship in the first place?
 
+Power BI allows only one active relationship between two tables. If both Order Date and Ship Date were active between the Calendar table and the fact table, a date slicer would not know which date to filter, so Power BI keeps one active and shows the other as a dotted line. The model decides the default, and USERELATIONSHIP lets us change that choice for one calculation only.
 
+## What USERELATIONSHIP does and what it does not do
+
+It does not create a relationship. The relationship must already exist in the model, active or inactive, otherwise you get an error. It also does not change the model. Inside CALCULATE, Power BI uses the relationship you named for that measure and ignores the active one between the same two tables. Every other measure keeps using the active relationship.
+
+That is why Total Sales and Total Shipping Sales can sit side by side in the same table and still give different numbers. They are both reading the same fact table, only through a different date.
+
+## Should I use a second date table instead?
+
+There is another way to handle two dates. You can create a second date table, like Ship Calendar, and relate it to Ship Date. Both are valid, but they suit different cases.
+
+- **USERELATIONSHIP:** one date table, one slicer, and you write a separate measure for each calculation you want by ship date. It works well when only a few measures need it.
+- **Second date table:** you can put Order Date and Ship Date in different slicers at the same time, and you do not need extra measures. The cost is one more table in the model.
+
+## Things to watch out for
+
+- **Months on the axis:** if the visual uses Calendar Month and the measure uses USERELATIONSHIP, the month shows when the order was shipped, not ordered. Name the measure clearly, like Total Shipping Sales, so nobody reads it as order month.
+- **Row-level security:** if you use row-level security, test the measure with your roles. USERELATIONSHIP can return an error when security is defined on the tables involved.
+- **Typos in column names:** the two columns must match the relationship exactly. A wrong column gives you an error and not a blank, which is a good thing because you notice it.
+
+## In short
+
+- Only one relationship can be active between two tables.
+- USERELATIONSHIP switches to another existing relationship inside one calculation.
+- Use it with CALCULATE.
+- If you need both dates in slicers at the same time, a second date table is usually easier.
+
+If you want to go deeper, I would highly recommend the article from [SQL BI on this topic](https://www.sqlbi.com/articles/using-userelationship-in-dax/).

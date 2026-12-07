@@ -56,6 +56,16 @@ Put this measure in a card and it shows the total cost. Add a slicer for Region 
 
 This is where the two are most often confused. If you write `SUM ( Orders[Cost] )` as a calculated column, every row gets the same number: the total of the whole column. A calculated column is evaluated in row context, and `SUM` does not use the current row. It looks at the whole table, so the result is the grand total on every row. As a measure, the same formula returns the total for whatever the visual is currently filtered to. If you want a value that depends on the row, refer to the columns of that row directly (as in `Orders[Sales] - Orders[Profit]`), or use `CALCULATE` to bring row context into the calculation.
 
+## Calculated column or Power Query?
+
+A calculated column is one place to add a column, but not the only one. You can also add a column in Power Query, before the data is loaded into the model. Both give you a stored column, but they work at different times. A Power Query column is created during data load, and it can often be pushed back to the source, which keeps the logic close to the data. A calculated column is created inside the model using DAX, after the load. If you can create the column in Power Query or in the source, that is usually a good choice, and a calculated column is better when the logic needs other tables in the model or DAX functions that are not available in Power Query.
+
+## Common mistakes
+
+- Creating a calculated column for a total or a percentage. It will give the same value on each row and will not react to slicers. Use a measure.
+- Dragging a numeric column into a visual and letting Power BI sum it, instead of writing a measure. You can read more about this in our post on [implicit vs explicit measures](/posts/implicit-vs-explicit-measures-power-bi/).
+- Using a measure when you need to slice or group, for example in a slicer. A measure cannot be used for that, so you need a column.
+
 ## When to use which
 
 - **Use a measure** for anything you want to aggregate or that should respond to slicers and filters: totals, averages, ratios, percentages, year-over-year change.
