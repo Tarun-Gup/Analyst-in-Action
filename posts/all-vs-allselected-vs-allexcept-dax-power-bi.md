@@ -70,5 +70,18 @@ CALCULATE ( [Corporate Sales], ALLEXCEPT ( Orders, Orders[Region] ) )
 
 ```
 
+## How to pick the right one
 
+All three functions are about the same thing: what happens to the filters that are already there. A simple way to remember them:
 
+- `ALL` clears the filters on what you name, from anywhere, so slicers are ignored too. Use it when you want a grand total that never changes.
+- `ALLSELECTED` clears only what comes from the visual and respects slicers and page filters. Use it for a share of what the user is looking at.
+- `ALLEXCEPT` clears everything on the table except the columns you list. Use it when you want to keep one or two filters and ignore the rest.
+
+If you are not sure, put the three versions in a matrix next to each other with a slicer on the page, and move the slicer. You will see right away which one moves with the slicer and which one does not.
+
+## A mistake to watch for
+
+`ALLEXCEPT` only works with the columns of the table you give it. In a model with separate dimension tables, a filter that comes from a related table, like a Product or Customer table, may still be applied, even if you pass the fact table to `ALLEXCEPT`. If you get a value that does not look like it ignores everything you expected, check which table the filter is really coming from.
+
+Another thing is to be careful with percentages. If the denominator uses `ALL` and the slicer is set to one region, the percentage will be calculated against the total of all regions and not against the region that the user selected. That is sometimes what you want and sometimes not, so decide it on purpose, and not by accident.

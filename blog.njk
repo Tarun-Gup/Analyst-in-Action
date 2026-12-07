@@ -2,89 +2,64 @@
 layout: base.njk
 title: Blog
 description: "Browse every Analyst in Action article on Power BI, DAX, data modeling and enterprise BI, from beginner guides to real-project investigations."
-heroH1: true
 pagination:
   data: collections.posts
   size: 9
   alias: posts
 ---
 
-<section class="blog-categories-wrap">
-  <h2>Browse by Category</h2>
-  <div class="blog-categories-list">
-    <a class="blog-category-pill" href="/blog/">All</a>
+<div class="ed-wrap">
 
+  <header class="ed-pagehead">
+    <p class="ed-eyebrow">Blog</p>
+    <h1>Every post, newest first</h1>
+    <p class="ed-lead">Investigations, experiments and lessons from real Power BI and enterprise BI projects.</p>
+  </header>
+
+  <section class="ed-topics" aria-label="Browse by topic">
+    <span class="ed-topics-label">Browse by topic</span>
+    <a class="ed-chip" href="/blog/">All</a>
     {% for tag in topicTags %}
-      <a class="blog-category-pill" href="/tags/{{ tag }}/">
-        {{ tag | tagLabel }}
-      </a>
+      <a class="ed-chip" href="/tags/{{ tag }}/">{{ tag | tagLabel }}</a>
+    {% endfor %}
+  </section>
+
+  <section class="ed-search" aria-label="Search articles">
+    {% include "searchbar.njk" %}
+  </section>
+
+  <div class="ed-grid ed-list">
+    {% for post in posts %}
+      <article class="ed-card" data-pagefind-ignore="all">
+        {% if post.data.featuredImage %}
+          <a class="ed-card-media" href="{{ post.url }}">
+            <img loading="lazy" decoding="async"
+                 src="{{ post.data.featuredImage }}"{% set dims = post.data.featuredImage | imageDims %}{% if dims %} width="{{ dims.width }}" height="{{ dims.height }}"{% endif %}
+                 alt="{{ post.data.title }}">
+          </a>
+        {% endif %}
+        <p class="ed-card-meta">
+          {% for tag in post.data.tags | normalizedTags %}{% if topicTags.includes(tag) and loop.first %}<span class="ed-card-tag">{{ tag | tagLabel }}</span>{% endif %}{% endfor %}
+          <span>{{ post.date | readableDate }}</span>
+        </p>
+        <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+        {% if post.data.description %}
+          <p class="ed-card-desc">{{ post.data.description }}</p>
+        {% endif %}
+      </article>
     {% endfor %}
   </div>
-</section>
 
-<section class="blog-search-wrap">
-  {% include "searchbar.njk" %}
-</section>
+  {% if pagination.pages.length > 1 %}
+    <nav class="ed-pagination" aria-label="Pagination">
+      {% if pagination.href.previous %}
+        <a href="{{ pagination.href.previous }}">← Previous</a>
+      {% else %}<span></span>{% endif %}
+      <span>Page {{ pagination.pageNumber + 1 }} of {{ pagination.pages.length }}</span>
+      {% if pagination.href.next %}
+        <a href="{{ pagination.href.next }}">Next →</a>
+      {% else %}<span></span>{% endif %}
+    </nav>
+  {% endif %}
 
-<div class="post-grid">
-  {% for post in posts %}
-    <article class="post-card" data-pagefind-ignore="all">
-
-      {% if post.data.featuredImage %}
-        <a href="{{ post.url }}">
-          <img
-            class="post-card-image"
-            loading="lazy"
-            decoding="async"
-            src="{{ post.data.featuredImage }}"{% set dims = post.data.featuredImage | imageDims %}{% if dims %} width="{{ dims.width }}" height="{{ dims.height }}"{% endif %}
-            alt="{{ post.data.title }}">
-        </a>
-      {% endif %}
-
-      <p class="post-date">
-        {{ post.date | readableDate }}
-      </p>
-
-      <h3>
-        <a href="{{ post.url }}">
-          {{ post.data.title }}
-        </a>
-      </h3>
-
-      <div class="post-tags">
-        {% for tag in post.data.tags | normalizedTags %}
-          {% if topicTags.includes(tag) %}
-            <a class="tag" href="/tags/{{ tag }}/">
-              {{ tag | tagLabel }}
-            </a>
-          {% endif %}
-        {% endfor %}
-      </div>
-
-      {% if post.data.description %}
-        <p class="post-desc">
-          {{ post.data.description }}
-        </p>
-      {% endif %}
-
-      <a class="read-more" href="{{ post.url }}">
-        Read More →
-      </a>
-
-    </article>
-  {% endfor %}
 </div>
-
-{% if pagination.pages.length > 1 %}
-  <div class="pagination">
-    {% if pagination.href.previous %}
-      <a href="{{ pagination.href.previous }}">← Previous</a>
-    {% endif %}
-
-    <span>Page {{ pagination.pageNumber + 1 }} of {{ pagination.pages.length }}</span>
-
-    {% if pagination.href.next %}
-      <a href="{{ pagination.href.next }}">Next →</a>
-    {% endif %}
-  </div>
-{% endif %}

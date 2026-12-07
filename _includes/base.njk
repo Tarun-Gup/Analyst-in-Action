@@ -116,9 +116,9 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   {# The hero background is the largest element on most pages; start loading it before style.css is parsed #}
-  <link rel="preload" as="image" href="/assets/images/hero.jpg" fetchpriority="high">
   <link rel="stylesheet" href="/style.css">{% if extraCss %}
   <link rel="stylesheet" href="{{ extraCss }}">{% endif %}
+  <link rel="stylesheet" href="/assets/css/editorial.css">
   <link rel="stylesheet" href="/site-nav.css">
   <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
 
@@ -136,7 +136,7 @@
      crossorigin="anonymous"></script>
 </head>
 
-<body>
+<body class="ed{% if editorialHome %} home-ed{% endif %}">
 
   <div class="reading-progress-bar"></div>
 
@@ -147,16 +147,6 @@
     <!-- 🔥 NEW: overlay for mobile -->
     <div class="menu-overlay"></div>
 
-    <div class="hero-content">
-      {% if heroH1 %}
-        <h1>Power BI, built for real-world use.</h1>
-      {% else %}
-        <div class="hero-title">Power BI, built for real-world use.</div>
-      {% endif %}
-      <p>
-        Lessons from actual reports, data models, and business problems.
-      </p>
-    </div>
 
   </header>
 

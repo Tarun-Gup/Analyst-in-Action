@@ -24,6 +24,12 @@ If you critically note the total for sales and quantity sold shows the correct t
 
 ![SampleSuperstore data table with the Order ID column selected, showing 9,994 rows and 5,009 distinct values in the status bar](/assets/images/why-totals-look-wrong-power-bi/step-2.png)
 
+## How is a total actually calculated?
+
+This is the part that makes everything else easier to understand. Power BI calculates every cell of the matrix on its own. For the Furniture row, the measure runs with a filter for Furniture. For the Total row, the measure runs again, but now with no filter on category, so it sees all the data. The total never looks at the numbers above it.
+
+That is why some measures add up and some do not. A sum is additive. The sales of Furniture plus the sales of the other categories is the sales of everything, so the total matches. A distinct count is not additive, because the same order can show up in more than one row, and the total counts it only once.
+
 ## Why the total looks wrong
 
 What's actually going on?? Let's debug this so the total on the matrix is the total where we haven't defined the level on which the calculation needs to be done so by default it shows me the distinct count of order id. There are multiple ways to correct this the most common approach will be using SUMX and values.
@@ -49,4 +55,15 @@ With the new measure, you are creating an iterated sum at the sub-category level
 
 If you are using the above method, be cautious about the level you want to sum, because the result changes with the level you iterate over. Another method, not so common, is to create calculated columns (see [Calculated Columns vs Measures in Power BI](/posts/calculated-columns-vs-measures-power-bi/) to learn more about them). This is something a BI developer generally does not prefer, because calculated columns come with their own disadvantages, such as a larger model.
 
+## Which measures can be added up?
 
+A quick rule can save you from a lot of debugging.
+
+- **Safe to add:** sums, like sales, profit and quantity.
+- **Not safe to add:** distinct counts, averages, percentages and ratios. A profit margin of 10 percent in one category and 20 percent in another does not make 30 percent for both. The total has to be calculated again from the total profit and the total sales.
+
+For a ratio, divide the totals and not the rows. For example, a margin measure built with DIVIDE of total profit by total sales will show the right value in every row and in the total. If you want to go further and change what the total itself shows, our post on [playing with totals](/posts/playing-with-totals-power-bi/) covers ISINSCOPE and HASONEVALUE.
+
+## Or just turn the total off
+
+Sometimes the right answer is that a total makes no sense. In that case you do not need DAX at all. In the matrix formatting you can switch off the row or column subtotals and the grand total. A report with no total is better than a report with a total that people read in the wrong way.

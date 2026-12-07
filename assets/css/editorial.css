@@ -1,0 +1,984 @@
+/* Shared editorial shell: used on every page (body.ed). Light header with no photo,
+   white page, ink text, one orange accent, system serif for headings. */
+
+body.ed {
+  --ed-ink: #16181d;
+  --ed-muted: #4a4f5a;
+  --ed-soft: #6b7080;
+  --ed-rule: #d9dbe0;
+  --ed-accent: #c2410c;
+  --ed-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  background: #fff;
+  color: var(--ed-ink);
+}
+body.ed ::selection { background: #ffe3d1; color: var(--ed-ink); }
+body.ed a:focus-visible,
+body.ed button:focus-visible,
+body.ed input:focus-visible {
+  outline: 2px solid var(--ed-ink);
+  outline-offset: 3px;
+}
+
+/* ---------- Header: light, no photo ---------- */
+body.ed .hero {
+  background: #fff !important;
+  background-image: none !important;
+  color: var(--ed-ink);
+  padding: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  text-align: left;
+}
+body.ed .hero::before,
+body.ed .hero::after { display: none !important; }
+
+body.ed .main-nav {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  width: 100%;
+  max-width: 1160px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 22px 32px !important;
+  border-bottom: 1px solid var(--ed-ink);
+}
+body.ed .logo a {
+  color: var(--ed-ink) !important;
+  font-family: var(--ed-serif);
+  font-size: 1.6rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+}
+body.ed:not(.menu-open) .menu-toggle {
+  color: var(--ed-ink);
+  background: #fff;
+  border: 1px solid var(--ed-ink);
+  border-radius: 8px;
+}
+body.ed .hero { box-shadow: none !important; margin: 0 !important; }
+body.ed main.layout-full,
+body.ed main {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  background: #fff !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  max-width: none !important;
+}
+
+@media (min-width: 769px) {
+  body.ed .main-nav {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 24px;
+  }
+  body.ed .main-nav { flex-wrap: nowrap !important; height: auto !important; }
+  body.ed .main-nav .logo { margin: 0 !important; padding: 0 !important; text-align: left; width: auto !important; flex: 0 0 auto !important; }
+  body.ed .main-nav .nav-links {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    gap: 26px !important;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+  body.ed .nav-links a {
+    margin: 0 !important;
+    padding: 6px 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    color: var(--ed-ink) !important;
+    opacity: 1 !important;
+    transform: none !important;
+    font-size: 14px;
+    font-weight: 500;
+    text-shadow: none;
+  }
+  body.ed .nav-links a::before,
+  body.ed .nav-links a::after { display: none !important; }
+  body.ed .nav-links a:hover,
+  body.ed .nav-links a.active { text-decoration: underline; text-underline-offset: 6px; }
+}
+@media (max-width: 768px) {
+  body.ed .main-nav { padding: 16px 20px !important; }
+  body.ed .logo a { font-size: 1.35rem !important; }
+}
+
+/* ---------- Layout ---------- */
+.ed-wrap { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+.ed-eyebrow {
+  margin: 0 0 18px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ed-accent);
+}
+.ed-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ed-ink);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding: 4px 0;
+}
+.ed-link:hover { color: var(--ed-accent); }
+
+/* ---------- Topics ---------- */
+.ed-topics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--ed-rule);
+}
+.ed-topics-label {
+  margin-right: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ed-soft);
+}
+.ed-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  box-sizing: border-box;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  background: #e4deff;
+  color: #3b2b9e;
+}
+.ed-chip:nth-of-type(4n+2) { background: #cff5e7; color: #0b5a40; }
+.ed-chip:nth-of-type(4n+3) { background: #ffe0d6; color: #8f3010; }
+.ed-chip:nth-of-type(4n+4) { background: #d6eaff; color: #0f4478; }
+.ed-chip:hover { filter: brightness(0.96); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Recent posts ---------- */
+.ed-recent { padding: 52px 0 24px; }
+.ed-section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.ed-section-head h2 {
+  margin: 0;
+  font-family: var(--ed-serif);
+  font-weight: 500;
+  font-size: 30px;
+  color: var(--ed-ink);
+  text-align: left;
+}
+.ed-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 44px 36px;
+  padding-top: 28px;
+}
+.ed-card-media { display: block; margin-bottom: 16px; }
+.ed-card-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  transition: opacity 0.2s ease;
+}
+.ed-card-media:hover img { opacity: 0.92; }
+.ed-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--ed-soft);
+}
+.ed-card-tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ed-accent);
+}
+.ed-card h3 { margin: 0; font-family: var(--ed-serif); font-size: 23px; line-height: 1.2; font-weight: 500; }
+.ed-card h3 a { color: var(--ed-ink); text-decoration: none; display: inline-block; padding: 2px 0; }
+.ed-card h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+
+/* ---------- Inner page heading ---------- */
+.ed-pagehead { padding: 56px 0 32px; border-bottom: 1px solid var(--ed-rule); }
+.ed-pagehead h1 {
+  margin: 0 0 14px;
+  font-family: var(--ed-serif);
+  font-weight: 500;
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ed-ink);
+  text-align: left;
+}
+.ed-pagehead .ed-lead { margin: 0; max-width: 640px; }
+
+/* ---------- Blog and topic lists ---------- */
+.ed-search { padding: 28px 0 8px; }
+.ed-search .inline-search { max-width: none; margin: 0; padding: 0; }
+.ed-card-desc { margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: var(--ed-muted); }
+.ed-list { padding-bottom: 24px; }
+.ed-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin: 24px 0 64px;
+  padding-top: 20px;
+  border-top: 1px solid var(--ed-rule);
+  font-size: 14px;
+  color: var(--ed-soft);
+}
+.ed-pagination a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ed-ink);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+.ed-pagination a:hover { color: var(--ed-accent); }
+
+/* ---------- Plain text pages (privacy, terms and similar) ---------- */
+.ed-prose { max-width: 760px; padding: 48px 32px 72px; }
+.ed-prose h1 {
+  margin: 0 0 20px;
+  font-family: var(--ed-serif);
+  font-weight: 500;
+  font-size: clamp(34px, 4.6vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ed-ink);
+  text-align: left;
+}
+.ed-prose h2 { margin: 40px 0 12px; font-family: var(--ed-serif); font-weight: 500; font-size: 26px; line-height: 1.2; color: var(--ed-ink); text-align: left; }
+.ed-prose h3 { margin: 28px 0 8px; font-size: 18px; color: var(--ed-ink); text-align: left; }
+.ed-prose p, .ed-prose li { font-size: 17px; line-height: 1.7; color: var(--ed-muted); }
+.ed-prose a { color: var(--ed-accent); text-underline-offset: 3px; }
+@media (max-width: 900px) { .ed-prose { padding: 36px 20px 56px; } }
+
+/* Intro paragraph (homepage hero and page headings) */
+.ed-lead {
+  margin: 0 0 32px;
+  max-width: 520px;
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--ed-muted);
+}
+
+/* ---------- Posts ---------- */
+body.ed .blog-post { padding-top: 48px; }
+body.ed .post-title {
+  font-family: var(--ed-serif);
+  font-weight: 500;
+  font-size: clamp(32px, 4.8vw, 50px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--ed-ink);
+}
+body.ed .post-subtitle { color: var(--ed-muted); }
+body.ed .post-content { max-width: 820px; }
+body.ed .post-content h2 {
+  font-family: var(--ed-serif);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ed-ink);
+}
+body.ed .post-content a { color: var(--ed-accent); text-underline-offset: 3px; }
+
+/* ---------- Start Here / About / Contact / Training (.pp) ---------- */
+body.ed main.layout-full:has(> .pp) { padding-top: 56px; padding-bottom: 56px; }
+body.ed .pp { max-width: 1160px; }
+body.ed .pp-head { border-bottom: 1px solid var(--ed-rule); padding-bottom: 28px; margin-bottom: 36px; }
+body.ed .pp-head h1,
+body.ed .pp h1 {
+  font-family: var(--ed-serif);
+  font-weight: 500;
+  font-size: clamp(34px, 4.6vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--ed-ink);
+}
+body.ed .pp h2, body.ed .pp h3 { font-family: var(--ed-serif); font-weight: 500; color: var(--ed-ink); }
+body.ed .pp-eyebrow { color: var(--ed-accent); }
+body.ed .pp .pp-lead { font-size: 1.15rem; color: var(--ed-muted); }
+body.ed .pp .pp-alt, body.ed .pp a:not(.pp-btn) { color: var(--ed-accent); }
+body.ed .pp-tile { border-radius: 14px; border-color: var(--ed-rule); box-shadow: none; }
+body.ed .pp-tile::before { background: var(--ed-accent); }
+body.ed .pp-tr-sub { color: var(--ed-accent) !important; }
+body.ed .pp-tr-head h1, body.ed .pp-tr-copy h1 { font-family: var(--ed-serif); font-weight: 500; letter-spacing: -0.02em; }
+body.ed .pp-tr-glance, body.ed .pp-glance { border-radius: 14px; border-color: var(--ed-rule); }
+
+/* ---------- Banner backdrop on inner pages (same look as the homepage hero) ---------- */
+body.ed:not(.home-ed) { overflow-x: clip; }
+body.ed:not(.home-ed) main { position: relative; isolation: isolate; }
+body.ed:not(.home-ed) main::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: 340px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 1.5px 1.5px, rgba(22,24,29,.12) 1.5px, transparent 0) 0 0 / 26px 26px,
+    radial-gradient(480px 300px at 8% 0%, rgba(228,222,255,.85), transparent 70%),
+    radial-gradient(520px 320px at 94% 30%, rgba(255,224,214,.85), transparent 70%),
+    radial-gradient(400px 260px at 55% 0%, rgba(207,245,231,.65), transparent 70%),
+    linear-gradient(180deg, #fffaf5 0%, #ffffff 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+}
+
+/* ---------- More breathing room on inner pages ---------- */
+body.ed main.layout-full:has(> .pp) { padding-top: 72px !important; padding-bottom: 96px !important; padding-left: 32px; padding-right: 32px; }
+body.ed .pp { font-size: 1.04rem; }
+body.ed .pp > section, body.ed .pp > aside, body.ed .pp > div { margin-top: 72px; }
+body.ed .pp > :first-child { margin-top: 0; }
+body.ed .pp-head, body.ed .pp-intro-grid, body.ed .pp-tr-head { margin-bottom: 0; }
+body.ed .pp-story { margin: 80px 0; }
+body.ed .pp-connect { margin-top: 80px; padding-top: 48px; }
+body.ed .pp-about .pp-prose p, body.ed .pp-training .pp-prose p { line-height: 1.8; margin-bottom: 1.2rem; }
+body.ed .pp-intro-grid, body.ed .pp-meet { gap: 40px 72px; }
+body.ed .pp-tiles, body.ed .pp-trio, body.ed .pp-steps { gap: 28px; }
+body.ed .pp-tile, body.ed .pp-steps li { padding: 28px; }
+body.ed .pp-story-card { padding: 28px; }
+body.ed .pp h2 { margin-bottom: 1.1rem; }
+body.ed .pp-cols { gap: 40px 64px; }
+
+/* Posts and plain pages */
+body.ed .blog-post { padding-top: 72px; padding-bottom: 96px; }
+body.ed .post-header { margin-bottom: 40px; }
+body.ed .post-content { padding-left: 24px; padding-right: 24px; line-height: 1.85; }
+body.ed .post-content p { margin-bottom: 1.4em; }
+body.ed .post-content h2 { margin-top: 2.4em; margin-bottom: 0.7em; }
+body.ed .post-content h3 { margin-top: 1.9em; }
+.ed-prose { padding: 72px 32px 112px; }
+.ed-prose p, .ed-prose li { line-height: 1.8; }
+.ed-prose p { margin: 0 0 1.2em; }
+.ed-prose h2 { margin-top: 56px; }
+.ed-pagehead { padding-top: 24px; }
+@media (max-width: 700px) {
+  body.ed main.layout-full:has(> .pp) { padding: 44px 20px 64px !important; }
+  body.ed .pp > section, body.ed .pp > aside, body.ed .pp > div { margin-top: 48px; }
+  body.ed .pp-story { margin: 48px 0; }
+  .ed-prose { padding: 44px 20px 72px; }
+  body.ed .blog-post { padding-top: 44px; }
+  body.ed .post-content { padding-left: 20px; padding-right: 20px; }
+}
+body.ed .pp-training .pp-tr-copy p:not(.pp-eyebrow):not(.pp-tr-sub),
+body.ed .pp-training .pp-different p, body.ed .pp-training .pp-tcard p { line-height: 1.8; margin-bottom: 1.15rem; }
+body.ed .pp-tr-sub { margin: 0 0 28px; }
+body.ed .pp-tr-head h1 { margin-bottom: 0.4rem; }
+body.ed .pp-training .pp-tr-head, body.ed .pp-training .pp-tr-duo, body.ed .pp-training .pp-duo-cards { gap: 40px 72px; }
+body.ed .pp-different, body.ed .pp-glance, body.ed .pp-tr-glance { padding: 28px; }
+
+/* ---------- "In this blog" box ---------- */
+body.ed .post-content .blog-toc {
+  margin: 8px 0 48px !important;
+  padding: 28px 32px !important;
+  background: #fffaf5 !important;
+  border: 1px solid var(--ed-rule) !important;
+  border-left: 1px solid var(--ed-rule) !important;
+  border-top: 3px solid var(--ed-accent) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+body.ed .post-content .blog-toc::before { display: none !important; content: none !important; }
+body.ed .post-content .blog-toc h2 {
+  margin: 0 0 16px !important;
+  font-family: inherit;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase;
+  color: var(--ed-soft) !important;
+}
+body.ed .post-content .blog-toc ul { list-style: none !important; margin: 0 !important; padding: 0 !important; counter-reset: toc; }
+body.ed .post-content .blog-toc li {
+  counter-increment: toc;
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  margin: 0 !important;
+  padding: 12px 0 !important;
+  border-bottom: 1px solid var(--ed-rule);
+  font-family: var(--ed-serif);
+  font-size: 1.1rem;
+  line-height: 1.4;
+  color: var(--ed-ink);
+}
+body.ed .post-content .blog-toc li:last-child { border-bottom: 0; padding-bottom: 0 !important; }
+body.ed .post-content .blog-toc li::before {
+  content: "0" counter(toc);
+  flex: 0 0 auto;
+  min-width: 28px;
+  font-size: 1.05rem;
+  color: var(--ed-accent);
+}
+@media (max-width: 700px) {
+  body.ed .post-content .blog-toc { padding: 22px 20px !important; }
+  body.ed .post-content .blog-toc li { font-size: 1.02rem; gap: 12px; }
+}
+
+/* Product registry table: an older rule forced rows to 600px on phones and the table clipped them;
+   let the stacked-card layout from style.css work instead. */
+@media (max-width: 760px) {
+  body.ed .registry-row { min-width: 0; }
+  body.ed .registry-table { overflow: visible; }
+}
+
+/* Align Start Here / About / Contact / Training with the header and homepage grid (content edge at 90px on a 1280 screen) */
+body.ed .pp { max-width: 1096px; }
+
+/* Start Here details */
+body.ed .pp-head .pp-lead { margin-top: 18px; }
+body.ed .pp-intro-stack p { line-height: 1.75; margin: 0 0 1.1em; color: var(--ed-muted); }
+body.ed .pp-choose { margin: 56px 0 32px; font-family: var(--ed-serif); font-size: 1.5rem; line-height: 1.3; color: var(--ed-ink); }
+body.ed .start-here-grid { gap: 28px; }
+body.ed .start-here-outro { margin-top: 72px; }
+body.ed .pp-learn-card { margin-top: 56px; }
+
+/* ---------- Footer ---------- */
+body.ed .site-footer {
+  background: var(--ed-ink) !important;
+  color: #c9ccd3;
+  text-align: left !important;
+  padding: 56px max(32px, calc((100% - 1096px) / 2)) 40px !important;
+  margin: 0 !important;
+  border-top: 0 !important;
+}
+body.ed .site-footer .footer-links {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 28px 48px;
+  padding-bottom: 32px;
+  margin: 0 !important;
+  border-bottom: 1px solid rgba(255,255,255,.14);
+}
+body.ed .site-footer .footer-main,
+body.ed .site-footer .footer-legal { display: flex !important; flex-wrap: wrap; gap: 12px 28px; margin: 0 !important; justify-content: flex-start !important; }
+body.ed .site-footer .footer-main a { font-family: var(--ed-serif); font-size: 18px; color: #fff !important; }
+body.ed .site-footer .footer-legal a { font-size: 14px; color: #9aa0ab !important; }
+body.ed .site-footer a:hover { color: #ffb48f !important; text-decoration: underline; text-underline-offset: 4px; }
+body.ed .site-footer .footer-copy { margin: 24px 0 0 !important; font-size: 13px; color: #8b909c !important; text-align: left !important; }
+body.ed .site-footer a { padding: 0 !important; margin: 0 !important; }
+body.ed .start-here-outro p { color: var(--ed-muted); line-height: 1.8; }
+@media (max-width: 700px) {
+  body.ed .site-footer { padding: 44px 20px 32px !important; }
+  body.ed .site-footer .footer-main a { font-size: 17px; }
+}
+body.ed .pp-list li { padding: 12px 0 12px 26px; border-bottom-color: var(--ed-rule); font-size: 1rem; line-height: 1.55; }
+body.ed .pp-list li::before { background: var(--ed-accent); top: 1.15em; }
+body.ed .pp-note { border-radius: 12px; padding: 22px 24px; }
+body.ed .pp-btn, body.ed .pp .pp-btn { border-radius: 999px; }
+body.ed .reading-progress-bar { background: var(--ed-accent) !important; }
+body.ed .post-header { text-align: center; }
+body.ed .post-subtitle { text-align: center; line-height: 1.55 !important; margin-left: auto; margin-right: auto; }
+@media (max-width: 700px) {
+  body.ed .post-title { font-size: clamp(30px, 8.4vw, 38px); }
+  body.ed .post-subtitle { font-size: 1.05rem; }
+}
+body.ed .post-content { line-height: 1.75; }
+body.ed .post-content p, body.ed .post-content li { line-height: 1.75 !important; }
+@media (max-width: 700px) {
+  body.ed .post-content p, body.ed .post-content li { font-size: 17px; line-height: 1.7 !important; }
+}
+body.ed .post-header .post-subtitle { text-align: center !important; margin-left: auto !important; margin-right: auto !important; max-width: 640px; }
+body.ed .pp-tr-promise, body.ed .pp-training blockquote, body.ed .pp-tr-copy blockquote { border-left-color: var(--ed-accent) !important; }
+body.ed .pp-about .pp-quote { border-left-color: var(--ed-accent); }
+body.ed .pp-tr-talk { background: var(--ed-ink); border-radius: 16px; padding: 40px 44px; }
+body.ed .pp-tr-talk h2, body.ed .pp-tr-talk h3 { color: #fff !important; }
+body.ed .pp-tr-talk a:not(.pp-btn) { color: #ffb48f; }
+body.ed .pp-training .pp-tr-talk .pp-btn:hover { background: var(--ed-accent); }
+@media (max-width: 700px) { body.ed .pp-tr-talk { padding: 28px 22px; } }
+
+/* Contrast fixes found in the audit (text was under 3:1) */
+body.ed .post-meta, body.ed .post-meta .post-byline, body.ed .post-meta .post-meta-sep, body.ed .post-meta .reading-time, body.ed .post-meta time { color: var(--ed-soft) !important; }
+body.ed .post-meta .post-byline b, body.ed .post-meta .post-byline strong, body.ed .post-meta a { color: var(--ed-ink) !important; }
+body.ed .article-number { color: var(--ed-soft) !important; }
+body.ed .pp-tr-talk .pp-btn span, body.ed .pp-btn span { color: inherit !important; }
+
+/* ---------- 404 page ---------- */
+.ed-404 { max-width: 960px; text-align: left; }
+.ed-404 h1 { font-size: clamp(36px, 5vw, 56px); }
+.ed-404-links { display: grid; gap: 20px; margin-top: 48px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ed-404-card { display: flex; flex-direction: column; gap: 8px; padding: 28px; background: #fff; border: 1px solid var(--ed-rule); border-radius: 14px; text-decoration: none !important; color: var(--ed-ink) !important; transition: border-color .15s, transform .15s; }
+.ed-404-card:hover { border-color: var(--ed-accent); transform: translateY(-2px); }
+.ed-404-kicker { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ed-accent); }
+.ed-404-title { font-family: var(--ed-serif); font-size: 24px; line-height: 1.2; }
+.ed-404-text { font-size: 15px; line-height: 1.6; color: var(--ed-muted); }
+@media (max-width: 800px) { .ed-404-links { grid-template-columns: 1fr; } }
+
+/* ---------- Tap targets: at least 44px tall on touch screens ---------- */
+@media (max-width: 900px) {
+  body.ed .main-nav .logo, body.ed .main-nav .logo a { display: inline-flex; align-items: center; min-height: 44px; }
+  body.ed .ed-link { display: inline-flex; align-items: center; min-height: 44px; }
+  body.ed .ed-chip, body.ed a.tag, body.ed .post-tags a, body.ed .share-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
+  body.ed .aia-code__copy, body.ed .post-content button { min-height: 44px; min-width: 44px; }
+  body.ed .site-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+  body.ed .pp-alt, body.ed .pp .pp-alt { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (max-width: 900px) {
+  body.ed .post-byline a, body.ed .author-box-links a { display: inline-flex !important; align-items: center; min-height: 44px; }
+  body.ed .author-box-links { display: flex; flex-wrap: wrap; gap: 0 20px; }
+  body.ed .aia-code__copy { min-height: 44px !important; min-width: 44px !important; }
+}
+
+/* ---------- Minimum 12px text inside post components (generated from a measurement of all posts; SVG text excluded) ---------- */
+.aia-toolkit__header span,
+.aia-toolkit__eyebrow,
+.aia-architecture__caption,
+.aia-pbi-mockup__app span,
+.aia-pbi-mockup__subtitle,
+.aia-pbi-mockup__slicer span,
+.aia-pbi-mockup__matrix th,
+.aia-pbi-mockup__region td,
+.aia-pbi-mockup__expand,
+.aia-pbi-mockup__customer td,
+.aia-pbi-mockup__visual-footer,
+.aia-pbi-mockup__recording,
+.aia-pbi-mockup__timing-header span,
+.aia-pbi-mockup__visual-name strong,
+.aia-pbi-mockup__timing-label span,
+.aia-pbi-mockup__timing-label strong,
+.aia-pbi-mockup__copy span,
+.aia-pbi-mockup__tab,
+.aia-pbi-mockup__status,
+.aia-pbi-mockup__caption,
+.aia-model-context__header span,
+.aia-model-context__stat span,
+.aia-model-context__section-title,
+.aia-model-context__eligibility-title span,
+.aia-assignment__number,
+.aia-assignment__mode,
+.aia-assignment__prompt-label span,
+.aia-assignment__context-label span,
+.aia-assignment__context-value,
+.aia-code__language,
+.aia-code__filename,
+.aia-code__copy-label,
+.aia-server-timings__filename,
+.aia-server-timings__tab,
+.aia-server-timings__label,
+.aia-server-timings__value span,
+.aia-server-timings__bar-fe span,
+.aia-server-timings__legend-item span,
+.aia-server-timings__detail span,
+.aia-server-timings__status-item span,
+.aia-server-timings__status-item,
+.aia-server-timings__caption,
+.aia-diagnostic-trace__title,
+.aia-diagnostic-trace__unit,
+.aia-diagnostic-trace__footer span,
+.aia-diagnostic-trace__footer strong,
+.aia-diagnostic-trace__caption,
+.aia-ranking-scenario__header span,
+.aia-ranking-scenario__groups th,
+.aia-ranking-scenario__columns th,
+.aia-ranking-scenario__caption,
+.aia-regression-validation__title,
+.aia-regression-validation__table th,
+.aia-regression-validation__pass,
+.aia-regression-validation__summary-label,
+.aia-regression-validation__results span,
+.aia-regression-validation__caption,
+.aia-performance-comparison__title,
+.aia-performance-comparison__label,
+.aia-performance-comparison__bar-label,
+.aia-performance-comparison__segment span,
+.aia-performance-comparison__legend-item,
+.aia-performance-comparison__table th,
+.aia-performance-comparison__caption,
+.aia-acceptance-summary__title,
+.aia-acceptance-summary__status span,
+.aia-acceptance-summary__caption,
+.aia-target-report__application,
+.aia-target-report__filename,
+.aia-target-report__stage-label,
+.aia-target-report__stage-context,
+.aia-target-report__filter,
+.aia-target-report__kpi-label,
+.aia-target-report__classification span,
+.aia-target-report__chart-title,
+.aia-target-report__legend span,
+.aia-target-report__binding,
+.aia-target-report__model-target,
+.aia-target-report__model-dependencies span,
+.aia-target-report__footer span,
+.aia-target-report__caption,
+.aia-business-context__header span,
+.aia-business-context__requirement-title span,
+.aia-assignment__mode span,
+.aia-assignment__prompt-label,
+.aia-assignment__context-label,
+.aia-dependency-map__heading-label,
+.aia-dependency-map__total,
+.aia-dependency-map__origin-description,
+.aia-dependency-map__layer-header span,
+.aia-dependency-map__measure,
+.aia-dependency-map__reference span,
+.aia-dependency-map__reference-count,
+.aia-dependency-map__shared-label span,
+.aia-dependency-map__impact span,
+.aia-dependency-map__caption,
+.aia-implementation-map__heading span,
+.aia-implementation-map__header-description,
+.aia-implementation-map__binding-label,
+.aia-implementation-map__binding-value,
+.aia-implementation-map__preserved-list span,
+.aia-implementation-map__tooltip-heading span,
+.aia-implementation-map__tooltip span,
+.aia-implementation-map__caption,
+.aia-tooltip-validation__application,
+.aia-tooltip-validation__filename,
+.aia-tooltip-validation__stage-label,
+.aia-tooltip-validation__stage-context,
+.aia-tooltip-validation__panel-title span,
+.aia-tooltip-validation__panel-subtitle,
+.aia-tooltip-validation__kpi-label,
+.aia-tooltip-validation__classification,
+.tv-chart-title,
+.tv-tooltip-title,
+.tv-tooltip-label,
+.tv-tooltip-value,
+.tv-tooltip-target,
+.tv-positive,
+.tv-legend,
+.aia-tooltip-validation__result-title,
+.aia-tooltip-validation__result-description,
+.tv-negative,
+.aia-tooltip-validation__footer-label span,
+.aia-tooltip-validation__footer-values,
+.aia-tooltip-validation__caption,
+.aia-regression-comparison__heading span,
+.aia-regression-comparison__table th,
+.aia-regression-comparison__status,
+.aia-regression-comparison__summary,
+.aia-regression-comparison__caption,
+.aia-implementation-signoff__heading span,
+.aia-implementation-signoff__metric-label,
+.aia-implementation-signoff__metric-unit,
+.aia-implementation-signoff__metric-description,
+.aia-implementation-signoff__criterion,
+.aia-implementation-signoff__outcome span,
+.aia-implementation-signoff__caption,
+.aia-review-config__identity span,
+.aia-review-config__assignment span,
+.aia-automation-setup__assignment,
+.aia-automation-setup__mode span,
+.aia-automation-setup__endpoint-label,
+.aia-automation-setup__label,
+.aia-repository-explorer__context span,
+.aia-repository-explorer__filename,
+.aia-repository-explorer__role,
+.aia-repository-explorer__caption,
+.aia-automation-workflow__title span,
+.aia-automation-workflow__platform span,
+.aia-automation-workflow__caption,
+.aia-review-instructions__heading span,
+.aia-review-instructions__path,
+.aia-review-instructions__filename,
+.aia-review-instructions__boundary-label,
+.aia-review-instructions__boundary-text,
+.aia-review-instructions__caption,
+.aia-definition-comparison__heading span,
+.aia-definition-comparison__measure,
+.aia-definition-comparison__source span,
+.aia-definition-comparison__finding span,
+.aia-definition-comparison__finding strong,
+.aia-pr-review__repository-name,
+.aia-pr-review__separator,
+.aia-pr-review__location,
+.aia-pr-review__status span,
+.aia-pr-review__branch,
+.aia-pr-review__tab,
+.aia-pr-review__author,
+.aia-pr-review__bot,
+.aia-pr-review__commented,
+.aia-pr-review__finding-count,
+.aia-pr-review__finding-meta span,
+.aia-pr-review__diff-label,
+.aia-pr-review__action span,
+.aia-pr-review__action strong,
+.aia-pr-review__evidence span,
+.aia-pr-review__caption,
+.aia-automation-validation__heading span,
+.aia-automation-validation__summary,
+.aia-automation-validation__table th,
+.aia-automation-validation__pass,
+.aia-automation-validation__caption,
+.aia-review-timeline__heading span,
+.aia-review-timeline__context,
+.aia-review-timeline__identity span,
+.aia-review-timeline__header-label,
+.aia-review-timeline__status,
+.aia-review-timeline__description,
+.aia-review-timeline__trigger,
+.aia-review-timeline__resolution span,
+.aia-review-timeline__manual-effort,
+.aia-review-timeline__caption,
+.aia-operating-profile__heading span,
+.aia-operating-profile__assignment,
+.aia-operating-profile__group-label,
+.aia-operating-profile__unit,
+.aia-operating-profile__metric-label,
+.aia-operating-profile__outcomes-heading span,
+.aia-operating-profile__outcome-label,
+.aia-operating-profile__outcome-value,
+.aia-operating-profile__footer-label,
+.aia-operating-profile__caption,
+.aia-context-architecture__heading span,
+.ca-discovery-description,
+.ca-source-title,
+.ca-section-label,
+.ca-retrieval-text,
+.aia-context-architecture__caption,
+.aia-context-ownership__heading span,
+.aia-context-ownership__identity span,
+.aia-context-ownership__scope,
+.aia-context-ownership__project-name span,
+.aia-context-ownership__claude-file,
+.aia-context-ownership__asset span,
+.co-reference-label,
+.aia-context-ownership__caption,
+.aia-reusable-assets__heading span,
+.ra-heading-assignment,
+.ra-heading-assets,
+.ra-heading-future,
+.ra-assignment-number,
+.ra-assignment-title,
+.ra-assets-text,
+.ra-future-text,
+.aia-reusable-assets__caption,
+.aia-implementation-table th,
+.aia-question-panel__label,
+.aia-thinking-shift__header,
+.aia-thinking-shift__label,
+.aia-context-paths__eyebrow,
+.aia-ai-prompt__identity,
+.aia-ai-prompt__status,
+.aia-ai-prompt__context,
+.aia-ai-prompt__context span,
+.aia-ai-prompt__copy span,
+.aia-ai-prompt__copy-label,
+.aia-refactor-compact__label span,
+.aia-test-decision__label,
+.aia-requirements-table th,
+.aia-reuse-matrix__header,
+.aia-refactor-register th,
+.aia-validation-table__header,
+.aia-validation-table th,
+.aia-validation-verdict__rail span,
+.aia-validation-verdict__label,
+.aia-maintenance-readiness__header span,
+.aia-maintenance-readiness__number,
+.aia-maintenance-point__label,
+.aia-release-verdict__header span,
+.aia-release-verdict th,
+.aia-release-verdict__status,
+.aia-final-thought__label,
+.aia-implementation-heading__eyebrow,
+.aia-assessment-strip__identity span,
+.aia-comparison-table__eyebrow,
+.aia-comparison-table__context,
+.aia-next-challenge__label,
+.aia-next-challenge__topic,
+.aia-test-heading__eyebrow span,
+.aia-approach-heading__eyebrow,
+.aia-test-finding__icon,
+.aia-test-finding__label,
+.aia-margin-strip__label,
+.aia-margin-strip__detail,
+.exception-mini__text span,
+.exception-mini__result,
+.ac-architecture__copy span,
+.aia-schema__subtitle,
+.aia-schema__table th,
+.aia-schema__table code,
+.aia-schema__slash,
+.aia-watchpoint__content p,
+.aia-canvas__heading span,
+.aia-canvas__filters span,
+.aia-canvas__record-bottom span,
+.aia-canvas__state,
+.aia-canvas__eyebrow,
+.aia-canvas__field span,
+.aia-canvas__field strong,
+.aia-canvas__values span,
+.aia-canvas__hint,
+.aia-canvas__button,
+.aia-investigation-v2__eyebrow,
+.aia-investigation-v2__saved,
+.aia-investigation-v2__subtitle,
+.aia-investigation-v2__status,
+.aia-investigation-v2__label,
+.aia-investigation-v2__note p,
+.aia-investigation-v2__action-cell strong,
+.aia-investigation-v2__review-cell strong,
+.aia-investigation-v2__footer span,
+.aia-urlbridge__label,
+.aia-urlbridge__value strong,
+.aia-urlbridge__negative,
+.aia-urlbridge__link span,
+.aia-urlbridge__value,
+.aia-urlbridge__positive,
+.aia-launchcheck__eyebrow,
+.aia-launchcheck__tick,
+.aia-launchcheck__copy strong,
+.aia-launchcheck__copy span,
+.aia-launchcheck__copy code,
+.aia-history-strip__eyebrow,
+.aia-history-strip__source,
+.aia-history-strip__takeaway span,
+.aia-history-strip__takeaway strong,
+.aia-investigation-loop__number,
+.aia-investigation-loop__copy strong,
+.aia-investigation-loop__copy span,
+.aia-investigation-loop__principle span,
+.aia-investigation-loop__principle strong,
+.aia-decision-v2__header strong,
+.aia-decision-v2__header span,
+.aia-decision-v2__header code,
+.aia-decision-v2__scenario,
+.aia-decision-v2__decision span,
+.aia-scorecard__label,
+.aia-scorecard__detail,
+.aia-fit3__header strong,
+.aia-fit3__header span,
+.aia-fit3__sub,
+.aia-fit3__description,
+.aia-fit3__reuse-copy strong,
+.aia-fit3__reuse-copy span,
+.aia-fit3__reuse-end span,
+.aia-fd-subtitle,
+.aia-fd-question-title,
+.aia-fd-input,
+.aia-fd-context-title,
+.aia-fd-chip,
+.aia-fd-note,
+.aia-fd-button,
+.rr3-intro span,
+.rr3-marker,
+.rr3-eyebrow,
+.rr3-copy small,
+.rc2-label span,
+.rc2-label strong,
+.rc2-message,
+.cv2-label span,
+.cv2-value small,
+.cv2-payoff span,
+.v1-loop-head small,
+.v1-index,
+.v1-label,
+.v1-stop-content strong,
+.v1-registry-fields span,
+.v1-feedback span,
+.v1-record code,
+.v1-record span,
+.v1-checks span,
+.v1-checks b,
+.v1-outcome span,
+.v1-loop-result span,
+.v1-loop-result strong,
+.maintenance-principle__label,
+.investigation-brief__eyebrow,
+.investigation-brief__category,
+.investigation-brief__footer span,
+.investigation-brief__footer strong,
+.portfolio-decision-label,
+.implementation-overview__number,
+.implementation-trap__badge,
+.implementation-trap__label,
+.implementation-takeaway__eyebrow span,
+.implementation-takeaway__footer,
+.ownership-map__hint,
+.ownership-transition__step,
+.intake-framework__eyebrow,
+.intake-framework__labels span,
+.intake-framework__number,
+.intake-framework__action,
+.request-translation__label,
+.measurement-framework__eyebrow,
+.measurement-framework__code,
+.measurement-framework__label,
+.ap-eyebrow,
+.ap-node-type,
+.ap-node small,
+.ap-product-label,
+.ap-product p,
+.registry-eyebrow,
+.registry-status,
+.registry-meta span,
+.registry-divider span,
+.mapping-pill,
+.registry-note strong,
+.registry-note span,
+.consumption-table__name code,
+.consumption-table__count,
+.consumption-table__grid span,
+.consumption-table__grid code,
+.consumption-channel,
+.consumption-table__grid strong,
+.consumption-table__footer span,
+.consumption-table__footer strong,
+.consumption-note-label,
+.consumption-note-tags span,
+.adoption-portfolio__header span,
+.adoption-question-shift__old span,
+.adoption-question-shift__arrow,
+.adoption-question-shift__new span,
+.maintenance-shift__from span,
+.maintenance-shift__to span,
+.exception-signal span,
+.maintenance-principle p,
+.tomorrow-plan__number,
+.tomorrow-plan__content p,
+.adoption-scale-flow__step,
+.adoption-scale-flow__connector span,
+.context-path__label,
+.context-path__number,
+.ai-trace__header span,
+.ai-trace__status,
+.ai-trace__dot,
+.ai-trace__detail,
+.context-quality__sources span,
+.context-quality__sources small,
+.context-quality__filter-label,
+.context-quality__checks span,
+.context-quality__result span,
+.context-quality__result small,
+.replay-strip__heading,
+.replay-strip__item small,
+.handover-check__title span,
+.handover-check__table span,
+.handover-check__number,
+.kpi-release-strip__number,
+.kpi-release-strip__item small,
+.kpi-release-strip__item em,
+.kpi-code-example__header span,
+.kpi-code-example__header small,
+.kpi-context-label { font-size: 12px !important; }
+
+/* Routing-rule strip (feedback-loop post): stack on phones instead of squeezing five items into one row */
+@media (max-width: 700px) {
+  body.ed .routing-rule-v3 { flex-direction: column !important; align-items: stretch !important; height: auto !important; }
+  body.ed .routing-rule-v3 > * { width: 100% !important; max-width: none !important; flex: 0 0 auto !important; }
+  body.ed .routing-rule-v3 .rr3-connector { transform: rotate(90deg); text-align: center; width: auto !important; align-self: center; }
+}

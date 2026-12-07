@@ -25,6 +25,14 @@ Easy peasy!!!! in such a case default does the job but what if we don't want a s
 
 ![Aggregation menu on the Profit field in the Build visual pane, with Sum ticked and options such as Average, Minimum and Don't summarize](/assets/images/implicit-vs-explicit-measures-power-bi/step-2.png)
 
+## Where does the sigma come from?
+
+The sigma is not a measure that someone wrote. It is a property of the column. When Power BI loads a column with numbers, it sets a default summarization on it, which is usually Sum. You can see it if you select the column in the Data view and look under Column tools at "Summarize by". If you change that to "Don't summarize", the sigma disappears.
+
+This is also why the sigma sometimes shows up where you do not want it. A zip code or an order ID is a number too, so Power BI treats it like profit and puts a sigma in front of it. Summing zip codes makes no sense, but Power BI cannot know that, so the default needs a human to check.
+
+When you drag such a column into a visual, Power BI builds the calculation for you in the background. You never see the DAX and you never name it. That is what makes it implicit.
+
 ## Why implicit measures cause trouble
 
 It is quite easy to use implicit measures, but according to Power BI best practices you should try to avoid them. The reasons are practical, not about speed:
@@ -49,6 +57,14 @@ Total Profit = SUM ( SampleSuperstore[Profit] )
 ```
 
 The same measure can now be reused in other measures, for example `Profit Margin = DIVIDE ( [Total Profit], [Total Sales] )`. [How to create DAX?](/posts/7-commonly-used-dax-expressions-power-bi/)
+
+## One more reason, calculation groups
+
+If you plan to use calculation groups, this matters even more. A calculation group works on explicit measures, so Power BI asks you to discourage implicit measures in the model before you can create one. In other words, if your model is full of sigma columns that people drag into visuals, it will be difficult to add a calculation group later.
+
+## A simple habit to follow
+
+When you build a new model, go through the numeric columns once. For every column that people should aggregate, create an explicit measure and hide the original column. For every column that should never be summed, like an ID or a zip code, set it to "Don't summarize". It takes a few minutes, and it saves a lot of confusion later when two people read the same field differently.
 
 ## Which should you use?
 

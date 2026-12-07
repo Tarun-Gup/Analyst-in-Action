@@ -26,6 +26,12 @@ TABLE Sales =
 
 ```
 
+## Why the first measure looks wrong
+
+To understand why we need more than one version, we need to remember that every number in a visual is calculated inside a filter context. In a matrix, each row adds a filter for its own sub category. When we write a condition like SubCategory = "Tables" inside CALCULATE, DAX does not add it to the row's filter. It replaces the filter that is already on that column. So every row shows the sales for Tables, no matter which sub category the row is for.
+
+This is what we want to avoid. We want Tables to show its own sales and every other row to stay blank. The three versions below are three ways to get there. For a simpler comparison of the same functions, our post on [FILTER vs KEEPFILTERS](/posts/filter-vs-keepfilters-dax-power-bi/) is a good companion.
+
 ## Three ways to write the same measure
 
 The most common and basic approach will be this. Looking at the matrix it gives the sales amount of tables as the total sales for "Furniture". If we use this in a table or matrix results can be perplexing for the user. Considering the total it does make sense. But we want every sub-category to get their respective sales or show blank.
@@ -75,6 +81,12 @@ CALCULATE (
 
 ```
 
+## What KEEPFILTERS changes
+
+KEEPFILTERS does not make the filter faster by itself. It changes how the new filter is combined with the old one. Instead of replacing the existing filter on the column, it keeps it and applies yours on top. In our matrix, the Chairs row keeps its own filter and we add "Tables" on top. No row is both Chairs and Tables, so the result is blank. The Tables row stays as Tables and shows its sales.
+
+The speed benefit that we see later comes from the fact that the engine does less work, not from a trick in the function.
+
 ## Comparing performance in DAX Studio
 
 Now we are clear with the DAX let's take a look at the performance of every DAX in DAX Studio. BTS time!! To do so I have connected my Power BI report to DAX Studio and defined the measures there. How to do it? Just right-click on the specific measure and you will get an option to define your measure. We will be publishing a detailed blog on how to use DAX Studio soon.
@@ -95,4 +107,6 @@ The number of queries is still the same but the number of rows gets reduced whic
 
 The number of queries is reduced to 1. When comparing the three, `KEEPFILTERS` turned out to be the most efficient in this test, but this is one model and one measure, so treat the result as an example and not a rule. Always check the performance of your own DAX in DAX Studio. As a BI developer you should be aware of how your DAX performs, and there is no hard rule to use `KEEPFILTERS` every time. It depends on the use case.
 
+## How to decide
 
+When you write a measure with a filter, ask what should happen when the report already has a filter on the same column. If your new filter should override it, the simple condition is fine. If it should narrow down the current selection, use KEEPFILTERS. And if you need more complex logic, FILTER with VALUES is a good option. Whichever you pick, test it in a matrix and with a slicer, as we did here, and not only in a card.

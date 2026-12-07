@@ -77,6 +77,47 @@ The formula is shorter and easier to read, and each part is calculated only once
 
 > **Pro tip:** A variable is evaluated once, in the filter context where it is defined, and it keeps that value everywhere you use it inside the same expression. A later `CALCULATE` inside the same formula does not change it. Because it is evaluated only once, a variable can also make a formula faster when the same calculation is used more than once.
 
+## A variable keeps the value from where it was defined
+
+This is the idea that confuses most people at first, so let's see it with an example. Say we have the sub-categories in a table and we want to know how much each one contributes to its category.
+
+```DAX
+
+Share of Category =
+VAR CurrentSales = [Overall Sales]
+VAR CategorySales =
+    CALCULATE ( [Overall Sales], ALLEXCEPT ( SampleSuperstore, SampleSuperstore[Category] ) )
+RETURN
+    DIVIDE ( CurrentSales, CategorySales )
+
+```
+
+CurrentSales is calculated first, in the filter context of the row, so for the Chairs row it holds the sales of Chairs. Then CategorySales uses CALCULATE to change the filter context and look at the whole category. That change only affects CategorySales. CurrentSales has already been calculated, and it does not change. Without variables you would have to be careful about which part of the formula is inside CALCULATE and which is not.
+
+## Use a variable to debug a measure
+
+When a long measure gives a strange number, you do not have to guess which part is wrong. Change the line after RETURN to one of your variables, like this.
+
+```DAX
+
+Share of Category =
+VAR CurrentSales = [Overall Sales]
+VAR CategorySales =
+    CALCULATE ( [Overall Sales], ALLEXCEPT ( SampleSuperstore, SampleSuperstore[Category] ) )
+RETURN
+    CategorySales
+
+```
+
+Now the visual shows only CategorySales, and you can check it by itself. Do the same for the other variables, and once every piece looks right, put the final formula back.
+
+## A few rules to remember
+
+- **Order matters:** a variable can only use the variables that are defined above it, never the ones below.
+- **No changing later:** you cannot assign a new value to a variable. If you need a different value, create another variable.
+- **Only inside the measure:** a variable exists only inside the formula where you created it. To reuse a calculation across measures, create a measure.
+- **Clear names:** avoid names that look like a column or a measure, because they make the formula difficult to read.
+
 ## Final thoughts
 
 Using `VAR` is usually beneficial because it removes repeated work and makes formulas easier to read, but you have to choose clear names for your variables, since descriptive names are what make a long formula understandable later.

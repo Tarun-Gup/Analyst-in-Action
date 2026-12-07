@@ -14,6 +14,10 @@ tags:
 
 Let's discuss another problem of the week. As a Power BI user, there are times when you want to combine queries. What are the ways to do so? In most cases, you can attain it by using either append or merge and both serve different purposes. Let's understand what do these terms mean in Power BI and how they are functionally different from each other. 
 
+## A simple way to remember the difference
+
+Think of two tables lying on your desk. Merge puts them side by side and adds columns, so you need something that links the rows, like an Order ID. Append puts one under the other and adds rows, so you need the columns to be the same. If you have used Excel or SQL, merge is close to a VLOOKUP or a join, and append is close to a UNION.
+
 ## Merge queries: add columns
 
 It is quite common to get data from various sources and you need to combine those data depending on a particular column which is common in both tables so that you can add extra information or column to your big table. In such cases, we use merge queries. How to perform merge queries? For instance, I am considering Sample Superstore data and we will merge the returns table to the order table. You will find both merge and append in the home tab in extreme right in the power query editor.
@@ -45,4 +49,21 @@ Append 1 is the primary table which contains customer information from 2017 and 
 
 ![Appended table of customers A to F with order years 2017 and 2018, produced by Table.Combine](/assets/images/append-vs-merge-power-bi/step-7.png)
 
+## Join kinds in simple words
 
+The join kind in the merge pop-up decides which rows survive. These are the ones you will use most.
+
+- **Left outer:** keep every row from the first table and bring matching data from the second. Rows without a match get null. This is what we used for Orders and Returns.
+- **Inner:** keep only the rows that have a match in both tables.
+- **Full outer:** keep everything from both tables.
+- **Left anti:** keep only the rows of the first table that have no match in the second. It is useful when you want to find what is missing, for example orders without any customer record.
+
+## Check these after merging or appending
+
+- **Row count:** after a left outer merge your table should have the same number of rows as before. If it grew, the second table has duplicate keys, and each duplicate creates one more row.
+- **Matching values:** a merge matches exactly, so a trailing space or a different letter case can break the match, and the data types of both columns need to be the same. If you see nulls where you expect data, check this first.
+- **Column names in append:** append matches columns by name, so Sales and sales are not the same column. You will end up with two columns and plenty of nulls.
+
+## Do you even need to merge?
+
+Merge is not always the right tool. If you only want to filter or group the orders by something in the returns table, you can keep the two tables separate and connect them with a relationship in the model. That keeps your tables smaller and usually performs better than one big flat table. Merge when you really need the extra columns in the same table.

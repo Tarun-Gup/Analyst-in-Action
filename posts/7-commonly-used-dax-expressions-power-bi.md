@@ -100,3 +100,39 @@ SWITCH (
 ## Using SWITCH for conditional colours
 
 If you only apply the ship mode color measure then you won't get different colors for different ship modes. To get that you need to do conditional formatting based on the field value which is ship mode color. There can be more DAX expressions that can be used often but all the above-mentioned DAX is heavily used by me. 
+
+## Why do the X functions exist?
+
+SUM works on one column. It adds up everything in that column, and that is all it can do. If you need to calculate something for every row first, and then add the results, you need SUMX. It goes through the table one row at a time, calculates the expression for each row, and then adds all the answers. Our cost measure does exactly that, for every row it takes the sales and subtracts the profit.
+
+The same idea applies to the other X functions. AVERAGEX calculates for each row (or each value in a list) and then takes the average of the answers. Here is a case where plain SUM would not work. If a table had a Quantity column and a Unit Price column, the revenue is not the sum of one column times the sum of the other, it is the quantity times the price of each row, added up.
+
+```DAX
+
+Revenue =
+SUMX ( Orders, Orders[Quantity] * Orders[Unit Price] )
+
+```
+
+The Superstore data does not have these two columns, so this is only to show the idea. The rule to remember is that if the calculation needs to happen row by row, use the X version.
+
+## A shorter way to write Binder Sales
+
+We wrote Binder Sales with FILTER on the whole table, and that works. When the condition is simple, you can also put it directly inside CALCULATE.
+
+```DAX
+
+Binder Sales =
+CALCULATE ( [Sum of Sales], Orders[SubCategory] = "Binders" )
+
+```
+
+Both give the same result here. The second one is shorter, and it filters only the sub-category column and not the full table, so it is also easier for Power BI to calculate. Use FILTER when your condition needs more than one column or a measure.
+
+## Where to go next
+
+Once these seven feel comfortable, the next things worth learning are how filters change inside CALCULATE and how variables keep your formulas clean. These posts cover that:
+
+- [FILTER vs KEEPFILTERS in DAX](/posts/filter-vs-keepfilters-dax-power-bi/)
+- [ALL vs ALLSELECTED vs ALLEXCEPT](/posts/all-vs-allselected-vs-allexcept-dax-power-bi/)
+- [Using variables in DAX](/posts/using-variables-dax-power-bi/)

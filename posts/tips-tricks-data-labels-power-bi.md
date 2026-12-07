@@ -60,6 +60,12 @@ It's very basic and does the job so first disable the data labels from the forma
 
 Once you put these measures in the Y axis then you can format it. The most basic thing is to change the color. Generally, I put red for minimum and green for maximum. You can adjust it according to your needs. You can find it under colors in the formatting pane. 
 
+## Why does this trick work?
+
+Power BI shows a data label for every point that has a value, and it shows nothing for a point that is blank. The two measures use that idea. For each point on the line, the measure checks whether the discount of that point is equal to the highest (or lowest) discount of the whole period. If it is, it returns the value. If not, it returns BLANK, so there is nothing to label.
+
+ALLSELECTED is the part that makes the comparison possible. Each point on the line only sees its own date, so it cannot know whether it is the highest one. ALLSELECTED brings back all the dates that are currently in the visual, including the filter from the slicer, and MAXX or MINX then picks the extreme value from that list. So if the user changes the city or the date range, the labels move to the new highest and lowest points automatically.
+
 ## Apply the settings
 
 So back to the data labels enable it and you have to look for Apply settings to. Under that, you can see three options- Discount, Max Discount, and Min Discount. Select the Discount and disable the toggle to show data labels. Then select the Max discount and enable the toggle for data labels. You have to do the same for the Min discount.
@@ -68,3 +74,24 @@ So back to the data labels enable it and you have to look for Apply settings to.
 
 Once you do that you can see the desired results. Only labels for the min and max discount are there on the line graph. Such tricks give an extra edge and add a level of detail to your visuals. For more tips and tricks do follow us.
 
+## Label the latest value too
+
+Another label that many people like is the most recent point, because it tells the reader where the trend ended. The idea is exactly the same, we only change the condition.
+
+```DAX
+
+Latest Discount =
+VAR LastDate =
+    MAXX ( ALLSELECTED ( SampleSuperstore[OrderDate] ), SampleSuperstore[OrderDate] )
+RETURN
+    IF ( MAX ( SampleSuperstore[OrderDate] ) = LastDate, [Discount%], BLANK () )
+
+```
+
+Add it to the Y axis, and in the Apply settings to list switch on the data labels for it, like we did for the other two.
+
+## Things to watch out for
+
+- **Ties:** if the same highest value appears on two dates, both points will get a label. That is correct, but it can surprise you.
+- **Fewer labels is the goal:** if a chart still looks crowded after this, the answer is usually to leave the labels out and let the axis and the tooltip do the work.
+- **Same format:** set the number format of the new measures to the same as Discount %, otherwise the labels on the line will not match.

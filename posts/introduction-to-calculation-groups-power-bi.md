@@ -16,6 +16,12 @@ tags:
 
 Let's consider a scenario where you have 10 fields and the request is to create all-the-time intelligence measures such as MTD, 3M, QTD, and YTD. So as a BI developer in total, you need 40 measures. What??? A long list of measures doesn't look good to me. So can we avoid it? Absolutely yes we can avoid it using calculation groups.
 
+## What is a calculation group?
+
+A calculation group is a table in your model that holds a list of calculation items. Each item is not a number, it is a piece of DAX logic that changes how a measure is calculated. When a user selects an item, for example from a slicer, the logic is applied to whatever measure is in the visual.
+
+The key to understand this is the function SELECTEDMEASURE(). It is a placeholder that means "the measure that is being calculated right now". So the item itself does not need to know whether it is working with sales, profit or quantity. It just wraps that measure in a time intelligence function, and the result changes depending on the measure in the visual.
+
 ## Create a calculation group
 
 How does calculation group? It is actually available in an external tool called "Tabular Editor". You can download it from [here](https://tabulareditor.com/downloads). Let's get our hands dirty. I am creating a table with Category and Total Sales. From time intelligence I need MTD and YTD. You can do it with simple measures but let's try calculation groups.
@@ -53,6 +59,21 @@ Let's take a look at how you can use the calculation group in the dashboard. I h
 ![Report page with a Total Sales MTD card of 90,474.60, a YTD card, a category table and an MTD and YTD slicer](/assets/images/introduction-to-calculation-groups-power-bi/step-2.png)
 
 The value in the card is calculated via DAX in Power BI and the value in the table is calculated via the calculation group. The calculation group does work but what if I need to format it using a specific expression. It can be done in Tabular Editor too. We will cover this in future blogs. 
+
+## What happens when two things apply at the same time
+
+If you use a calculation group in a visual, the item is applied on top of the measure. This is easy to follow with one item, but it gets tricky when your report has more than one calculation group, or when a measure already has its own time logic inside. In that case the order of the calculation groups matters, and it is set with a property called precedence. If you see a number that you cannot explain, this is the first place I would look.
+
+Also remember that a calculation group changes the result of every measure that is used with it. If you have a ratio or a percentage in the same visual, you need to check that applying MTD or YTD makes sense for it, and if it does not, handle it separately.
+
+## What you should check before using it
+
+- The measures must be explicit. Implicit measures, the ones created by dragging a column into a visual, will not be changed by a calculation group.
+- You need a proper date table that is marked as a date table, because the time intelligence functions rely on it.
+- The slicer or the field that uses the group should allow one selection at a time, unless you know how the items behave when more than one is selected.
+- Test the numbers against a measure you wrote by hand, as we did in the example above, before you trust them.
+
+Once these are in place, calculation groups can save a lot of time, and they are one of the cleanest ways to keep a model small when the same logic is needed everywhere.
 
 ## When to use calculation groups
 

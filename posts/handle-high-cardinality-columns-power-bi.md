@@ -18,6 +18,12 @@ Do note that this is different from the number of rows. A column with a million 
 
 Want to learn more about cardinality here is a [great article from Arno](https://www.linkedin.com/pulse/learning-power-bi-identify-cardinality-levels-columns-arno-wakfer-/). If you have a background in data analysis then the term cardinality may not be alien for you. When we talk about optimising the data model then it is always advised to reduce the cardinality as more the unique values available in a particular column  more it will take the memory and impacts the performance.
 
+## Why does cardinality cost memory?
+
+Power BI stores your data in a column-based engine called VertiPaq. Instead of storing every value as it is, it builds a dictionary of the distinct values in a column and then stores a small reference to that dictionary for each row. When a column has few distinct values, the dictionary is tiny and the references compress very well. When a column has many distinct values, the dictionary becomes large, and the compression is much weaker. That is why two columns with the same number of rows can have very different sizes.
+
+This is also why the number of rows is not the main problem. A table with many rows and low cardinality columns can be small, while a table with fewer rows and a few very unique columns can be heavy.
+
 ## Step 1: remove unused columns
 
 In this article, we will focus on a few easy steps to reduce the cardinality of the data model. The very fundamental and the simplest step will be to only include the fields that are necessary and identify the ones which are not used at all in the report. Discard them it will give your report a slight boost.
@@ -52,4 +58,16 @@ Lastly, try to limit the use of calculated columns in your reports. Let's take a
 
 Whhaattt!! Suddenly you can see Cost on top of the metrics, which is not good for your data model. If you take a close look at the cardinality column for Cost, it is the highest, and a column like that takes more memory and can slow down the model. Now imagine if you have 10-20 of those calculated columns. Where possible, calculate such values upstream (in the source or in Power Query) or use a measure instead, and keep calculated columns for cases where you really need a stored column.
 
+## Not every column can be removed
 
+Some high cardinality columns are there for a reason. A key that you use in a relationship has to stay, even if it has a lot of distinct values. The question to ask is whether the column is needed in the model, and not whether it is unique. An ID that is only used to join two tables in Power Query can be removed before loading. An ID that you show in a table visual so that people can look up an order may need to stay.
+
+## More ways to reduce cardinality
+
+If a column has to stay, there are still a few things you can try:
+
+- Reduce the precision. If a decimal column has many digits after the point but your report only shows two, rounding it in Power Query gives the column far fewer distinct values.
+- Split long text. If a column holds a combined value, like a code with several parts, splitting it into separate columns can make each part more repetitive and compress better.
+- Move columns to the right table. A description that repeats for every row in a fact table belongs in a dimension, where it is stored once per item.
+
+After each change, go back to DAX Studio and look at the metrics again. This is how you confirm that the change helped, instead of guessing.

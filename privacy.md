@@ -1,5 +1,5 @@
 ---
-layout: base.njk
+layout: page.njk
 title: Privacy Policy | Analyst in Action
 permalink: /privacy/
 description: How Analyst in Action collects, uses and protects personal data, including analytics, newsletter, comments and advertising.

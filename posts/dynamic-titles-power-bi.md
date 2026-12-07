@@ -27,6 +27,12 @@ Selected City =
 
 The DAX is quite simple in this case if we consider the selected value first we need to specify the column name and then we need to specify the alternate result if nothing is selected in the slicer.
 
+## What does SELECTEDVALUE actually do?
+
+SELECTEDVALUE returns a value only when exactly one value is left in the filter context. If you select Atlanta in the slicer, the city column has one value, so you get Atlanta. If nothing is selected, the column still has all the cities, and if you select three cities it has three. In both cases there is no single value, so SELECTEDVALUE returns the alternate result we typed, which is "US" here. That is also why the first measure breaks as soon as someone picks more than one city, and why we need the second measure later.
+
+A title is just text that comes from a measure. Because the measure is calculated for that visual, it reacts to whatever is filtering the visual, which includes slicers and also clicks on other visuals on the page.
+
 ## Apply it to the visual title
 
 Go to the formatting pane on the right and in the title section of the visual, you can see the conditional formatting. It will take you to a pop-up as mentioned below.
@@ -63,3 +69,31 @@ We can do the same using quick measures for that create a quick measure and in t
 
 It will create a measure and we need to put it in the field in the conditional formatting of the title. Isn't interesting?? You can use dynamic titles to take your reports to next level.
 
+## A title that stays readable
+
+The concatenated list works well for two or three cities. If someone selects forty, the title becomes a very long line that does not fit in the visual. A simple way to handle it is to show the names only when there are a few, and a count otherwise.
+
+```DAX
+
+Visual Title Smart =
+VAR SelectedCities =
+    COUNTROWS ( VALUES ( SampleSuperstore[City] ) )
+RETURN
+    SWITCH (
+        TRUE (),
+        NOT ISFILTERED ( SampleSuperstore[City] ), "Sales for all cities",
+        SelectedCities <= 3,
+            "Sales for "
+                & CONCATENATEX ( VALUES ( SampleSuperstore[City] ), SampleSuperstore[City], ", " ),
+        "Sales for " & SelectedCities & " cities"
+    )
+
+```
+
+ISFILTERED checks whether the city column is being filtered at all, so when nothing is selected we can say "all cities" instead of typing a made up value like "US". Now the title reads well whether the user selects one city, three cities or forty.
+
+## Things to watch out for
+
+- **Use the right column:** the measure only reacts to the column you used. If you use City in the title and the slicer is on State, the title will not change.
+- **Text only:** the title measure has to return text. If you want a number in it, join it with the text using &.
+- **Keep it short:** a title that wraps into three lines takes space away from the chart. When in doubt, shorten it.

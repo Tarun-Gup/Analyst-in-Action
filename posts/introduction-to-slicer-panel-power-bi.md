@@ -22,6 +22,10 @@ I am considering Sample SuperStore data and I have created a basic dashboard wit
 
 > **Pro tip:**  As a BI developer I always prefer a drop-down in my slicers because it can be that you have 20 categories or maybe more. I don't want a long list in my slicers. In this dashboard, I will be using a list as I have limited categories.
 
+## What a slicer panel really is
+
+A slicer panel is not a special visual. It is a normal group of slicers and a shape, and we only show or hide that group. This matters because a hidden slicer still works. If someone selects Region = East and then collapses the panel, the page is still filtered to East. The filter does not go away just because you cannot see it. That is the reason why the last section of this post, about showing the selected filters, is more important than it looks.
+
 ## Build the slicer panel
 
 To introduce the slicer panel first add a shape. In this case, I have selected a rectangle. You can select any of the shapes. Once the shape is available select the shape and send it backward using the Format option. 
@@ -41,6 +45,12 @@ Another bookmark will be the Slicer Panel Off where you can hide the group consi
 ![Selection pane with the slicer group hidden, next to the Bookmarks pane with Slicer Panel OFF highlighted](/assets/images/introduction-to-slicer-panel-power-bi/step-4.png)
 
 Once bookmarks are created we just need to assign the buttons their respective actions. The forward arrow will be assigned Slicer Panel ON while the backward arrow Slicer Panel OFF. If you select the button you can assign an action to them under it there is an option to choose bookmark.
+
+## Check the bookmarks
+
+The bookmarks in this setup only need to change what is visible. If they also capture the data, which means the slicer selections, then clicking the button can reset what the user has chosen. To avoid this, open the bookmark options and turn off the Data setting, so the bookmark only keeps the display state. Our [bookmarks guide](/posts/power-bi-bookmarks-beginners-guide/) explains these options in more detail.
+
+It also helps to open the Selection pane and give the group and the buttons clear names. When you come back to the report after a few months, "Slicer Panel" is much easier to find than "Group 12".
 
 ## Show the selected filters
 
@@ -64,4 +74,9 @@ We are using ConcatenateX which will help to use iteration on different values o
 
 This approach is a good solution but if you are short on space in the dashboard then it won't help. Also, if you have more slicers then you will be exhausted with the current space we have. You can take the slicer panel to the next level by grouping your slicers together and using bookmark navigators. This will be covered in another blog. Overall slicer panel can bring improvement to the dashboard design with all the different shapes and colors we have so it all depends on the audience you are catering to.
 
+## A few usability points
 
+- Make the open and close buttons easy to find, and add a tooltip so users know what they do.
+- Check the tab order if your report will be used with a keyboard, so the slicers are reached in a logical order.
+- When there are no selections, `VALUES` returns every value, so the text will list all the regions. You may prefer to show "All" in this case, and you can do it by checking if the column is filtered, with ISFILTERED, before showing the list.
+- Keep the panel for filters that people really use. If a slicer is rarely touched, it may be better to remove it than to hide it.

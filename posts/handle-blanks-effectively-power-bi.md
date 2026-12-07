@@ -16,6 +16,12 @@ Blanks in the dashboards is one of the pain and impacts the user experience. It 
 
 This blog is mainly divided in two parts - dealing with blanks in the KPI cards and dealing with blanks in table or matrix. 
 
+## What is a blank?
+
+Before we try to remove blanks, it is important to know what they are. In DAX a blank is not the same as zero, and it is not the same as an empty text. A blank means "there is no value here". Zero means "we looked and the value is zero". These are two different statements, and the report can say the wrong thing if we mix them.
+
+A blank also has a special behavior in visuals. When a measure returns blank for a row in a table or a matrix, Power BI usually leaves that row out. This is helpful, because you do not see a long list of empty rows. It is also the reason why categories seem to disappear, as we see in the matrix below, and why replacing blanks with 0 can bring all of them back.
+
 ## Blanks in KPI cards
 
 Let's start from the KPI cards with the updates dealing with blanks in the cards became very easy. In the new cards it is now possible to provide a separate value when a blank appears in the card. This feature is available under the formatting option of new KPI cards. Do keep in mind this feature is currently available for the new cards.
@@ -55,6 +61,17 @@ The COALESCE and ISBLANK serves a common purpose. Let's see how ISBLANK works. I
 ![YoY% measure using IF and ISBLANK, and a matrix filtered to 2012 where the last year and YoY% columns show 0.00%](/assets/images/handle-blanks-effectively-power-bi/step-5.png)
 
 The YoY% will return blank as there is no historical data before 2012. To tackle such scenarios it is always advised to use ISBLANK with a simple IF condition. In the DAX, we have stated IF the total sales last year is blank that show 0 otherwise YoY%.
+
+## Should you replace every blank?
+
+Not always. Replacing a blank with 0 makes the visual look complete, but it can also hide the fact that there is no data. If a store has no sales in a month because it was closed, then 0 may be right. If there is no sales number because the data did not load, then 0 says something that is not true. Think about what the reader will understand when they see the number.
+
+There are also two practical points to keep in mind:
+
+- A measure that returns 0 instead of blank makes every row show up in a table or matrix, even for combinations that never existed. With a big model this can create a long list of rows and make the visual slower.
+- In a calculation, blank is treated like 0 in addition and subtraction, but a division by blank or by zero is a different case. That is why we used ISBLANK for the YoY% example above, and why `DIVIDE` is a safe choice for ratios.
+
+A good rule is to keep the blank when it means "no data", and show a value only when it helps the reader to understand the report. If you need a clear message, the blank option in the new card or a dash in the visual is often better than a fake zero.
 
 ## Other useful functions
 

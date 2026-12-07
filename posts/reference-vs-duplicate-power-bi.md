@@ -48,3 +48,16 @@ As you can see from the query dependencies when you create a duplicate table it 
 
 A duplicate repeats every step of the main query and is independent of it. A reference builds on the main query. The effect on refresh time depends on your data source and on whether the main query is loaded, so if you work with a large source, compare both options with Query Diagnostics instead of assuming one is faster. Use a **duplicate** when you want an independent copy that will not change if you later edit the main query. Use a **reference** when the new table should always stay in sync with the main table's transformations, as with the segment bridge table in this example. The purpose of each is different, so choose based on what you want to achieve.
 
+## What a reference does not do
+
+It is easy to think that a reference reads the data once and then shares it, so everything after it is free. That is not how Power Query works. Each query that is loaded into the model is evaluated on its own during a refresh, and a reference query still has to run the steps of the main query behind it. Depending on the source and on the caching that happens in the background, the source can be hit more than once. So a reference is not a shortcut for speed. Its real value is that you keep one place where the shared steps live.
+
+## Should the main query be loaded?
+
+In this example the orders table is loaded into the model, and the segment table comes from it. Sometimes the main query is only there as a starting point, for example a big flat file that you split into several smaller tables. In that case you can right-click it and turn off Enable load, so that it does not sit in the model as an extra table. The references still work, because they read from the query, not from the loaded table. This keeps the model clean and the file smaller.
+
+## A quick way to decide
+
+Ask yourself one question: if I change a step in the main query next month, do I want this table to change too? If yes, use a reference. If no, because this table has to stay exactly as it is, use a duplicate. A good habit is to look at the query dependencies view after you create the table, so you can confirm that the connection is the one you meant.
+
+One thing to watch with references is that someone may edit the main query later and not realise that other tables depend on it. If you remove a column that the segment table needs, the refresh will fail. The dependencies view helps here as well.

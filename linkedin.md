@@ -1,5 +1,5 @@
 ---
-layout: base.njk
+layout: page.njk
 title: LinkedIn | Analyst in Action
 permalink: /linkedin/
 description: Connect with Tarun Gupta on LinkedIn and follow the BI Bits newsletter.
