@@ -76,18 +76,17 @@ layout: base.njk
       data-pagefind-meta="image[src], image_alt[alt]">
   {% endif %}
 
-  {% if quickTake %}
-  <aside class="quick-take" aria-label="Quick take">
-    <p class="quick-take-title">Quick take</p>
-    <dl>
-      {% for item in quickTake %}
-      <div><dt>{{ item.label }}</dt><dd>{{ item.text }}</dd></div>
-      {% endfor %}
-    </dl>
-  </aside>
-  {% endif %}
-
   <div class="post-content">
+    {% if quickTake %}
+    <aside class="quick-take" aria-label="Quick take">
+      <p class="quick-take-title">Quick take</p>
+      <dl>
+        {% for item in quickTake %}
+        <div><dt>{{ item.label }}</dt><dd>{{ item.text }}</dd></div>
+        {% endfor %}
+      </dl>
+    </aside>
+    {% endif %}
     {{ content | safe }}
   </div>
 
