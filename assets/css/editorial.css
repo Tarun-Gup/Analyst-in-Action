@@ -1437,3 +1437,14 @@ html[data-theme="dark"] body.ed .pp-steps li { background: #dedad2 !important; }
 /* Start Here: pointer to the Investigations series */
 body.ed .pp-series-note { margin: -16px 0 28px; font-size: 15px; color: #4a4f5a; }
 body.ed .pp-series-note a { color: #9a3412; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Compact "Inside this article" box */
+body.ed .post-content .blog-toc { margin: 4px 0 32px !important; padding: 18px 26px 16px !important; }
+body.ed .post-content .blog-toc h2 { margin: 0 0 8px !important; }
+body.ed .post-content .blog-toc li { gap: 12px; padding: 7px 0 !important; font-size: 1rem; line-height: 1.35; }
+body.ed .post-content .blog-toc li:last-child { padding-bottom: 0 !important; }
+body.ed .post-content .blog-toc li::before { min-width: 24px; font-size: .95rem; }
+@media (max-width: 700px) {
+  body.ed .post-content .blog-toc { padding: 16px 18px 14px !important; }
+  body.ed .post-content .blog-toc li { font-size: .98rem; gap: 10px; padding: 7px 0 !important; }
+}
