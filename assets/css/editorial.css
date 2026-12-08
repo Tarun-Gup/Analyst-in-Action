@@ -1448,3 +1448,81 @@ body.ed .post-content .blog-toc li::before { min-width: 24px; font-size: .95rem;
   body.ed .post-content .blog-toc { padding: 16px 18px 14px !important; }
   body.ed .post-content .blog-toc li { font-size: .98rem; gap: 10px; padding: 7px 0 !important; }
 }
+
+/* ---------- Alignment pass (8 Dec 2026) ---------- */
+/* Card grids: never force a column wider than the page on small phones */
+.ed-grid { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+
+/* Product registry: table plus side margins was wider than its card */
+.post-content .product-registry-card .registry-table { width: auto !important; max-width: 100%; box-sizing: border-box; }
+
+/* Architectural assessment strip: label panel a little wider so "ARCHITECTURAL" fits */
+.post-content .aia-assessment-strip { grid-template-columns: 145px minmax(0, 1fr) minmax(0, 1.15fr); }
+.post-content .aia-assessment-strip .aia-assessment-strip__identity { letter-spacing: .06em; overflow-wrap: anywhere; }
+
+/* Exception history strip and investigation loop: let small labels wrap instead of running into neighbours */
+.post-content .aia-history-strip .aia-history-strip__eyebrow { white-space: normal !important; overflow-wrap: anywhere; }
+.post-content .aia-history-strip .aia-history-strip__identity { flex: 0 0 150px !important; min-width: 150px !important; }
+.post-content .aia-investigation-loop .aia-investigation-loop__copy > span,
+.post-content .aia-investigation-loop .aia-investigation-loop__copy > strong { white-space: normal !important; overflow-wrap: anywhere; }
+
+/* Small-phone safety for the remaining header rows */
+@media (max-width: 560px) {
+  .post-content .aia-next-challenge__header,
+  .post-content .aia-automation-workflow__heading { flex-wrap: wrap; row-gap: 4px; }
+  .post-content .routing-cue-v2 .rc2-message,
+  .post-content .correction-v2 .cv2-payoff { white-space: normal !important; }
+}
+
+/* URL bridge needs ~725px: switch to its scrolling layout on tablets too */
+@media (max-width: 900px) {
+  .post-content .aia-urlbridge { overflow-x: auto; padding: 12px; }
+  .post-content .aia-urlbridge .aia-urlbridge__inner { min-width: 690px !important; }
+}
+/* Feedback loop cues and assignment labels on small phones */
+@media (max-width: 560px) {
+  .post-content .routing-cue-v2 .rc2-message { flex: 1 1 0 !important; min-width: 0; }
+  .post-content .correction-v2 .cv2-payoff { flex: 1 1 auto !important; min-width: 0; }
+  .post-content .aia-assignment__context-label { flex-wrap: wrap; min-width: 0; overflow-wrap: anywhere; }
+  .post-content .aia-assignment__context-label > span { min-width: 0; }
+}
+
+/* Feedback loop (V1) diagram: stack the five stages on phones instead of squeezing five columns into ~330px */
+@media (max-width: 640px) {
+  .post-content .v1-loop .v1-loop-track { display: flex !important; flex-direction: column !important; align-items: stretch !important; height: auto !important; min-height: 0 !important; gap: 0 !important; }
+  .post-content .v1-loop .v1-stop { flex: 0 0 auto !important; width: 100% !important; padding: 14px 0 !important; border-left: 0 !important; border-right: 0 !important; border-top: 1px solid #ece2dc !important; }
+  .post-content .v1-loop .v1-stop::before, .post-content .v1-loop .v1-stop::after { display: none !important; }
+  .post-content .v1-loop .v1-stop:first-of-type { border-top: 0 !important; }
+  .post-content .v1-loop .v1-flow { display: none !important; }
+  .post-content .v1-loop .v1-stop-content { padding-left: 0 !important; }
+  .post-content .v1-loop .v1-loop-head { flex-wrap: wrap !important; row-gap: 6px; }
+  .post-content .v1-loop .v1-feedback code { display: none !important; }
+}
+@media (max-width: 640px) {
+  /* stray empty paragraphs (from comments in the markdown) were adding ~25px gaps between stacked stages */
+  .post-content .v1-loop p:empty { display: none !important; margin: 0 !important; }
+}
+
+/* Edge widths: inline code and small labels wrap instead of running past the column */
+.post-content p code, .post-content li code { overflow-wrap: anywhere; }
+.post-content .v1-loop .v1-feedback span,
+.post-content .aia-history-strip .aia-history-strip__source { white-space: normal !important; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .post-content .correction-v2 { flex-wrap: wrap !important; }
+  .post-content .correction-v2 .cv2-payoff { flex: 1 1 100% !important; padding: 10px 0 0 !important; }
+  .post-content .aia-diagnostic-trace__header { flex-wrap: wrap; row-gap: 4px; }
+}
+
+/* Last edge cases: margin strip labels, and very narrow (320px) phones */
+.post-content .aia-margin-strip__label { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 380px) {
+  .post-content .aia-code__header, .post-content .aia-code__meta { flex-wrap: wrap; min-width: 0; row-gap: 4px; }
+  .post-content .aia-target-report__filename, .post-content .aia-tooltip-validation__filename { white-space: normal; overflow-wrap: anywhere; max-width: 100%; }
+  .post-content .aia-automation-setup__identity { flex-wrap: wrap; min-width: 0; }
+  .post-content .aia-automation-setup__assignment { white-space: normal; overflow-wrap: anywhere; }
+}
+@media (max-width: 380px) {
+  .post-content .aia-code__meta { flex-wrap: wrap; min-width: 0; }
+  .post-content .aia-code__meta > span { white-space: normal; overflow-wrap: anywhere; min-width: 0; }
+  .post-content > table { display: block; max-width: 100%; overflow-x: auto; }
+}
