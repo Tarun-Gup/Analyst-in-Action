@@ -23,12 +23,12 @@ So if report usage is no longer enough, **what would I actually build to underst
   <h2>Inside this article</h2>
 
   <ul>
-    <li>Why report usage no longer tells the whole story?</li>
-    <li>Building the foundation without creating more admin</li>
-    <li>Connecting usage across Power BI, automation, and AI</li>
-    <li>When 12 activities are really just one use</li>
-    <li>Is adoption falling or simply moving?</li>
-    <li>What I'd actually start with tomorrow?</li>
+    <li data-h="1">Why report usage no longer tells the whole story?</li>
+    <li data-h="2">Building the foundation without creating more admin</li>
+    <li data-h="3">Connecting usage across Power BI, automation, and AI</li>
+    <li data-h="4">When 12 activities are really just one use</li>
+    <li data-h="5">Is adoption falling or simply moving?</li>
+    <li data-h="7">What I'd actually start with tomorrow?</li>
   </ul>
 
 </div>

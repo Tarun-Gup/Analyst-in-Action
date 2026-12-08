@@ -22,12 +22,12 @@
     <input type="hidden" name="anticsrf" value="true">
   </form>
 
-  <div class="subscribe-success" id="subscribe-success" style="display:none;">
+  <div class="subscribe-success" id="subscribe-success" role="status" aria-live="polite" tabindex="-1" style="display:none;">
     🎉 Thanks for subscribing! You'll receive a confirmation email after subscribing.
   </div>
 
-  <div class="subscribe-error" id="subscribe-error" style="display:none;">
-    Something went wrong. Please try again.
+  <div class="subscribe-error" id="subscribe-error" role="alert" style="display:none;">
+    Something went wrong, so we could not subscribe you. Please check the email address and try again.
   </div>
 </div>
 
@@ -46,6 +46,10 @@
       errorMessage.style.display = "none";
 
       const formData = new FormData(form);
+      const button = form.querySelector(".subscribe-button");
+      const label = button.textContent;
+      button.disabled = true;
+      button.textContent = "Subscribing…";
 
       try {
         const response = await fetch(form.action, {
@@ -62,11 +66,15 @@
           form.style.display = "none";
           successMessage.style.display = "block";
           form.reset();
+          successMessage.focus({ preventScroll: true });
         } else {
           errorMessage.style.display = "block";
         }
       } catch (error) {
         errorMessage.style.display = "block";
+      } finally {
+        button.disabled = false;
+        button.textContent = label;
       }
     });
   })();

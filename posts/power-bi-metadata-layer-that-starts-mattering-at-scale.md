@@ -27,10 +27,10 @@ In this blog, I want to go one level deeper into where this metadata actually si
   <h2>In this blog</h2>
 
   <ul>
-    <li>How small operational problems expose hidden complexity in Power BI environments</li>
-    <li>Practical examples around deployments, refresh monitoring, and workspace cleanup</li>
-    <li>Where APIs start becoming genuinely useful</li>
-    <li>Simple ways teams can start building better operational visibility</li>
+    <li data-h="1">How small operational problems expose hidden complexity in Power BI environments</li>
+    <li data-h="2">Practical examples around deployments, refresh monitoring, and workspace cleanup</li>
+    <li data-h="3">Where APIs start becoming genuinely useful</li>
+    <li data-h="4">Simple ways teams can start building better operational visibility</li>
   </ul>
 </div>
 

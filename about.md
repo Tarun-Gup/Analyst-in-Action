@@ -18,7 +18,7 @@ extraCss: /page-pro.css
 </div>
 <aside class="pp-author-card">
 <img src="/assets/images/author/tarun-gupta-400.jpg" alt="Tarun Gupta" width="400" height="400">
-<h3>Tarun Gupta</h3>
+<p class="pp-author-name">Tarun Gupta</p>
 <p class="pp-role">Senior Business Intelligence Analyst · Belgium</p>
 <ul class="pp-tags"><li>Power BI since 2020</li><li>Microsoft Fabric</li><li>Databricks</li></ul>
 </aside>

@@ -20,6 +20,7 @@ extraCss: /page-pro.css
 </div>
 </header>
 <p class="pp-choose">Choose a collection below and start with the topic closest to the challenge you are working through today.</p>
+<p class="pp-series-note">Prefer to learn from real cases? Read the <a href="/investigations/">Investigations</a>: problems followed from symptom to decision.</p>
 
 <div class="start-here-grid">
 <!-- ==========================================
@@ -101,6 +102,8 @@ Start here if you're building your Power BI foundations. Learn the principles be
 Calculated Columns vs Measures in Power BI
 </span>
 
+<span class="article-level article-level--beginner">Beginner</span>
+
 </a>
 
 </li>
@@ -116,6 +119,8 @@ Calculated Columns vs Measures in Power BI
 <span class="article-title">
 Implicit vs Explicit Measures in Power BI
 </span>
+
+<span class="article-level article-level--beginner">Beginner</span>
 
 </a>
 
@@ -133,6 +138,8 @@ Implicit vs Explicit Measures in Power BI
 Introduction to Field Parameters in Power BI
 </span>
 
+<span class="article-level article-level--beginner">Beginner</span>
+
 </a>
 
 </li>
@@ -148,6 +155,8 @@ Introduction to Field Parameters in Power BI
 <span class="article-title">
 Power BI Bookmarks: A Beginner's Guide
 </span>
+
+<span class="article-level article-level--beginner">Beginner</span>
 
 </a>
 
@@ -165,6 +174,8 @@ Power BI Bookmarks: A Beginner's Guide
 Exporting Data from Power BI to Excel
 </span>
 
+<span class="article-level article-level--beginner">Beginner</span>
+
 </a>
 
 </li>
@@ -180,6 +191,8 @@ Exporting Data from Power BI to Excel
 <span class="article-title">
 Power BI Checklist Before Publishing
 </span>
+
+<span class="article-level article-level--beginner">Beginner</span>
 
 </a>
 
@@ -274,6 +287,8 @@ Take your DAX skills further by learning how calculations are evaluated, debugge
 Playing with Totals in Power BI
 </span>
 
+<span class="article-level article-level--intermediate">Intermediate</span>
+
 </a>
 
 </li>
@@ -289,6 +304,8 @@ Playing with Totals in Power BI
 <span class="article-title">
 Understanding VALUES, DISTINCT and VALUE in DAX
 </span>
+
+<span class="article-level article-level--intermediate">Intermediate</span>
 
 </a>
 
@@ -306,6 +323,8 @@ Understanding VALUES, DISTINCT and VALUE in DAX
 How to Handle Blanks in DAX
 </span>
 
+<span class="article-level article-level--intermediate">Intermediate</span>
+
 </a>
 
 </li>
@@ -321,6 +340,8 @@ How to Handle Blanks in DAX
 <span class="article-title">
 USERELATIONSHIP in DAX
 </span>
+
+<span class="article-level article-level--intermediate">Intermediate</span>
 
 </a>
 
@@ -338,6 +359,8 @@ USERELATIONSHIP in DAX
 Highlighting Top N Results Using RANKX & TOPN
 </span>
 
+<span class="article-level article-level--intermediate">Intermediate</span>
+
 </a>
 
 </li>
@@ -353,6 +376,44 @@ Highlighting Top N Results Using RANKX & TOPN
 <span class="article-title">
 DAX Query View vs DAX Studio
 </span>
+
+<span class="article-level article-level--intermediate">Intermediate</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/posts/old-dax-habits-modern-power-bi-fixing-the-right-problems/">
+
+<span class="article-number">
+07
+</span>
+
+<span class="article-title">
+One Model, Three Refactors: Did We Actually Simplify the DAX?
+</span>
+
+<span class="article-level article-level--advanced">Advanced</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/posts/calculation-groups-vs-dax-udfs-maintenance-test/">
+
+<span class="article-number">
+08
+</span>
+
+<span class="article-title">
+Can DAX UDFs Really Replace Calculation Groups?
+</span>
+
+<span class="article-level article-level--advanced">Advanced</span>
 
 </a>
 
@@ -447,6 +508,8 @@ Build Power BI solutions that scale. Learn how to optimize semantic models, impr
 Identify & Delete Unused Columns and Measures
 </span>
 
+<span class="article-level article-level--intermediate">Intermediate</span>
+
 </a>
 
 </li>
@@ -462,6 +525,8 @@ Identify & Delete Unused Columns and Measures
 <span class="article-title">
 Handle High Cardinality Columns
 </span>
+
+<span class="article-level article-level--intermediate">Intermediate</span>
 
 </a>
 
@@ -479,6 +544,8 @@ Handle High Cardinality Columns
 Best Practice Analyzer Guide
 </span>
 
+<span class="article-level article-level--intermediate">Intermediate</span>
+
 </a>
 
 </li>
@@ -494,6 +561,8 @@ Best Practice Analyzer Guide
 <span class="article-title">
 Optimizing Measures with DAX Studio
 </span>
+
+<span class="article-level article-level--advanced">Advanced</span>
 
 </a>
 
@@ -511,6 +580,8 @@ Optimizing Measures with DAX Studio
 Understanding Fabric Capacity Spikes
 </span>
 
+<span class="article-level article-level--advanced">Advanced</span>
+
 </a>
 
 </li>
@@ -526,6 +597,8 @@ Understanding Fabric Capacity Spikes
 <span class="article-title">
 From One Big PBIX to Shared Semantic Models
 </span>
+
+<span class="article-level article-level--intermediate">Intermediate</span>
 
 </a>
 
@@ -620,6 +693,8 @@ Go beyond building dashboards. Learn how enterprise Power BI environments are go
 The Enterprise Lifecycle of a Power BI Dashboard
 </span>
 
+<span class="article-level article-level--intermediate">Intermediate</span>
+
 </a>
 
 </li>
@@ -635,6 +710,8 @@ The Enterprise Lifecycle of a Power BI Dashboard
 <span class="article-title">
 Power BI Governance: When Things Get Messy
 </span>
+
+<span class="article-level article-level--intermediate">Intermediate</span>
 
 </a>
 
@@ -652,6 +729,8 @@ Power BI Governance: When Things Get Messy
 The Power BI Metadata Layer That Starts Mattering at Scale
 </span>
 
+<span class="article-level article-level--advanced">Advanced</span>
+
 </a>
 
 </li>
@@ -667,6 +746,8 @@ The Power BI Metadata Layer That Starts Mattering at Scale
 <span class="article-title">
 Introduction to Power Ops
 </span>
+
+<span class="article-level article-level--intermediate">Intermediate</span>
 
 </a>
 
@@ -684,6 +765,8 @@ Introduction to Power Ops
 Service Accounts & Service Principals in Power BI
 </span>
 
+<span class="article-level article-level--advanced">Advanced</span>
+
 </a>
 
 </li>
@@ -699,6 +782,80 @@ Service Accounts & Service Principals in Power BI
 <span class="article-title">
 When DEV, TEST & PROD Become Necessary
 </span>
+
+<span class="article-level article-level--intermediate">Intermediate</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/posts/a-better-kpi-isnt-always-the-right-move/">
+
+<span class="article-number">
+07
+</span>
+
+<span class="article-title">
+A Better KPI Isn't Always the Right Move
+</span>
+
+<span class="article-level article-level--advanced">Advanced</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/posts/enterprise-bi-investigation-before-power-bi/">
+
+<span class="article-number">
+08
+</span>
+
+<span class="article-title">
+The Best Enterprise BI Developers Don't Start With Power BI
+</span>
+
+<span class="article-level article-level--intermediate">Intermediate</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/posts/build-power-bi-action-center-that-goes-beyond-dashboards/">
+
+<span class="article-number">
+09
+</span>
+
+<span class="article-title">
+Build a Power BI Action Center That Goes Beyond Dashboards
+</span>
+
+<span class="article-level article-level--advanced">Advanced</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/posts/making-self-service-bi-work-without-starting-over/">
+
+<span class="article-number">
+10
+</span>
+
+<span class="article-title">
+Making Self-Service BI Work Without Starting Over
+</span>
+
+<span class="article-level article-level--intermediate">Intermediate</span>
 
 </a>
 
@@ -793,6 +950,8 @@ Work smarter with the tools that experienced Power BI developers rely on. Learn 
 The Ultimate Beginner's Guide to DAX Studio
 </span>
 
+<span class="article-level article-level--beginner">Beginner</span>
+
 </a>
 
 </li>
@@ -808,6 +967,8 @@ The Ultimate Beginner's Guide to DAX Studio
 <span class="article-title">
 Going Beyond DAX Studio
 </span>
+
+<span class="article-level article-level--advanced">Advanced</span>
 
 </a>
 
@@ -825,6 +986,8 @@ Going Beyond DAX Studio
 Beginner's Guide to Tabular Editor
 </span>
 
+<span class="article-level article-level--beginner">Beginner</span>
+
 </a>
 
 </li>
@@ -840,6 +1003,8 @@ Beginner's Guide to Tabular Editor
 <span class="article-title">
 Introduction to TMDL
 </span>
+
+<span class="article-level article-level--intermediate">Intermediate</span>
 
 </a>
 
@@ -857,6 +1022,8 @@ Introduction to TMDL
 Power BI APIs: The Missing Layer in Most Setups
 </span>
 
+<span class="article-level article-level--advanced">Advanced</span>
+
 </a>
 
 </li>
@@ -872,6 +1039,8 @@ Power BI APIs: The Missing Layer in Most Setups
 <span class="article-title">
 Power Automate & Power BI: What Actually Matters
 </span>
+
+<span class="article-level article-level--intermediate">Intermediate</span>
 
 </a>
 
@@ -966,6 +1135,8 @@ Explore how AI, automation, and modern Power BI technologies are reshaping analy
 What Happens When AI Meets a Real Power BI Environment?
 </span>
 
+<span class="article-level article-level--intermediate">Intermediate</span>
+
 </a>
 
 </li>
@@ -981,6 +1152,8 @@ What Happens When AI Meets a Real Power BI Environment?
 <span class="article-title">
 MCP & Power BI: Where to Start
 </span>
+
+<span class="article-level article-level--beginner">Beginner</span>
 
 </a>
 
@@ -998,6 +1171,8 @@ MCP & Power BI: Where to Start
 Giving AI Access to Power BI Is Just the Beginning
 </span>
 
+<span class="article-level article-level--intermediate">Intermediate</span>
+
 </a>
 
 </li>
@@ -1013,6 +1188,8 @@ Giving AI Access to Power BI Is Just the Beginning
 <span class="article-title">
 Claude Code for Power BI: How Much Can We Delegate?
 </span>
+
+<span class="article-level article-level--advanced">Advanced</span>
 
 </a>
 
@@ -1030,6 +1207,8 @@ Claude Code for Power BI: How Much Can We Delegate?
 Build a Smarter Feedback Loop for Power BI
 </span>
 
+<span class="article-level article-level--advanced">Advanced</span>
+
 </a>
 
 </li>
@@ -1045,6 +1224,8 @@ Build a Smarter Feedback Loop for Power BI
 <span class="article-title">
 How to Measure Power BI Adoption Beyond Report Usage
 </span>
+
+<span class="article-level article-level--advanced">Advanced</span>
 
 </a>
 

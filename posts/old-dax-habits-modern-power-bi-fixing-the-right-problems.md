@@ -4,6 +4,14 @@ layout: post.njk
 date: 2026-11-13
 description: "We've all tried to make our DAX cleaner. But what if the changes that look like improvements aren't actually making our models any easier to maintain?"
 featuredImage: /assets/images/old-dax-habits-modern-power-bi-fixing-the-right-problems/cover.jpg
+series: investigation
+quickTake:
+  - label: "The question"
+    text: "Did three refactors of a working model actually make the DAX easier to maintain?"
+  - label: "What matters"
+    text: "Whether a change request becomes easier, not whether the code looks cleaner."
+  - label: "My take"
+    text: "The strongest refactor removes something the model never needed."
 tags:
   - posts
   - DAX
@@ -22,11 +30,11 @@ That got me thinking: **what actually makes a refactor successful?** Is it fewer
   <h2>In this blog</h2>
 
   <ul>
-    <li>Using AI to investigate a Power BI model before rewriting DAX</li>
-    <li>Deciding what belongs in SQL, what stays in DAX, and when to reuse logic</li>
-    <li>Why matching totals aren't enough to validate a refactor</li>
-    <li>Making future changes easier through ownership, dependencies, and testing</li>
-    <li>Which refactoring decisions are actually worth implementing?</li>
+    <li data-h="2">Using AI to investigate a Power BI model before rewriting DAX</li>
+    <li data-h="3">Deciding what belongs in SQL, what stays in DAX, and when to reuse logic</li>
+    <li data-h="4">Why matching totals aren't enough to validate a refactor</li>
+    <li data-h="5">Making future changes easier through ownership, dependencies, and testing</li>
+    <li data-h="6">Which refactoring decisions are actually worth implementing?</li>
   </ul>
 </div>
 

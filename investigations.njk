@@ -1,0 +1,27 @@
+---
+layout: base.njk
+title: Investigations
+description: "Real enterprise BI problems followed from symptom to decision: KPI changes, AI in real environments, dashboard lifecycles and the questions to ask before building."
+permalink: /investigations/
+---
+
+<div class="ed-wrap">
+
+  <header class="ed-pagehead">
+    <p class="ed-eyebrow">Series</p>
+    <h1>Investigations</h1>
+    <p class="ed-lead">Real BI problems, followed from symptom to decision. Read them in any order.</p>
+  </header>
+
+  <ol class="case-list">
+    {% for post in collections.posts %}{% if post.data.series == "investigation" %}
+      <li>
+        <a href="{{ post.url }}">
+          <span class="case-title">{{ post.data.title }}</span>
+          <span class="case-desc">{{ post.data.description }}</span>
+        </a>
+      </li>
+    {% endif %}{% endfor %}
+  </ol>
+
+</div>

@@ -23,12 +23,12 @@ That sounds simple enough. But once I started working through it, the feedback f
   <h2>Inside this article</h2>
 
   <ul>
-    <li>How much should we really ask the user?</li>
-    <li>Why I wouldn't build one big feedback page</li>
-    <li>Where does the feedback actually go?</li>
-    <li>Can we make the messy sorting happen automatically?</li>
-    <li>One Revenue mismatch. How far could the problem go?</li>
-    <li>What would I actually build first?</li>
+    <li data-h="1">How much should we really ask the user?</li>
+    <li data-h="2">Why I wouldn't build one big feedback page</li>
+    <li data-h="3">Where does the feedback actually go?</li>
+    <li data-h="4">Can we make the messy sorting happen automatically?</li>
+    <li data-h="5">One Revenue mismatch. How far could the problem go?</li>
+    <li data-h="6">What would I actually build first?</li>
   </ul>
 
 </div>

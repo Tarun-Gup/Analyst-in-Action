@@ -21,10 +21,10 @@ That's the idea behind the **Action Center** we're going to build. We'll connect
   <h2>In this blog</h2>
 
   <ul>
-    <li>Why not every red KPI deserves an action?</li>
-    <li>Building an Action Center around Power BI</li>
-    <li>Connecting investigation, ownership, and context</li>
-    <li>Keeping exceptions from becoming endless tasks</li>
+    <li data-h="1">Why not every red KPI deserves an action?</li>
+    <li data-h="2">Building an Action Center around Power BI</li>
+    <li data-h="3">Connecting investigation, ownership, and context</li>
+    <li data-h="5">Keeping exceptions from becoming endless tasks</li>
   </ul>
 </div>
 

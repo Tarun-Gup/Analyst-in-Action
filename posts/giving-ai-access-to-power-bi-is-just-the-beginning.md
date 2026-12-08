@@ -23,11 +23,11 @@ AI has exactly the same problem. And that made me wonder: **if we want AI to bec
   <h2>Inside this article</h2>
 
   <ul>
-    <li>What changes when AI can inspect the Power BI model directly</li>
-    <li>Why semantic model access still leaves an important context gap</li>
-    <li>How to build the context AI actually needs for Enterprise BI</li>
-    <li>Where to draw the line between AI investigation and execution</li>
-    <li>What changes when AI-powered BI reaches business users</li>
+    <li data-h="1">What changes when AI can inspect the Power BI model directly</li>
+    <li data-h="2">Why semantic model access still leaves an important context gap</li>
+    <li data-h="3">How to build the context AI actually needs for Enterprise BI</li>
+    <li data-h="4">Where to draw the line between AI investigation and execution</li>
+    <li data-h="5">What changes when AI-powered BI reaches business users</li>
   </ul>
 
 </div>

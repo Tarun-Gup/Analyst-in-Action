@@ -110,13 +110,7 @@ extraCss: /assets/css/home-editorial.css
           {% if loop.index0 > 0 and shown < 6 %}
             {% set shown = shown + 1 %}
             <article class="ed-card">
-              {% if post.data.featuredImage %}
-                <a class="ed-card-media" href="{{ post.url }}">
-                  <img loading="lazy" decoding="async"
-                       src="{{ post.data.featuredImage }}"{% set dims = post.data.featuredImage | imageDims %}{% if dims %} width="{{ dims.width }}" height="{{ dims.height }}"{% endif %}
-                       alt="{{ post.data.title }}">
-                </a>
-              {% endif %}
+              {% include "card-media.njk" %}
               <p class="ed-card-meta">
                 {% for tag in post.data.tags | normalizedTags %}{% if topicTags.includes(tag) and loop.first %}<span class="ed-card-tag">{{ tag | tagLabel }}</span>{% endif %}{% endfor %}
                 <span>{{ post.date | readableDate }}</span>

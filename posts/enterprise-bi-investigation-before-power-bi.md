@@ -4,6 +4,14 @@ layout: post.njk
 date: 2026-07-25
 description: "Enterprise BI isn't just about building dashboards. Learn how experienced developers investigate requests, protect trusted business logic, and make better implementation decisions before opening Power BI."
 featuredImage: /assets/images/enterprise-bi-investigation-before-power-bi/cover.jpg
+series: investigation
+quickTake:
+  - label: "The question"
+    text: "What should happen before anything gets built in Power BI?"
+  - label: "What matters"
+    text: "Following the evidence, and deciding who should own the logic."
+  - label: "My take"
+    text: "Sometimes the most valuable outcome is confirming the environment already has the answer."
 tags:
   - posts
   - Power BI
@@ -22,11 +30,11 @@ I briefly touched on this idea in in last week's [BI Bits edition](https://www.l
   <h2>Inside this article</h2>
 
   <ul>
-    <li>Seeing every request as the start of an investigation</li>
-    <li>Making architectural decisions before implementation begins</li>
-    <li>A simple framework for deciding what should change</li>
-    <li>Why every new asset has a long-term cost</li>
-    <li>The mindset that changed how I think about enterprise BI</li>
+    <li data-h="1">Seeing every request as the start of an investigation</li>
+    <li data-h="2">Making architectural decisions before implementation begins</li>
+    <li data-h="3">A simple framework for deciding what should change</li>
+    <li data-h="4">Why every new asset has a long-term cost</li>
+    <li data-h="6">The mindset that changed how I think about enterprise BI</li>
   </ul>
 
 </div>

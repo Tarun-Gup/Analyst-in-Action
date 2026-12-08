@@ -4,6 +4,14 @@ layout: post.njk
 date: 2026-11-28
 description: "If you have to redo the work to trust the result, have you really delegated anything to AI?"
 featuredImage: /assets/images/claude-code-power-bi-development-automation/cover.jpg
+series: investigation
+quickTake:
+  - label: "The question"
+    text: "How much Power BI development work can you really delegate to Claude Code?"
+  - label: "What matters"
+    text: "Whether you can approve the result without doing the work again."
+  - label: "My take"
+    text: "Start with maintenance. Keep judgment calls interactive."
 tags:
   - posts
   - Power BI
@@ -19,11 +27,11 @@ Using a fictional retailer's Power BI project and three development challenges, 
 <div class="blog-toc">
   <h2>In this blog</h2>
   <ul>
-    <li>Giving Claude Code more than just project access</li>
-    <li>A slow matrix. Can AI fix it without breaking the numbers?</li>
-    <li>One target changes. What else could break?</li>
-    <li>Can AI catch the mistakes we forget to check?</li>
-    <li>How much development work would I actually hand over?</li>
+    <li data-h="1">Giving Claude Code more than just project access</li>
+    <li data-h="2">A slow matrix. Can AI fix it without breaking the numbers?</li>
+    <li data-h="3">One target changes. What else could break?</li>
+    <li data-h="4">Can AI catch the mistakes we forget to check?</li>
+    <li data-h="5">How much development work would I actually hand over?</li>
   </ul>
 </div>
 
