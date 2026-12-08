@@ -252,3 +252,18 @@ body.home-ed { overflow-x: clip; }
 /* Links inside the dark band */
 .ed-band .ed-link, .ed-band a.ed-link { color: #ffb48f !important; }
 .ed-band .ed-link:hover { color: #fff !important; }
+
+/* Most read: a proper card instead of a see-through box with text touching its edges */
+.ed-hero .ed-mostread {
+  background: #fff;
+  backdrop-filter: none;
+  border: 1px solid var(--ed-rule);
+  border-radius: 10px;
+  padding: 22px 26px 8px;
+  box-shadow: 0 1px 2px rgba(22, 24, 29, .04), 0 12px 32px -16px rgba(22, 24, 29, .18);
+}
+.ed-hero .ed-mostread h2 { padding-bottom: 14px; border-bottom: 1px solid var(--ed-rule); }
+.ed-hero .ed-mostread li { border-bottom-color: #eceef1; }
+.ed-hero .ed-mostread a { padding: 16px 0; align-items: baseline; }
+.ed-hero .ed-mostread .ed-num { min-width: 30px; font-size: 24px; }
+.ed-hero .ed-mostread .ed-mr-title { font-size: 18px; }

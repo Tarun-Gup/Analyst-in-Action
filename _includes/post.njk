@@ -23,8 +23,10 @@ layout: base.njk
         {% if updated %}
           • Updated {{ updated | readableDate }}
         {% endif %}
+        {% set readWords = content | striptags | wordcount %}
+        {% set readMins = (readWords / 220) | round(0, "ceil") %}
         <span class="reading-time">
-          • <span id="reading-time-value">Reading</span>
+          • <span id="reading-time-value">{{ readMins if readMins > 1 else 1 }} min read</span>
         </span>
       </p>
     {% endif %}
@@ -72,6 +74,17 @@ layout: base.njk
       alt="{{ featuredImageAlt or title }}" 
       class="post-featured-image"
       data-pagefind-meta="image[src], image_alt[alt]">
+  {% endif %}
+
+  {% if quickTake %}
+  <aside class="quick-take" aria-label="Quick take">
+    <p class="quick-take-title">Quick take</p>
+    <dl>
+      {% for item in quickTake %}
+      <div><dt>{{ item.label }}</dt><dd>{{ item.text }}</dd></div>
+      {% endfor %}
+    </dl>
+  </aside>
   {% endif %}
 
   <div class="post-content">

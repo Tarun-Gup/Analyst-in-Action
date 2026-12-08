@@ -21,10 +21,10 @@ What makes this topic interesting is that most teams do not really notice the pr
   <h2>In this blog</h2>
 
   <ul>
-    <li>Where service accounts and service principals start becoming useful in Power BI?</li>
-    <li>Operational challenges around refreshes, Power Automate flows, APIs, and deployments</li>
-    <li>Why production environments slowly become difficult to support when ownership stays tied to personal accounts?</li>
-    <li>Simple operational patterns that reduce production guesswork and make environments easier to manage in long-term</li>
+    <li data-h="1">Where service accounts and service principals start becoming useful in Power BI?</li>
+    <li data-h="2">Operational challenges around refreshes, Power Automate flows, APIs, and deployments</li>
+    <li data-h="4">Why production environments slowly become difficult to support when ownership stays tied to personal accounts?</li>
+    <li data-h="5">Simple operational patterns that reduce production guesswork and make environments easier to manage in long-term</li>
   </ul>
 </div>
 

@@ -21,12 +21,12 @@ In my recent BI Bits edition,[*The Definition of Self-Service BI Needs an Update
   <h2>Inside this article</h2>
 
   <ul>
-    <li>How did we end up with so many reports?</li>
-    <li>Deciding what to keep, redirect, or enable</li>
-    <li>3 analytical products and 3 traps to avoid</li>
-    <li>Who owns what in a self-service environment?</li>
-    <li>How do we stop the report stack from growing back?</li>
-    <li>How do we know self-service is actually working?</li>
+    <li data-h="1">How did we end up with so many reports?</li>
+    <li data-h="2">Deciding what to keep, redirect, or enable</li>
+    <li data-h="3">3 analytical products and 3 traps to avoid</li>
+    <li data-h="4">Who owns what in a self-service environment?</li>
+    <li data-h="5">How do we stop the report stack from growing back?</li>
+    <li data-h="6">How do we know self-service is actually working?</li>
   </ul>
 
 </div>

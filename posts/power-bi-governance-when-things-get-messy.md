@@ -14,11 +14,11 @@ tags:
 
 Another week, another blog, and today we will be talking about a very common problem that a BI team can face at some point: your Power BI setup stops feeling clean. It doesn’t happen suddenly; there’s no clear breaking point, just small signs that start adding up. Let's take these 2 scenarios.
 
-### Scenario 1
+<h2 class="scenario-h">Scenario 1</h2>
 
 You open Power BI Service to quickly check something, and instead of jumping straight to the answer, you pause. There are multiple versions of the same report. Same name, slightly different layouts, different refresh times. You open one, then another, and the numbers don’t match. What should have taken 30 seconds now turns into 10 minutes of figuring out which version is even safe to use.
 
-### Scenario 2
+<h2 class="scenario-h">Scenario 2</h2>
 
 And then there are those moments that make it worse. A report that should clearly be in production is sitting in the dev workspace. Dev, Test, Prod exists but no one is really following it. You don’t notice it immediately, but over time, it adds to the confusion.
 

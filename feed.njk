@@ -1,0 +1,29 @@
+---
+permalink: /feed.xml
+layout: false
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Analyst in Action</title>
+  <subtitle>Practical insights on Power BI, DAX, data modeling and real-world Business Intelligence projects.</subtitle>
+  <link href="https://analystinaction.com/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="https://analystinaction.com/" rel="alternate" type="text/html"/>
+  <id>https://analystinaction.com/</id>
+  {%- set feedPosts = collections.posts %}
+  {%- if feedPosts.length %}
+  <updated>{{ feedPosts[0].date.toISOString() }}</updated>
+  {%- endif %}
+  <author><name>{{ author.name }}</name></author>
+  {%- for post in feedPosts %}
+  {%- if loop.index <= 20 and post.url not in collections.noindexUrls %}
+  <entry>
+    <title>{{ post.data.title | escape }}</title>
+    <link href="https://analystinaction.com{{ post.url }}" rel="alternate" type="text/html"/>
+    <id>https://analystinaction.com{{ post.url }}</id>
+    <updated>{{ post.date.toISOString() }}</updated>
+    <summary>{{ (post.data.description or "") | escape }}</summary>
+  </entry>
+  {%- endif %}
+  {%- endfor %}
+</feed>

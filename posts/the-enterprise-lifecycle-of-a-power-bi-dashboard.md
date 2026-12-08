@@ -4,6 +4,14 @@ layout: post.njk
 date: 2026-07-11
 description: "What happens after a Power BI dashboard goes live? Explore the overlooked stages that determine whether it becomes a trusted product or just another report."
 featuredImage: /assets/images/the-enterprise-lifecycle-of-a-power-bi-dashboard/cover.jpg
+series: investigation
+quickTake:
+  - label: "The question"
+    text: "What happens to a dashboard after it goes live?"
+  - label: "What matters"
+    text: "Hypercare, changing questions, enhancement requests and eventual retirement."
+  - label: "My take"
+    text: "Dashboards are products, not projects."
 tags:
   - posts
   - Power BI
@@ -20,11 +28,11 @@ Most projects stop there. Enterprise BI doesn't. In last week's [BI Bits edition
   <h2>Inside this article</h2>
 
   <ul>
-    <li>Why deployment is only half the dashboard journey</li>
-    <li>What Hypercare teaches you after go-live</li>
-    <li>How I decide where the next development sprint should go</li>
-    <li>Reading the story behind feature requests</li>
-    <li>The dashboards nobody plans to retire</li>
+    <li data-h="1">Why deployment is only half the dashboard journey</li>
+    <li data-h="2">What Hypercare teaches you after go-live</li>
+    <li data-h="3">How I decide where the next development sprint should go</li>
+    <li data-h="4">Reading the story behind feature requests</li>
+    <li data-h="5">The dashboards nobody plans to retire</li>
   </ul>
 </div>
 
@@ -41,7 +49,7 @@ Deployment simply marks the point where real users begin interacting with the pr
 <div class="product-thinking">
   <div class="product-thinking-label">💡 Product Thinking</div>
 
-  <h4>Requirements describe expectations. Hypercare reveals reality.</h4>
+  <h3>Requirements describe expectations. Hypercare reveals reality.</h3>
 
   <p>
     The most valuable product insights rarely come from workshops. They emerge once the dashboard becomes part of everyday work.
@@ -69,7 +77,7 @@ That's why I think Hypercare is one of the most valuable phases of the entire li
 <div class="product-thinking">
   <div class="product-thinking-label">💡 Product Thinking</div>
 
-  <h4>Products don't fail because of bad assumptions. They improve because assumptions get challenged.</h4>
+  <h3>Products don't fail because of bad assumptions. They improve because assumptions get challenged.</h3>
 
   <p>
     Hypercare isn't about fixing bugs. It's about discovering where reality differs from the assumptions you made during development.
@@ -98,7 +106,7 @@ The goal isn't to keep adding functionality. It's to make deliberate decisions a
 <div class="analyst-note">
   <div class="analyst-note-label">📝 Analyst's Notebook</div>
 
-  <h4>Every dashboard competes for the next development sprint.</h4>
+  <h3>Every dashboard competes for the next development sprint.</h3>
 
   <p>
     I no longer assume every dashboard deserves more features. It has to earn the next investment by continuing to solve a meaningful business problem.
@@ -123,7 +131,7 @@ I've learned that users usually bring solutions rather than problems. They tell 
 <div class="product-thinking">
   <div class="product-thinking-label">💡 Product Thinking</div>
 
-  <h4>Users ask for features. Products solve problems.</h4>
+  <h3>Users ask for features. Products solve problems.</h3>
 
   <p>
     The request is only the starting point. The real work begins when you understand the business need behind it.
@@ -151,7 +159,7 @@ Perhaps dashboard retirement should become a regular product conversation rather
 <div class="analyst-note">
   <div class="analyst-note-label">📝 Analyst's Notebook</div>
 
-  <h4>Retiring a dashboard isn't admitting failure.</h4>
+  <h3>Retiring a dashboard isn't admitting failure.</h3>
 
   <p>
     Sometimes it's the clearest sign that the business has evolved and the reporting landscape needs to evolve with it.

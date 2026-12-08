@@ -4,6 +4,14 @@ layout: post.njk
 date: 2026-08-08
 description: "What happens when a trusted KPI needs to change? Explore how to challenge the request, understand the blast radius, and evolve business logic without breaking trust."
 featuredImage: /assets/images/a-better-kpi-isnt-always-the-right-move/cover.jpg
+series: investigation
+quickTake:
+  - label: "The question"
+    text: "A request to change a KPI the business already trusts."
+  - label: "What matters"
+    text: "How far the change reaches, and who relied on the old definition."
+  - label: "My take"
+    text: "Treat it like a release, and leave the reasoning behind. Sometimes the right outcome is no change."
 tags:
   - posts
   - Power BI
@@ -24,11 +32,11 @@ We'll look at how I investigate whether the KPI is actually the problem, how mat
   <h2>Inside this article</h2>
 
   <ul>
-    <li>Understanding the real impact of changing a trusted KPI</li>
-    <li>Why a KPI change request may not be a KPI problem</li>
-    <li>What to consider before adopting a new definition</li>
-    <li>How mature BI teams test and release KPI changes safely</li>
-    <li>Why preserving the reasoning matters as much as preserving the logic</li>
+    <li data-h="1">Understanding the real impact of changing a trusted KPI</li>
+    <li data-h="2">Why a KPI change request may not be a KPI problem</li>
+    <li data-h="3">What to consider before adopting a new definition</li>
+    <li data-h="4">How mature BI teams test and release KPI changes safely</li>
+    <li data-h="5">Why preserving the reasoning matters as much as preserving the logic</li>
   </ul>
 
 </div>

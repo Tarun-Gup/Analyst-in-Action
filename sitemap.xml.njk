@@ -7,7 +7,7 @@ eleventyExcludeFromCollections: true
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {#- Any page with noindex: true is skipped (see noindexUrls in .eleventy.js). #}
 {#- Standalone pages: explicit list so nothing unexpected is ever published. #}
-{%- set staticPages = ["/", "/blog/", "/about/", "/contact/", "/start-here/", "/training/", "/privacy/", "/terms/", "/disclaimer/"] %}
+{%- set staticPages = ["/", "/blog/", "/about/", "/contact/", "/start-here/", "/investigations/", "/training/", "/privacy/", "/terms/", "/disclaimer/"] %}
 {%- for url in staticPages %}
 {%- if url not in collections.noindexUrls %}
 <url>

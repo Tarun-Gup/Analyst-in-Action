@@ -31,18 +31,12 @@ pagination:
   <div class="ed-grid ed-list">
     {% for post in posts %}
       <article class="ed-card" data-pagefind-ignore="all">
-        {% if post.data.featuredImage %}
-          <a class="ed-card-media" href="{{ post.url }}">
-            <img loading="lazy" decoding="async"
-                 src="{{ post.data.featuredImage }}"{% set dims = post.data.featuredImage | imageDims %}{% if dims %} width="{{ dims.width }}" height="{{ dims.height }}"{% endif %}
-                 alt="{{ post.data.title }}">
-          </a>
-        {% endif %}
+        {% include "card-media.njk" %}
         <p class="ed-card-meta">
           {% for tag in post.data.tags | normalizedTags %}{% if topicTags.includes(tag) and loop.first %}<span class="ed-card-tag">{{ tag | tagLabel }}</span>{% endif %}{% endfor %}
           <span>{{ post.date | readableDate }}</span>
         </p>
-        <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+        <h2><a href="{{ post.url }}">{{ post.data.title }}</a></h2>
         {% if post.data.description %}
           <p class="ed-card-desc">{{ post.data.description }}</p>
         {% endif %}

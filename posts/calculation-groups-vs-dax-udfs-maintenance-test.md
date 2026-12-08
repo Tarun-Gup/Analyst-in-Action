@@ -4,6 +4,14 @@ layout: post.njk
 date: 2026-11-02
 description: "Calculation Groups promised one place to manage shared logic. DAX UDFs offer another. But when requirements change, does reusability actually mean less maintenance?"
 featuredImage: /assets/images/calculation-groups-vs-dax-udfs-maintenance-test/cover.jpg
+series: investigation
+quickTake:
+  - label: "The question"
+    text: "When requirements change, do UDFs really mean less maintenance than calculation groups?"
+  - label: "What matters"
+    text: "How easily someone can come back and change the logic later."
+  - label: "My take"
+    text: "Both have a place. Choose for maintainability, not cleverness."
 tags:
   - posts
   - DAX
@@ -20,10 +28,10 @@ So I wanted to put two approaches to the test: calculation groups and DAX UDFs. 
   <h2>In this blog</h2>
 
   <ul>
-    <li>Same results, different DAX. Does the approach really matter?</li>
-    <li>One rule changes. How much of the model needs fixing?</li>
-    <li>What happens when reusable logic meets exceptions?</li>
-    <li>Forty measures later, which approach actually saves us work?</li>
+    <li data-h="2">Same results, different DAX. Does the approach really matter?</li>
+    <li data-h="3">One rule changes. How much of the model needs fixing?</li>
+    <li data-h="5">What happens when reusable logic meets exceptions?</li>
+    <li data-h="9">Forty measures later, which approach actually saves us work?</li>
   </ul>
 </div>
 

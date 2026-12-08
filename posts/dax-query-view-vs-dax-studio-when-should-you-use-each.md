@@ -4,6 +4,14 @@ layout: post.njk
 date: 2026-06-27
 description: "Learn when to use DAX Query View and when to switch to DAX Studio through a practical investigation workflow for debugging and performance troubleshooting in PowerBI"
 featuredImage: /assets/images/dax-query-view-vs-dax-studio-when-should-you-use-each/cover.jpg
+series: investigation
+quickTake:
+  - label: "The question"
+    text: "Which tool should you open first when a measure looks wrong?"
+  - label: "What matters"
+    text: "Separating logic problems from performance problems."
+  - label: "My take"
+    text: "Decide what you're validating first. The tool choice follows."
 tags:
   - posts
   - Power BI
@@ -23,10 +31,10 @@ The biggest improvement in my investigation workflow didn't come from learning a
   <h2>In this blog</h2>
 
   <ul>
-    <li>Why debugging should start with the question, not the tool</li>
-    <li>How I use DAX Query View to validate measures and filter context</li>
-    <li>When I switch to DAX Studio for performance troubleshooting</li>
-    <li>The investigation workflow that changed how I investigate Power BI models</li>
+    <li data-h="1">Why debugging should start with the question, not the tool</li>
+    <li data-h="2">How I use DAX Query View to validate measures and filter context</li>
+    <li data-h="5">When I switch to DAX Studio for performance troubleshooting</li>
+    <li data-h="6">The investigation workflow that changed how I investigate Power BI models</li>
   </ul>
 </div>
 
@@ -60,7 +68,7 @@ These days, I almost always start with DAX Query View, but not because I'm tryin
 <div class="agentic-context">
   <div class="agentic-label">🎯 Investigation Mindset</div>
 
-  <h4>Rule out the measure before you try to improve it</h4>
+  <h3>Rule out the measure before you try to improve it</h3>
 
   <p>
     Proving the DAX isn't the problem is often the fastest way to narrow your investigation.
@@ -85,7 +93,7 @@ This is where I turn to DAX Query View again. I recreate the stakeholder's scena
 <div class="agentic-context">
   <div class="agentic-label">🎯 Investigation Mindset</div>
 
-  <h4>Compare like-for-like before questioning the calculation</h4>
+  <h3>Compare like-for-like before questioning the calculation</h3>
 
   <p>
     An unexpected KPI often comes down to different filter contexts rather than incorrect DAX.
@@ -107,7 +115,7 @@ A hidden filter, an unexpected visual interaction, a field parameter, or even a 
 <div class="agentic-context">
   <div class="agentic-label">🎯 Investigation Mindset</div>
 
-  <h4>Don't confuse report behaviour with calculation errors</h4>
+  <h3>Don't confuse report behaviour with calculation errors</h3>
 
   <p>
     Sometimes the quickest fix isn't in the DAX but it's in how the report is presenting the result.
@@ -131,7 +139,7 @@ I'm no longer trying to understand the calculation but I'm trying to understand 
 <div class="agentic-context">
   <div class="agentic-label">🎯 Investigation Mindset</div>
 
-  <h4>Understand the execution, not just the calculation</h4>
+  <h3>Understand the execution, not just the calculation</h3>
 
   <p>
     Once the logic checks out, shift your attention to how Power BI is executing the query.
@@ -152,7 +160,7 @@ That's the mindset I try to follow today. I don't start by asking, "Should I ope
 <div class="analyst-note">
   <div class="analyst-note-label">📝 Analyst's Notebook</div>
 
-  <h4>Validate first. Optimise second.</h4>
+  <h3>Validate first. Optimise second.</h3>
 
   <p>
     I don't optimise a measure until I'm confident the logic is correct.

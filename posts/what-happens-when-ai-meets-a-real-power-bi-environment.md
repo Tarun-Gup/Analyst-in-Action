@@ -4,6 +4,14 @@ layout: post.njk
 date: 2026-06-13
 description: "Agentic analytics relies on more than AI. This article explores why metadata, ownership, semantic models, and reporting standards may become some of its most important foundations."
 featuredImage: /assets/images/what-happens-when-ai-meets-a-real-power-bi-environment/cover.jpg
+series: investigation
+quickTake:
+  - label: "The question"
+    text: "What happens when AI agents meet a real, messy BI environment?"
+  - label: "What matters"
+    text: "A shared view of performance when everyone can get a different explanation."
+  - label: "My take"
+    text: "Dashboards for alignment, AI for exploration."
 tags:
   - posts
   - powerbi
@@ -21,11 +29,11 @@ For Power BI teams, these situations are very common. The interesting question i
   <h2>In this blog</h2>
 
   <ul>
-    <li>A KPI suddenly changes. Where do you start?</li>
-    <li>The expert is on leave. Now what?</li>
-    <li>Three reports show three different answers. Which one is right?</li>
-    <li>What does AI actually need to investigate and explain data?</li>
-    <li>Will dashboards remain relevant in an AI-driven world?</li>
+    <li data-h="1">A KPI suddenly changes. Where do you start?</li>
+    <li data-h="2">The expert is on leave. Now what?</li>
+    <li data-h="3">Three reports show three different answers. Which one is right?</li>
+    <li data-h="3">What does AI actually need to investigate and explain data?</li>
+    <li data-h="4">Will dashboards remain relevant in an AI-driven world?</li>
   </ul>
 </div>
 
@@ -50,7 +58,7 @@ Related reading: [How Metadata Helps Power BI Teams Understand Their Environment
 <div class="agentic-context">
   <div class="agentic-label">🤖 AI Investigation Inputs</div>
 
-  <h4>An AI agent can only investigate what it can trace</h4>
+  <h3>An AI agent can only investigate what it can trace</h3>
 
   <p>
     When a KPI suddenly changes, these signals help narrow down what changed and where.
@@ -83,7 +91,7 @@ The less an organization depends on individual experts, the easier it becomes fo
 <div class="agentic-context">
   <div class="agentic-label">🤖 AI Decision Inputs</div>
 
-  <h4>An AI agent can recommend actions, but someone still needs to own them</h4>
+  <h3>An AI agent can recommend actions, but someone still needs to own them</h3>
 
   <p>
     These signals help move investigations from recommendations to decisions.
@@ -111,7 +119,7 @@ This is where semantic models, certified datasets, and KPI standardization becom
 <div class="agentic-context">
   <div class="agentic-label">🤖 AI Trust Inputs</div>
 
-  <h4>An AI agent needs a trusted place to start</h4>
+  <h3>An AI agent needs a trusted place to start</h3>
 
   <p>
     These signals help identify the organization's preferred source of truth.
