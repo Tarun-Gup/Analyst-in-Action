@@ -49,4 +49,4 @@ I may update these terms from time to time. The date at the top shows the latest
 
 ## Contact
 
-Questions about these terms: use the [Contact](/contact/) page or email [guptatarun130@gmail.com](mailto:guptatarun130@gmail.com).
+Questions about these terms: use the [Contact](/contact/) page or email [helloanalystinaction@gmail.com](mailto:helloanalystinaction@gmail.com).
