@@ -59,7 +59,7 @@ Your data is shared only with the services listed above, which act as processors
 
 ## Your rights
 
-Under the GDPR you may ask to access, correct or delete your personal data, restrict or object to its use, receive it in a portable format, and withdraw consent at any time. To use these rights, email me at [guptatarun130@gmail.com](mailto:guptatarun130@gmail.com) or use the [Contact](/contact/) page. I will reply within one month.
+Under the GDPR you may ask to access, correct or delete your personal data, restrict or object to its use, receive it in a portable format, and withdraw consent at any time. To use these rights, email me at [helloanalystinaction@gmail.com](mailto:helloanalystinaction@gmail.com) or use the [Contact](/contact/) page. I will reply within one month.
 
 If you believe your data has been handled unlawfully, you can complain to the Belgian Data Protection Authority (Gegevensbeschermingsautoriteit / Autorité de protection des données), Rue de la Presse 35, 1000 Brussels, [dataprotectionauthority.be](https://www.dataprotectionauthority.be), or to the authority in your own country.
 
@@ -73,4 +73,4 @@ I may update this policy. The date at the top shows the latest version.
 
 ## Contact
 
-Tarun Gupta, Belgium. [guptatarun130@gmail.com](mailto:guptatarun130@gmail.com)
+Tarun Gupta, Belgium. [helloanalystinaction@gmail.com](mailto:helloanalystinaction@gmail.com)

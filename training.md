@@ -25,7 +25,7 @@ extraCss: /page-pro.css
 <li><strong>Remote</strong><span>in-person where feasible</span></li>
 <li><strong>One-to-one</strong><span>or tailored for your team</span></li>
 </ul>
-<a class="pp-btn" href="mailto:guptatarun130@gmail.com?subject=Power%20BI%20training%20enquiry&amp;body=Hi%20Tarun%2C%0A%0AI%27d%20like%20to%20talk%20about%20Power%20BI%20training.%0A%0AMy%20role%20and%20experience%3A%20%0AWhat%20I%27d%20like%20to%20learn%3A%20%0A%0AThanks%2C%0A">Start a conversation <span aria-hidden="true">→</span></a>
+<a class="pp-btn" href="mailto:helloanalystinaction@gmail.com?subject=Power%20BI%20training%20enquiry&amp;body=Hi%20Tarun%2C%0A%0AI%27d%20like%20to%20talk%20about%20Power%20BI%20training.%0A%0AMy%20role%20and%20experience%3A%20%0AWhat%20I%27d%20like%20to%20learn%3A%20%0A%0AThanks%2C%0A">Start a conversation <span aria-hidden="true">→</span></a>
 </aside>
 </header>
 <section class="pp-tr-duo">
@@ -88,8 +88,8 @@ extraCss: /page-pro.css
 <p class="pp-next"><strong>What happens next:</strong> send me a short note about your role and goals, and I'll reply to see whether it's a good fit.</p>
 </div>
 <div class="pp-act">
-<a class="pp-btn" href="mailto:guptatarun130@gmail.com?subject=Power%20BI%20training%20enquiry&amp;body=Hi%20Tarun%2C%0A%0AI%27d%20like%20to%20talk%20about%20Power%20BI%20training.%0A%0AMy%20role%20and%20experience%3A%20%0AWhat%20I%27d%20like%20to%20learn%3A%20%0A%0AThanks%2C%0A">Draft an email <span aria-hidden="true">→</span></a>
-<a class="pp-alt" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=guptatarun130@gmail.com&amp;su=Power%20BI%20training%20enquiry&amp;body=Hi%20Tarun%2C%0A%0AI%27d%20like%20to%20talk%20about%20Power%20BI%20training.%0A%0AMy%20role%20and%20experience%3A%20%0AWhat%20I%27d%20like%20to%20learn%3A%20%0A%0AThanks%2C%0A" target="_blank" rel="noopener">Or open in Gmail</a>
+<a class="pp-btn" href="mailto:helloanalystinaction@gmail.com?subject=Power%20BI%20training%20enquiry&amp;body=Hi%20Tarun%2C%0A%0AI%27d%20like%20to%20talk%20about%20Power%20BI%20training.%0A%0AMy%20role%20and%20experience%3A%20%0AWhat%20I%27d%20like%20to%20learn%3A%20%0A%0AThanks%2C%0A">Draft an email <span aria-hidden="true">→</span></a>
+<a class="pp-alt" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=helloanalystinaction@gmail.com&amp;su=Power%20BI%20training%20enquiry&amp;body=Hi%20Tarun%2C%0A%0AI%27d%20like%20to%20talk%20about%20Power%20BI%20training.%0A%0AMy%20role%20and%20experience%3A%20%0AWhat%20I%27d%20like%20to%20learn%3A%20%0A%0AThanks%2C%0A" target="_blank" rel="noopener">Or open in Gmail</a>
 <a class="pp-btn pp-btn-light" href="https://www.linkedin.com/in/tarun-gupta-3a0082141/" target="_blank" rel="noopener">Connect on LinkedIn <span aria-hidden="true">→</span></a>
 </div>
 </section>
