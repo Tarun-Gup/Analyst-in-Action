@@ -1,25 +1,28 @@
 ---
-layout: page.njk
+layout: base.njk
 title: Newsletter | Analyst in Action
 permalink: /newsletter/
-description: "Two ways to follow Analyst in Action: get new posts by email, or follow the BI Bits newsletter on LinkedIn."
+description: How BI Bits on LinkedIn and Analyst in Action work together, the idea first, then the detailed investigation here.
 ---
 
 # Newsletter
 
-There are two ways to keep up with new posts and practical Power BI tips. You can use either one, or both.
+I publish in two places. Both go out every two weeks, and they are built to work together.
 
-## By email
+## How they fit together
 
-Enter your email in the Subscribe box on the [homepage](/) to get new posts and Power BI tips in your inbox. You will get a confirmation email after you subscribe, and you can unsubscribe at any time from any email.
+Most ideas start on **BI Bits**, my LinkedIn newsletter. That is the short version: what I was looking at and what I found. I then take the same idea further here on Analyst in Action, as a detailed investigation with the fundamentals behind it and the full walkthrough.
 
-## BI Bits on LinkedIn
+So BI Bits is where an idea starts, and this site is where I go deeper on it. If you like a short read, BI Bits is enough. If you want to understand why something works the way it does, the post here picks it up.
 
-**BI Bits** is the newsletter I publish on LinkedIn. It shares:
+## Follow by email
 
-- New blog posts  
-- Power BI tips and learnings  
-- Short insights from real BI projects  
+Get the new post from this site in your inbox. You can unsubscribe any time.
 
-If you prefer to read it on LinkedIn, you can follow it here:  
-[BI Bits](https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7347331139264552960)
+{% include "subscribe.njk" %}
+
+## Follow on LinkedIn
+
+Prefer LinkedIn? Follow [BI Bits](https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7347331139264552960) there.
+
+Looking for older write-ups? The [Investigations](/investigations/) page collects the detailed ones.
