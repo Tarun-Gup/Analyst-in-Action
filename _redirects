@@ -5,6 +5,9 @@ https://analystinaction.netlify.app/*  https://analystinaction.com/:splat  301!
 # Old tag URL linked from newer posts -> canonical tag page
 /tags/power-bi/  /tags/powerbi/  301
 
+# Two Keepfilters posts merged into one (Dec 2026)
+/posts/do-we-really-need-keepfilters-dax/  /posts/filter-vs-keepfilters-dax-power-bi/  301
+
 # Images converted from PNG to JPG (Dec 2026)
 /assets/images/a-better-kpi-isnt-always-the-right-move/cover.png  /assets/images/a-better-kpi-isnt-always-the-right-move/cover.jpg  301
 /assets/images/a-better-kpi-isnt-always-the-right-move/step-1.png  /assets/images/a-better-kpi-isnt-always-the-right-move/step-1.jpg  301

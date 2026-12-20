@@ -28,7 +28,7 @@ This is why the base measures matter more than the look. A card for Furniture Sa
 
 ## Build the card
 
-Let's check how to do it? The first step is to create the base measures- Furniture Sales, Office Supplies, and Technology Sales. How to write the DAX using filters? If you aren't familiar with writing DAX do visit our [blog](/posts/do-we-really-need-keepfilters-dax/). Put all the measures in 3 different cards and fix the alignment. Now we will be introducing a text box with the background if needed. 
+Let's check how to do it? The first step is to create the base measures- Furniture Sales, Office Supplies, and Technology Sales. How to write the DAX using filters? If you aren't familiar with writing DAX do visit our [blog](/posts/filter-vs-keepfilters-dax-power-bi/). Put all the measures in 3 different cards and fix the alignment. Now we will be introducing a text box with the background if needed. 
 
 ![Home ribbon with the Send backward menu open and Send to back highlighted, placed over a card group](/assets/images/new-kpi-card-visual-power-bi/step-2.png)
 
