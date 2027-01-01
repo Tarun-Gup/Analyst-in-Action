@@ -96,3 +96,8 @@ One thing to watch with `LOOKUPVALUE`: if the search finds several rows that ret
 ## Should this be a calculated column at all?
 
 A calculated column stores its result in the model, so each new column adds to its size. If you only need the return status in a visual, you can simply use the column from the Returns table together with the relationship, and Power BI will filter correctly without you creating a copy in the Orders table. Create the column when you need it in the Orders table, for example to use it in a slicer next to other Orders fields, or to use it in another calculation. Otherwise, keep the model smaller and let the relationship do the work.
+
+## Related reading
+
+- [How to Use USERELATIONSHIP in DAX (Power BI Guide)](/posts/how-to-use-userelationship-dax-power-bi/)
+- [ALL vs ALLSELECTED vs ALLEXCEPT in DAX (Power BI Guide)](/posts/all-vs-allselected-vs-allexcept-dax-power-bi/)

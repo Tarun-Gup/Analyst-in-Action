@@ -134,3 +134,8 @@ For example, pulling ownership details into one place avoids the usual back and 
 Most Power BI setups don’t struggle because of bad reports. They struggle because everything around the reports is left to manual processes. It works for a while, but as things grow, small gaps start turning into recurring issues.
 
 APIs don’t fix everything in a go, but they change how you deal with those gaps. Instead of reacting to problems one by one, you start putting simple controls in place. That’s usually where things begin to feel different.
+
+## Related reading
+
+- [Exporting Data from Power BI to Excel: Options, Limitations, and Better Alternatives](/posts/export-power-bi-data-to-excel/)
+- [Everything You Need to Know About Paginated Reports in Power BI](/posts/complete-guide-paginated-reports-power-bi/)

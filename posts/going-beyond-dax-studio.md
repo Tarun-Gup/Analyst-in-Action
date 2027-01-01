@@ -73,7 +73,7 @@ Generally, I go for the Query Ms and render ms columns and select the visual tha
 
 That's all for today. All the mentioned functionalities are most commonly used in my day to day practice. If you are interested in learning about all the DAX Studio functionalities, I would recommend to read the documentation available on [DAX Studio's website](https://daxstudio.org/docs/category/features/).
 
+## Related reading
 
-
-
-
+- [Optimizing Measures with DAX Studio in Power BI](/posts/optimizing-measures-dax-studio-power-bi/)
+- [Introduction to TMDL in Power BI](/posts/introduction-to-tmdl-power-bi/)

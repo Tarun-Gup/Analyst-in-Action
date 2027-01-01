@@ -79,4 +79,7 @@ Once these are in place, calculation groups can save a lot of time, and they are
 
 Calculation groups reduce the work of creating the same measure over and over. As with any DAX, test the performance on your own model, especially with many calculation items. One key thing to keep in mind is that a calculation group only works with explicit measures, not with the implicit measures that Power BI creates automatically. To know more about explicit and implicit measures you can read [Implicit vs Explicit Measures in Power BI](/posts/implicit-vs-explicit-measures-power-bi/). Recent versions of Power BI Desktop can also create calculation groups directly in Model view, so Tabular Editor is no longer the only way to do it.
 
+## Related reading
 
+- [Introduction to Field Parameters in Power BI](/posts/introduction-to-field-parameters-power-bi/)
+- [Going Beyond with Field Parameters in Power BI](/posts/going-beyond-field-parameters-power-bi/)

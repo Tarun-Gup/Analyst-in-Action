@@ -173,3 +173,8 @@ Perhaps dashboard retirement should become a regular product conversation rather
 The more time I spend working with enterprise dashboards, the less interested I become in the dashboard itself. What interests me now is everything around it: the conversations it starts, the decisions it influences, the feedback it generates, and how it evolves long after deployment. That's where I think the real challenge of enterprise BI begins.
 
 Looking back, I don't think the biggest lesson enterprise BI taught me was how to build dashboards. It taught me what happens after deployment. Maybe that's why I no longer think of dashboards as projects. They're products.
+
+## Related reading
+
+- [Page Level Security vs Object Level Security in Power BI](/posts/page-level-vs-object-level-security-power-bi/)
+- [When Do You Actually Need Dev, Test & Prod in Power BI?](/posts/when-dev-test-prod-power-bi/)

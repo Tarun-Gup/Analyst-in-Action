@@ -56,4 +56,6 @@ For a switch like ours, we only want to change which visual is visible. So right
 
 When it comes to the disadvantages of bookmarks, the first one is handling them when you have plenty, which can get confusing. The most annoying part is updating the bookmarks when a visual or the page itself changes. Give your bookmarks clear names and group them to keep them manageable.
 
+## Related reading
 
+- [How to Copy Bookmarks from One Power BI Report to Another](/posts/copy-bookmarks-between-power-bi-reports/)

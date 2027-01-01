@@ -156,4 +156,7 @@ The biggest gains come when documentation is generated directly from the model a
 
 Power BI documentation works best when it comes from the model itself instead of from someone’s experience or memory. When it’s generated from the dataset and the Power BI service, it stays current as things change and doesn’t rely on constant upkeep. That makes it easier to understand what’s in a model, safer to make changes, and much less likely that important details get lost over time.
 
+## Related reading
 
+- [Why Every Power BI Report Needs a Proper Description](/posts/why-every-power-bi-report-needs-description/)
+- [Introduction to TMDL in Power BI](/posts/introduction-to-tmdl-power-bi/)

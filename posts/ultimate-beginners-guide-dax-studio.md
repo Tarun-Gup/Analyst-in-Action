@@ -86,3 +86,7 @@ When you switch on Server Timings and run a query, DAX Studio splits the time in
 What are we looking for? If the biggest part of the total time is in FE, the formula is doing a lot of work that the storage engine could not handle. That is usually a sign that the measure can be written in a simpler way. A long list of storage engine queries for a small visual is another sign. Run the query twice, the first time with a clear cache and the second time without, so that you can see the difference between a cold and a warm run.
 
 If the numbers point to a column with too many unique values, our post on [high cardinality columns](/posts/handle-high-cardinality-columns-power-bi/) covers what to do next.
+
+## Related reading
+
+- [Optimizing Measures with DAX Studio in Power BI](/posts/optimizing-measures-dax-studio-power-bi/)

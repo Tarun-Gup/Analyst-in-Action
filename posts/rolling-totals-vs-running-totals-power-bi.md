@@ -96,3 +96,8 @@ Next and the most crucial aspect is to visualize the rolling total. It is actual
 - **The first months look smaller:** a 3 month rolling total for January only has one month of data behind it, so it will look low. This is not an error, the window is simply not full yet.
 - **Running totals and slicers:** because ALL removes every filter on the date table, a year slicer will not change the running total. If you want the total to start from the first date the user selected, use ALLSELECTED instead of ALL.
 - **YTD is not the same:** a year to date total starts again every January, while the running total keeps adding up over the years. Pick the one that matches the question the report needs to answer.
+
+## Related reading
+
+- [Highlighting Top N Results Using RANKX and TOPN in Power BI](/posts/highlighting-top-10-rankx-topn-power-bi/)
+- [Dynamic Titles in Power BI](/posts/dynamic-titles-power-bi/)

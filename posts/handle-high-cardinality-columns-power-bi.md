@@ -71,3 +71,8 @@ If a column has to stay, there are still a few things you can try:
 - Move columns to the right table. A description that repeats for every row in a fact table belongs in a dimension, where it is stored once per item.
 
 After each change, go back to DAX Studio and look at the metrics again. This is how you confirm that the change helped, instead of guessing.
+
+## Related reading
+
+- [Append vs Merge in Power BI: What’s the Difference?](/posts/append-vs-merge-power-bi/)
+- [How to Identify and Delete Unused Columns and Measures in Power BI](/posts/identify-delete-unused-columns-measures-power-bi/)

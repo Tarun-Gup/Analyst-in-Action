@@ -70,4 +70,6 @@ When you build a new model, go through the numeric columns once. For every colum
 
 There are a lot of pros associated with explicit measures but it can be a tiresome task to create several explicit measures one by one. But what if I tell you can create explicit measures in a matter of few clicks!!! Yes, you can do it using tools such as Tabular Editor. To know more about [Tabular Editor](https://tabulareditor.com/).
 
+## Related reading
 
+- [Understanding SUMMARIZE in DAX (Power BI Guide)](/posts/understanding-summarize-dax-power-bi/)

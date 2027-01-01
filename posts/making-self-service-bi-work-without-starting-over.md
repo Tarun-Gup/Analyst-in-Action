@@ -610,3 +610,8 @@ We keep improving dashboards, adding requirements, and building new solutions, b
 For me, being an **Analyst in Action** is about recognising when the next step isn't to build something new, but to challenge how we're solving the problem in the first place. Earlier in my career, another dashboard request would have sent me straight into Power BI. 
 
 Today, I'm more interested in whether we can meet that need through something we've already built. **Because sometimes the most valuable BI work is making sure the business doesn't need to come back to us for the same thing again.**
+
+## Related reading
+
+- [Page Level Security vs Object Level Security in Power BI](/posts/page-level-vs-object-level-security-power-bi/)
+- [Everything You Need to Know About Paginated Reports in Power BI](/posts/complete-guide-paginated-reports-power-bi/)
