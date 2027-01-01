@@ -122,3 +122,8 @@ Now the visual shows only CategorySales, and you can check it by itself. Do the 
 
 Using `VAR` is usually beneficial because it removes repeated work and makes formulas easier to read, but you have to choose clear names for your variables, since descriptive names are what make a long formula understandable later.
 
+## Related reading
+
+- [Understanding SUMMARIZE in DAX (Power BI Guide)](/posts/understanding-summarize-dax-power-bi/)
+- [Highlighting Top N Results Using RANKX and TOPN in Power BI](/posts/highlighting-top-10-rankx-topn-power-bi/)
+- [7 Commonly Used DAX Expressions in Power BI](/posts/7-commonly-used-dax-expressions-power-bi/)

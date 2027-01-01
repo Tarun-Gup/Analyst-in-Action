@@ -66,4 +66,7 @@ A few small checks save you from surprises later. Look at what the card shows wh
 
 That's all from this week. I personally like the new card visual a lot and use it heavily in my dashboards. 
 
+## Related reading
 
+- [Dynamic Titles in Power BI](/posts/dynamic-titles-power-bi/)
+- [Tips and Tricks for Data Labels in Power BI](/posts/tips-tricks-data-labels-power-bi/)

@@ -67,3 +67,7 @@ For a ratio, divide the totals and not the rows. For example, a margin measure b
 ## Or just turn the total off
 
 Sometimes the right answer is that a total makes no sense. In that case you do not need DAX at all. In the matrix formatting you can switch off the row or column subtotals and the grand total. A report with no total is better than a report with a total that people read in the wrong way.
+
+## Related reading
+
+- [FILTER vs KEEPFILTERS in DAX: Which One to Use and Why (Power BI Guide)](/posts/filter-vs-keepfilters-dax-power-bi/)

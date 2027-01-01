@@ -57,3 +57,8 @@ Two things follow from this. First, the person who opens the template needs acce
 - **PBIT:** a file you hand over to someone else, or a clean starting point for a new report with the same model and layout. It is also small, so it is easy to send.
 
 If you work with a team and want to track changes over time, it is also worth looking at the Power BI project format, which saves the report as a folder of text files that work well with Git. We covered the model side of that in the [TMDL introduction](/posts/introduction-to-tmdl-power-bi/).
+
+## Related reading
+
+- [Reference vs Duplicate in Power BI: What’s the Difference?](/posts/reference-vs-duplicate-power-bi/)
+- [How to Copy Bookmarks from One Power BI Report to Another](/posts/copy-bookmarks-between-power-bi-reports/)

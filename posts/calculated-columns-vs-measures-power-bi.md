@@ -73,3 +73,8 @@ A calculated column is one place to add a column, but not the only one. You can 
 - **Prefer a measure when both would work.** Calculated columns are stored in the model, so adding many of them increases the model size and the refresh time. This matters most on large tables.
 
 A good habit is to ask: "Do I need this value on every row, or do I need a number for the current selection?" If it is the second, write a measure.
+
+## Related reading
+
+- [Append vs Merge in Power BI: What’s the Difference?](/posts/append-vs-merge-power-bi/)
+- [Reference vs Duplicate in Power BI: What’s the Difference?](/posts/reference-vs-duplicate-power-bi/)
